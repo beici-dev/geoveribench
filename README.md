@@ -8,7 +8,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-4F7A4E.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-1F2937.svg)](pyproject.toml)
 [![Tasks](https://img.shields.io/badge/tasks-24%20%C2%B7%203%20tracks-A26E12.svg)](tasks)
-[![Validation harness](https://img.shields.io/badge/validation-34%20recomputed%20checks%20%C2%B7%20PASS-1F7A7A.svg)](VALIDATION.md)
+[![Validation harness](https://img.shields.io/badge/validation-43%20recomputed%20checks%20%C2%B7%20PASS-1F7A7A.svg)](VALIDATION.md)
 
 **Live benchmark site:** <https://beici-dev.github.io/geoveribench/>  
 **Repository:** <https://github.com/beici-dev/geoveribench> · **Release:** [v0.2.0](https://github.com/beici-dev/geoveribench/releases/tag/v0.2.0)  
@@ -78,10 +78,11 @@ score is the weighted fraction of checks passed; parse failures score zero.
 
 - **Deterministic references:** no LLM judge in the scoring loop.
 - **Provenance:** each task names the upstream repository/file and license.
-- **Independent checks:** `scripts/validate_references.py` (run in CI) recomputes 34 checks across
-  18 tasks from prompt values without importing the upstream libraries, runs 56 discrimination
-  mutations, and reports provenance-only tasks explicitly. It found and corrected two v0.1
-  reference defects (see `VALIDATION.md`).
+- **Independent checks:** `scripts/validate_references.py` (run in CI) recomputes 43 checks across
+  21 tasks from prompt values without importing the upstream libraries (including an independent
+  oxide-mole CIPW implementation for the three norm tasks), runs 56 discrimination mutations, and
+  reports the three remaining provenance-only ore-deposit tasks explicitly. It found and corrected
+  two v0.1 reference defects (see `VALIDATION.md`).
 - **No credential leakage:** the core package has no runtime dependencies; the OpenCode model
   adapter shells out to a local CLI rather than reading tokens.
 - **Honest scope:** 24 tasks are an initial public alpha, not a saturated leaderboard. Results are
@@ -179,12 +180,15 @@ oracle during model evaluation.
 ## Validation and external review
 
 - The independent validation harness is described in [`VALIDATION.md`](VALIDATION.md). Current
-  local result: 24/24 reference answers score 1.0, 34/34 independent recomputations pass across
-  18 tasks, 56/56 discrimination mutations reduce the score as intended, and structural errors
+  local result: 24/24 reference answers score 1.0, 43/43 independent recomputations pass across
+  21 tasks, 56/56 discrimination mutations reduce the score as intended, and structural errors
   are 0.
 - Provenance-only tasks (report constants that cannot be recomputed from the prompt alone:
-  `pet-001`, `pet-002`, `pet-003`, `ore-002`, `ore-003`, `ore-004`) are listed explicitly rather
-  than counted as independently recomputed.
+  `ore-002`, `ore-003`, `ore-004`) are listed explicitly rather than counted as independently
+  recomputed. An optional source-fidelity audit (`scripts/audit_sources.py`, 10/10 checks on local
+  upstream checkouts, hashes in `VALIDATION.md`) verifies those prompt/reference constants against
+  the cited upstream result files; it is fidelity checking, not an independent re-run of the
+  upstream models.
 - External human validation is **open**, not claimed. The repository publishes a 30-minute
   review protocol and an issue template (`.github/ISSUE_TEMPLATE/validation_report.md`); reports
   are recorded as-is, and an empty response stays visibly empty. Public call:
@@ -212,7 +216,7 @@ tasks/                 public task prompts and answer schemas
 answers/               frozen reference answers
 src/geoveribench/      tasks, graders, runner, CLI, MCP server
 tests/                 deterministic unit, MCP smoke, validation, integration tests
-scripts/               task generator, reference validation, result renderer, site-data builder
+scripts/               task generator, reference validation, source audit, result renderer, site-data builder
 results/               committed v0.2 baseline run, leaderboard, BASELINE.md; historical v0.1 raw run
 site/                  static editorial benchmark site (GitHub Pages)
 integrations/          optional agent skill and claimforge manifest adapter

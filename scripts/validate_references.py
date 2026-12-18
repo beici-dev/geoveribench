@@ -121,6 +121,85 @@ def _amphibole_droop(analysis: dict[str, float]) -> dict[str, float]:
     }
 
 
+def _cipw_norm(analysis: dict[str, float]) -> dict[str, float]:
+    """Independent implementation of the simplified CIPW norm allocation used by the tasks.
+
+    Everything is tracked as oxide moles; mineral masses are computed from the consumed oxide
+    moles and normalised to 100 wt%. The allocation order (apatite, ilmenite, feldspars, corundum,
+    clinopyroxene, oxides, orthopyroxene, then quartz or nepheline/leucite) follows the standard
+    oxide-mole CIPW bookkeeping described in the task source.
+    """
+    n = {k: v / MW[k] for k, v in analysis.items() if k in MW and v}
+    si, ti, al = n.get("SiO2", 0.0), n.get("TiO2", 0.0), n.get("Al2O3", 0.0)
+    fe3 = n.get("Fe2O3", 0.0)
+    fe = n.get("FeO", 0.0) + 2.0 * fe3
+    mg, ca, na, k, p = (n.get(x, 0.0) for x in ("MgO", "CaO", "Na2O", "K2O", "P2O5"))
+    mass: dict[str, float] = {}
+
+    def take(name: str, pairs: dict[str, float]) -> None:
+        mass[name] = mass.get(name, 0.0) + sum(MW[o] * m for o, m in pairs.items())
+
+    if p > 0 and ca > 0:
+        ap = min(p, ca * 3.0 / 10.0)
+        take("apatite", {"P2O5": ap, "CaO": 10.0 * ap / 3.0})
+        ca -= 10.0 * ap / 3.0
+    if ti > 0 and fe > 0:
+        il = min(ti, fe)
+        take("ilmenite", {"TiO2": il, "FeO": il})
+        fe -= il
+    if k > 0 and al > 0 and si > 0:
+        x = min(k, al, si / 6.0)
+        take("orthoclase", {"K2O": x, "Al2O3": x, "SiO2": 6.0 * x})
+        k -= x; al -= x; si -= 6.0 * x
+    if na > 0 and al > 0 and si > 0:
+        x = min(na, al, si / 6.0)
+        take("albite", {"Na2O": x, "Al2O3": x, "SiO2": 6.0 * x})
+        na -= x; al -= x; si -= 6.0 * x
+    if ca > 0 and al > 0 and si > 0:
+        x = min(ca, al, si / 2.0)
+        take("anorthite", {"CaO": x, "Al2O3": x, "SiO2": 2.0 * x})
+        ca -= x; al -= x; si -= 2.0 * x
+    if al > 0 and na <= 1e-12 and k <= 1e-12:
+        take("corundum", {"Al2O3": al})
+        al = 0.0
+    if ca > 0 and mg > 0 and si > 0:
+        x = min(ca, mg, si / 2.0)
+        take("diopside", {"CaO": x, "MgO": x, "SiO2": 2.0 * x})
+        ca -= x; mg -= x; si -= 2.0 * x
+    if ca > 0 and fe > 0 and si > 0:
+        x = min(ca, fe, si / 2.0)
+        take("hedenbergite", {"CaO": x, "FeO": x, "SiO2": 2.0 * x})
+        ca -= x; fe -= x; si -= 2.0 * x
+    if fe3 > 0 and fe > 0:
+        x = min(fe3, fe)
+        take("magnetite", {"Fe2O3": x, "FeO": x})
+        fe3 -= x; fe -= x
+    if fe3 > 0:
+        take("hematite", {"Fe2O3": fe3})
+        fe3 = 0.0
+    if mg > 0 and si > 0:
+        x = min(mg, si)
+        take("enstatite", {"MgO": x, "SiO2": x})
+        mg -= x; si -= x
+    if fe > 0 and si > 0:
+        x = min(fe, si)
+        take("ferrosilite", {"FeO": x, "SiO2": x})
+        fe -= x; si -= x
+    if si > 1e-12:
+        take("quartz", {"SiO2": si})
+    elif si < 0:
+        deficit = -si
+        x = min(deficit / 2.0, al)
+        if x > 0:
+            take("nepheline", {"Al2O3": x, "Na2O": x, "SiO2": 2.0 * x})
+            al -= x; na -= x; deficit -= 2.0 * x
+        if deficit > 1e-12 and k > 0:
+            x = min(deficit / 2.0, k)
+            take("leucite", {"K2O": x, "Al2O3": x, "SiO2": 2.0 * x})
+    total = sum(mass.values())
+    return {name: 100.0 * grams / total for name, grams in mass.items()} if total > 0 else {}
+
+
 def independent_checks(tasks: dict[str, dict[str, Any]], answers: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
     checks: list[dict[str, Any]] = []
 
@@ -234,6 +313,31 @@ def independent_checks(tasks: dict[str, dict[str, Any]], answers: dict[str, dict
             "computed": computed, "passed": computed == expected,
             "method": "independent IUGS TAS boundary lookup from prompt",
         })
+
+    # CIPW norms recomputed from prompt oxide values with a separate implementation.
+    for task_id in ("pet-001", "pet-002", "pet-003"):
+        norm = _cipw_norm(parse_assignments(tasks[task_id]["prompt"]))
+        if task_id == "pet-001":
+            for key_name in ("quartz", "orthoclase", "albite"):
+                add(task_id, key_name, norm.get(key_name, 0.0),
+                    "independent oxide-mole CIPW allocation from prompt")
+            add(task_id, "norm_sum", sum(norm.values()),
+                "independent CIPW norm mass-normalised sum (100)")
+        elif task_id == "pet-002":
+            for key_name in ("anorthite", "diopside", "quartz"):
+                add(task_id, key_name, norm.get(key_name, 0.0),
+                    "independent oxide-mole CIPW allocation from prompt")
+        else:
+            add(task_id, "quartz", norm.get("quartz", 0.0),
+                "independent oxide-mole CIPW allocation from prompt")
+            computed_under = "quartz" not in norm
+            expected = next(spec["value"] for spec in answers["pet-003"].get("booleans", [])
+                            if spec["key"] == "undersaturated")
+            checks.append({
+                "task_id": "pet-003", "key": "undersaturated", "expected": expected,
+                "computed": computed_under, "passed": computed_under == expected,
+                "method": "independent CIPW residual-silica branch from prompt",
+            })
 
     # --- Ore deposits ---
     nums = [float(x) for x in re.findall(r"\d+\.\d+", tasks["ore-001"]["prompt"])]
@@ -380,7 +484,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"independent recomputation: {sum(1 for c in report['independent_checks'] if c['passed'])}/{len(report['independent_checks'])} checks passed across {len(report['independent_tasks'])} tasks")
         for c in report["independent_checks"]:
             status = "ok" if c["passed"] else "FAIL"
-            computed = f"{c['computed']:.6g}" if isinstance(c["computed"], (int, float)) else str(c["computed"])
+            computed = (f"{c['computed']:.6g}"
+                        if isinstance(c["computed"], (int, float)) and not isinstance(c["computed"], bool)
+                        else str(c["computed"]))
             tol = c.get("tolerance", "exact")
             print(f"  [{status}] {c['task_id']}.{c['key']}: expected={c['expected']} computed={computed} tol={tol} ({c['method']})")
         print(f"provenance-only tasks (not recomputable from prompt alone): {', '.join(report['provenance_only_tasks']) or 'none'}")
