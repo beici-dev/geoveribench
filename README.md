@@ -134,17 +134,34 @@ Tools: `list_tasks`, `get_task`, `grade_answer`, `leaderboard`.
 It exposes prompts and schemas, never reference answers in `get_task`, and returns deterministic
 grades for submitted JSON responses.
 
+## Companion integrations
+
+- **Agent skill:** [`integrations/agent-skill/`](integrations/agent-skill/README.md) is an
+  instructions-only OpenCode skill for the GeoVeriBench stdio MCP server (`list_tasks`,
+  `get_task`, `grade_answer`, `leaderboard`). It requires the agent to report returned scores
+  verbatim, warns that `grade_answer` exposes per-check `expected` values for debugging and must
+  not be used as an iterative oracle during model evaluation, and repeats the single-run
+  snapshot caveats. The README includes an OpenCode MCP config example.
+- **claimforge numeric-provenance audit:** [`integrations/claimforge/`](integrations/claimforge/README.md)
+  provides an optional adapter that flattens `results/leaderboard.json` into a claimforge
+  manifest and checks [`BENCHMARK_BRIEF.md`](integrations/claimforge/BENCHMARK_BRIEF.md). Locally
+  verified against claimforge 1.3.0: **PASS** with 17 decimals checked and 0 unexplained; a
+  tampered `0.619` copy returns **REJECT**. claimforge is a separate AGPL-3.0-or-later project
+  (CLI + OpenCode plugin, no MCP server in 1.3.0); it proves numeric provenance, not truth, is
+  not bundled, and is not required to use GeoVeriBench.
+
 ## Repository layout
 
 ```text
 tasks/                 public task prompts and answer schemas
 answers/               frozen reference answers
 src/geoveribench/      tasks, graders, runner, CLI, MCP server
-tests/                 deterministic unit and MCP smoke tests
+tests/                 deterministic unit, MCP smoke, and integration tests
 scripts/               task generator, result renderer, site-data builder
 results/               committed baseline run, leaderboard, BASELINE.md
 site/                  static editorial benchmark site (GitHub Pages)
-.github/workflows/     CI
+integrations/          optional agent skill and claimforge manifest adapter
+.github/workflows/     CI and Pages
 ```
 
 ## Upstream sources and citation

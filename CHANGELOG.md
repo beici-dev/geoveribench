@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `integrations/agent-skill/`: instructions-only OpenCode skill for the GeoVeriBench stdio
+  MCP server, with an MCP config example and explicit rules against using `grade_answer` as an
+  iterative oracle during model evaluation.
+- `integrations/claimforge/`: optional read-only adapter flattening
+  `results/leaderboard.json` into a claimforge manifest, allowlist for model-identifier tokens,
+  and a verified baseline brief (`BENCHMARK_BRIEF.md`). Verified locally against claimforge
+  1.3.0 (PASS, 17 decimals checked, 0 unexplained; tampered decimal -> REJECT). claimforge is
+  not bundled and no claimforge MCP server exists in v1.3.0.
+
 ## v0.1.0 — 2026-12-18
 
 Initial public alpha release of GeoVeriBench.
