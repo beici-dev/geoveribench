@@ -37,6 +37,8 @@ def main(argv: list[str] | None = None) -> int:
     pr.add_argument("--out", type=Path, default=Path("results"))
     pr.add_argument("--cli", help="path to OpenCode CLI")
     pr.add_argument("--delay", type=float, default=0.2)
+    pr.add_argument("--timeout", type=int, default=60, help="per-request timeout in seconds")
+    pr.add_argument("--concurrency", type=int, default=1, help="parallel model requests")
     pr.add_argument("--reference", action="store_true", help="use frozen reference answers (smoke test)")
 
     pg = sub.add_parser("grade", help="grade a single response")
@@ -59,6 +61,8 @@ def main(argv: list[str] | None = None) -> int:
             cli=args.cli,
             delay=args.delay,
             reference=args.reference,
+            timeout=args.timeout,
+            concurrency=args.concurrency,
         )
         print(json.dumps(payload["summary"], ensure_ascii=False, indent=2))
         return 0
