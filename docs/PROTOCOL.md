@@ -33,7 +33,7 @@ The committed v0.2 baseline uses:
 | models | 3 (see `results/leaderboard.json` for exact IDs and variants) |
 | repeats per (model, task) | 3 independent calls |
 | per-call timeout | 90 s |
-| retries | 0 (a failed call is not retried; it scores 0 and stays in the denominator) |
+| retries | 2 for **HTTP transport errors only** (`5xx`/HTTP failures); timeouts are not retried and score 0 in the denominator |
 | concurrency | 6 |
 | adapter | local OpenCode Go `generate/text` CLI adapter |
 | sampling controls | none exposed by the remote API; repeats measure run-to-run variability, not fixed seeds |
@@ -43,10 +43,14 @@ checks, parse error, final error, error kind (`timeout`, `http`, `other`), list 
 retry count, latency, response text, and per-check `got`/`expected` values for audit. References
 are loaded once at run start and frozen for the duration of the run.
 
-The CLI supports `--repeats N` and `--retries R` for other protocols. If retries are used, the
-payload records `retry_policy`, the number of retry calls, and all attempt errors, so that a retry
-protocol is never confused with the no-retry baseline. A retry-enabled run is a different
-protocol and must be reported separately.
+The CLI supports `--repeats N` and `--retries R`. `--retries` applies only to errors classified as
+`http` (transport/gateway failures such as HTTP 502); timeouts are never retried. The payload
+records `retry_policy`, every attempt error, retry counts, and the summary reports
+`transport_errors_observed` and `recovered_after_retry` alongside final `errors`, `timeouts`, and
+`http_errors`, so transport recovery is visible and not confused with model success. A
+no-retry run is a different protocol and must be reported separately. A high-concurrency pilot
+with `--retries 0` (32/216 HTTP 5xx errors, scores depressed) is preserved under `results/pilots/`
+and is **not** used as the v0.2 baseline; the baseline uses up to 2 HTTP transport retries.
 
 ## Statistics and uncertainty
 
@@ -61,8 +65,10 @@ protocol and must be reported separately.
   best. Reporting a future repeated-run study should add uncertainty over tasks and attempts
   explicitly before making comparative claims.
 - The summary also reports `errors`, `timeouts`, `http_errors`, `other_errors`, `parse_errors`,
-  `error_rate`, and `retries_used` separately. Parse failures include empty responses from failed
-  calls under the current grader interface, so `parse_errors >= errors` can occur.
+  `error_rate`, `retries_used`, `transport_errors_observed`, and `recovered_after_retry`
+  separately. Parse failures include empty responses from failed calls under the current grader
+  interface, so `parse_errors >= errors` can occur. Failed calls from all attempts are zero-score
+  attempts; transport errors observed and recovered are also reported.
 
 ## What the baseline measures and does not measure
 
@@ -84,7 +90,7 @@ python -m geoveribench.cli run \
   --model opencode-go/deepseek-v4.1-flash#high \
   --model opencode-go/hy4-flash#high \
   --adapter opencode --timeout 90 --concurrency 6 \
-  --repeats 3 --retries 0 --out results
+  --repeats 3 --retries 2 --out results
 python scripts/render_results.py
 python scripts/build_site_data.py
 ```

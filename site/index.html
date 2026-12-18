@@ -106,7 +106,7 @@
 
     .board { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: start; }
     .board-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    .board-table th { text-align: left; font: 600 11px/1.4 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); padding: 0 0 10px; border-bottom: 1px solid var(--ink); }
+    .board-table th { text-align: left; font: 600 11px/1.4 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); padding: 0 0 10px; border-bottom: 1px solid var(--ink); white-space: nowrap; }
     .board-table td { padding: 14px 0; border-bottom: 1px solid var(--line); vertical-align: middle; }
     .board-table td.num, .board-table th.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
     .board-table .model { font-weight: 600; }
@@ -175,6 +175,9 @@
       .hero h1 { font-size: clamp(42px, 13.5vw, 58px); }
       .hero-aside { grid-template-columns: 1fr 1fr; }
       .board-table { font-size: 13px; }
+      .board-table .ci, .board-table .attempts { display: none; }
+      .board-table th, .board-table td { white-space: nowrap; }
+      .board-table td.errors { white-space: normal; }
       table.tasks .diff { display: none; }
     }
   </style>
@@ -306,6 +309,6 @@ python -m geoveribench.mcp_server
     <div>Verifiable AI for mineralogy, petrology, and ore deposits.</div>
   </div>
 </footer>
-<script src="app.js"></script>
+<script src="app.js?v=0.2.0"></script>
 </body>
 </html>

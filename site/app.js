@@ -105,7 +105,7 @@
     var table = el("table", "board-table");
     var thead = document.createElement("thead");
     var hr = document.createElement("tr");
-    [["Model", ""], ["Overall", "num"], ["95% CI", "num"], ["Attempts", "num"], ["Errors (timeout / HTTP / other)", "num"]].forEach(function (pair) {
+    [["Model", ""], ["Overall", "num"], ["95% CI", "num ci"], ["Attempts", "num attempts"], ["Errors", "num errors"]].forEach(function (pair) {
       var th = el("th", pair[1], pair[0]);
       if (pair[1]) th.scope = "col";
       hr.appendChild(th);
@@ -120,11 +120,11 @@
       var tdScore = el("td", "num");
       tdScore.appendChild(el("span", "score", (Number(r.overall || 0)).toFixed(3)));
       tr.appendChild(tdScore);
-      tr.appendChild(el("td", "num", ciText(r)));
+      tr.appendChild(el("td", "num ci", ciText(r)));
       var attempts = r.attempts !== undefined ? r.attempts : r.tasks;
       var attemptsText = attempts + (r.tasks !== undefined ? " (" + r.tasks + "×" + (r.repeats || 1) + ")" : "");
-      tr.appendChild(el("td", "num", attemptsText));
-      tr.appendChild(el("td", "num", errorText(r)));
+      tr.appendChild(el("td", "num attempts", attemptsText));
+      tr.appendChild(el("td", "num errors", errorText(r)));
       tbody.appendChild(tr);
     });
     table.appendChild(tbody);
@@ -153,7 +153,7 @@
       chart.appendChild(wrap);
     });
     var nTasks = (rows[0] && rows[0].tasks) || 24;
-    var note = el("div", "board-note", "Bars show mean weighted check fraction per track. Failed calls and parse failures stay in the denominator as zero scores. 95% CI is a normal approximation across per-task means; reads as a stability check, not a stable ranking.");
+    var note = el("div", "board-note", "Errors = total (timeout / HTTP / other). Bars show mean weighted check fraction per track. Failed calls and parse failures stay in the denominator as zero scores. 95% CI is a normal approximation across per-task means; read it as a stability check, not a stable ranking.");
     chart.appendChild(note);
 
     if (meta) {

@@ -47,13 +47,14 @@ every metric to its source, for example:
 
 Verified locally on 2026-12-18 against claimforge `1.3.0` with the committed leaderboard:
 
-- `leaderboard_manifest.py` produced 17 slots from `results/leaderboard.json`.
+- `leaderboard_manifest.py` produced **64 slots** from the v0.2 `results/leaderboard.json`
+  (three models, including attempts, intervals, error taxonomy, and transport-retry fields).
 - `claimforge audit integrations/claimforge/BENCHMARK_BRIEF.md -m <manifest> --allowlist integrations/claimforge/allowlist.txt`
-  returned **PASS**: `numbers.checked = 17`, `numbers.unexplained = 0`, `claims.checks = 4`,
+  returned **PASS**: `numbers.checked = 23`, `numbers.unexplained = 0`, `claims.checks = 4`,
   `claims.triggered = 0`, `issues = []`, exit code 0.
-- A tampered copy with `0.619` in place of `0.618` returned **REJECT**: `unexplained = 1`,
-  issue `unexplained_number` at line 10 (`0.619 is not in the manifest and not allow-listed`),
-  exit code 1. The optional pytest tests exercise both directions when `CLAIMFORGE_CLI` is set.
+- A tampered copy with one decimal replaced by an unknown value returned **REJECT**:
+  `unexplained = 1`, issue `unexplained_number`, exit code 1. The optional pytest tests exercise
+  both directions when `CLAIMFORGE_CLI` is set (verified locally with claimforge 1.3.0).
 
 Run the optional live tests with:
 

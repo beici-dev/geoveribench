@@ -47,12 +47,21 @@ def main() -> None:
                 lat=float(r.get("mean_latency_s", 0.0)),
             )
         )
+    retries_used = sum(int(r.get("retries_used", 0)) for r in rows)
+    transport_observed = sum(int(r.get("transport_errors_observed", 0)) for r in rows)
+    recovered = sum(int(r.get("recovered_after_retry", 0)) for r in rows)
     lines += [
         "",
-        "Protocol: summary v{ver}; repeats per task: {rep}; retries: {ret}. Failed calls and parse failures remain in the denominator as zero scores. 95% CI is a normal approximation across per-task mean scores, not a stable ranking.".format(
+        "Protocol: summary v{ver}; repeats per task: {rep}; HTTP-transport retry limit: {ret}. "
+        "Retry calls used: {used} (HTTP transport errors observed: {obs}, recovered after retry: {rec}). "
+        "Failed calls and parse failures remain in the denominator as zero scores. 95% CI is a normal "
+        "approximation across per-task mean scores, not a stable ranking.".format(
             ver=data.get("summary_version", "0.1"),
             rep=data.get("repeats", 1),
             ret=data.get("retries", 0),
+            used=retries_used,
+            obs=transport_observed,
+            rec=recovered,
         ),
     ]
     text = "\n".join(lines)
