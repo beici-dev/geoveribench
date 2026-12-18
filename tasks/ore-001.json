@@ -1,0 +1,21 @@
+{
+  "id": "ore-001",
+  "track": "ore-deposits",
+  "title": "Spatial cross-validation inflation on BC porphyry-Cu",
+  "difficulty": "core",
+  "prompt": "On a British Columbia stream-sediment porphyry-Cu prospectivity task, random cross-validation reports AUC 0.922 while spatial block cross-validation reports AUC 0.876. Compute the optimism gap (random AUC minus spatial AUC) and state whether 'use spatial cross-validation' is a single well-defined instruction independent of block size.",
+  "answer_format": {
+    "inflation": "number",
+    "single_well_defined_number": "boolean"
+  },
+  "source": {
+    "repo": "bc-prospectivity",
+    "file": "README.md",
+    "license": "MIT"
+  },
+  "tags": [
+    "spatial-cv",
+    "leakage",
+    "prospectivity"
+  ]
+}

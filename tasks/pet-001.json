@@ -1,0 +1,23 @@
+{
+  "id": "pet-001",
+  "track": "petrology",
+  "title": "CIPW norm of Le Maitre average granite",
+  "difficulty": "core",
+  "prompt": "Compute the CIPW normative mineralogy (wt%) for the Le Maitre average granite analysis: SiO2=71.3, TiO2=0.31, Al2O3=14.32, Fe2O3=1.21, FeO=1.64, MnO=0.05, MgO=0.71, CaO=1.84, Na2O=3.68, K2O=4.07, P2O5=0.12. Report quartz, orthoclase, albite, and the sum of all normative minerals.",
+  "answer_format": {
+    "quartz": "number",
+    "orthoclase": "number",
+    "albite": "number",
+    "norm_sum": "number"
+  },
+  "source": {
+    "repo": "petrocalc",
+    "file": "tests/test_petrocalc.py",
+    "license": "MIT"
+  },
+  "tags": [
+    "cipw",
+    "granite",
+    "norm"
+  ]
+}

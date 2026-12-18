@@ -1,0 +1,15 @@
+{
+  "labels": [
+    {
+      "key": "tas_name",
+      "value": "rhyolite"
+    }
+  ],
+  "numeric": [
+    {
+      "key": "eu_anomaly",
+      "value": 1.0,
+      "tol": 0.01
+    }
+  ]
+}

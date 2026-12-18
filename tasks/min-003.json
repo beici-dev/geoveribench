@@ -1,0 +1,20 @@
+{
+  "id": "min-003",
+  "track": "mineralogy",
+  "title": "Olivine Fo content is molar, not weight",
+  "difficulty": "core",
+  "prompt": "An olivine analysis (wt%) is: SiO2=40.8735, MgO=49.3518, FeO=9.7747. Compute the forsterite content Fo (mol% Mg2SiO4 in the olivine solid solution).",
+  "answer_format": {
+    "fo_mol_percent": "number"
+  },
+  "source": {
+    "repo": "minform",
+    "file": "tests/test_minform.py",
+    "license": "Apache-2.0"
+  },
+  "tags": [
+    "olivine",
+    "solid-solution",
+    "molar-ratio"
+  ]
+}

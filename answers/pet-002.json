@@ -1,0 +1,19 @@
+{
+  "numeric": [
+    {
+      "key": "anorthite",
+      "value": 27.2831,
+      "tol": 0.5
+    },
+    {
+      "key": "diopside",
+      "value": 14.3979,
+      "tol": 0.5
+    },
+    {
+      "key": "quartz",
+      "value": 0.0,
+      "tol": 0.1
+    }
+  ]
+}

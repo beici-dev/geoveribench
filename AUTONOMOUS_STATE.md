@@ -1,0 +1,27 @@
+# GeoVeriBench 3-hour autonomous creator sprint
+
+Window: 2026-12-18 16:40–19:40 Asia/Shanghai (expires 3 hours after creation).
+Main line: AI company portfolio; domain: mineralogy / petrology / ore deposits; aesthetic bar: top-tier.
+
+## Rules for every run
+
+1. Read `<local-path>`, this file, and `git -C <local-path> status/log`.
+2. Do ONE bounded increment (target 10–15 min of work), test it, commit and push if green.
+3. Never fabricate results, citations, users, or publication claims. No credentials/tokens in output.
+4. Update the log below with date/time, commit, files, verification, next step.
+5. External publishing (GitHub release/Pages/dev.to/Hashnode) only after verification and never duplicate.
+6. Keep UTF-8 files via write/edit tools; PowerShell here-strings corrupt Chinese.
+
+## Checklist (do in order; skip completed, mark honestly)
+
+- [ ] GVB-0: initial commit, tests green, GitHub repo public, CI green
+- [ ] GVB-1: real baseline evaluation v0.1 on at least 2 models × all 12 tasks; commit `results/`; truthful table in README
+- [ ] GVB-2: world-class visual landing/benchmark site in `site/` (open editorial design, typography, responsive, accessible, no AI-slop, real data only); enable GitHub Pages; verify live URL
+- [ ] GVB-3: README hero + clean badges + crisp task/leaderboard tables; release v0.1.0 with notes and tags
+- [ ] GVB-4: companion `claimforge` MCP / agent-skill integration proposal or wrapper in repo; test; document honestly
+- [ ] GVB-5: launch article (dev.to via browser; cross-post Hashnode with canonical) about verifiable geoscience AI benchmark; verify live and update profile README link if appropriate
+- [ ] GVB-6: final 3-hour report: what shipped, real numbers, links, remaining gaps
+
+## Log
+
+- 2026-12-18 16:40 — Scaffold created locally: package, 12 tasks × 3 tracks, deterministic graders, opencode/openai adapters, MCP stdio server, tests, CI, README, state file. Next: run pytest, init git, create GitHub repo, push, verify CI.

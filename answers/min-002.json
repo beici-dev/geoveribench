@@ -1,0 +1,19 @@
+{
+  "numeric": [
+    {
+      "key": "fe3_23O",
+      "value": 0.0,
+      "tol": 0.01
+    },
+    {
+      "key": "fe3_13eCNK",
+      "value": 0.0,
+      "tol": 0.01
+    },
+    {
+      "key": "total_anions",
+      "value": 24.0,
+      "tol": 0.01
+    }
+  ]
+}

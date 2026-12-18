@@ -1,0 +1,30 @@
+{
+  "numeric": [
+    {
+      "key": "fe3_23O",
+      "value": 1.7167166068195243,
+      "tol": 0.02
+    },
+    {
+      "key": "fe3_13eCNK",
+      "value": 0.8780553399298348,
+      "tol": 0.02
+    },
+    {
+      "key": "mg_23O",
+      "value": 98.70581614223349,
+      "tol": 0.5
+    },
+    {
+      "key": "mg_13eCNK",
+      "value": 76.03494077318501,
+      "tol": 0.5
+    }
+  ],
+  "booleans": [
+    {
+      "key": "bases_diverge",
+      "value": true
+    }
+  ]
+}

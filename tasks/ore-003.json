@@ -1,0 +1,21 @@
+{
+  "id": "ore-003",
+  "track": "ore-deposits",
+  "title": "I6 bound without resuspension",
+  "difficulty": "core",
+  "prompt": "In the I6 round-4 two-dimensional Darcy open-valve flow-field model with particle aggregation and permanent burial but no resuspension, capture heights up to 10 m are tested. What is the reported maximum downstream-half yield, and does the minimum-channelization bound hold in this no-resuspension case?",
+  "answer_format": {
+    "max_downstream_yield": "number",
+    "bound_holds": "boolean"
+  },
+  "source": {
+    "repo": "ore-aggregation",
+    "file": "i6_channelization_bound/round4_2d_resuspension/ROUND4_2D_RESUSPENSION.md",
+    "license": "MIT"
+  },
+  "tags": [
+    "colloidal-transport",
+    "fault-valve",
+    "channelization"
+  ]
+}

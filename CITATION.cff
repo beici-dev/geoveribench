@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "GeoVeriBench: verifiable AI for mineralogy, petrology, and ore deposits"
+message: "If you use this benchmark or tooling, please cite it as below."
+type: software
+authors:
+  - name: beici-dev
+version: 0.1.0
+date-released: "2026-12-18"
+license: MIT
+repository-code: "https://github.com/beici-dev/geoveribench"
+keywords:
+  - geoscience
+  - mineralogy
+  - petrology
+  - ore deposits
+  - LLM evaluation
+  - agents
+  - MCP
+  - reproducibility
