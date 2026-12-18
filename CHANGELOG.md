@@ -15,6 +15,10 @@
   `california.json`, `ore-aggregation/.../round4_summary.json`, `round4_no_resuspension_H.csv`)
   with SHA-256 hashes recorded in `VALIDATION.md`. This verifies cited constants, not an
   independent re-run of the upstream models.
+- Upstream fix merged for the `min-001` residual defect: `beici-dev/minform` PR #2
+  (<https://github.com/beici-dev/minform/pull/2>, merge commit `99978a8`) corrects the 13eCNK
+  oxygen-balance bisection, adds the regression test, and updates the README/figure; issue #1
+  closed. Archived minform Zenodo v0.1.2 predates the fix.
 
 ## v0.2.0 — 2026-12-18
 

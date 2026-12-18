@@ -81,3 +81,10 @@ that external validation be solved by us without external reviewers.
   Tests: 63 passed, 2 skipped without claimforge; 65 passed with local claimforge 1.3.0. Archived
   v0.2.0 snapshot/Zenodo record remain unchanged (34/34 record); README/VALIDATION/CHANGELOG/
   claimforge brief synced on main.
+- 2026-12-19 — Upstream handling/discoverability: fixed `beici-dev/minform` issue #1 on branch
+  `fix/13ecnk-ferric-oxygen-balance` (corrected inverted bisection in `ferric_from_oxygen`, added
+  regression test pinning 13eCNK Fe3 0.700533 / Mg# 72.6609 / 23.000 oxygens, updated README example
+  and regenerated `docs/overview.png`), opened PR #2, all CI matrix jobs (3.10/3.11/3.12) passed and
+  merged (merge commit `99978a8`; issue #1 auto-closed; follow-up docs link commit `146c403`).
+  Set minform homepage to portfolio site and added discoverability topics to minform and
+  GeoVeriBench; cross-linked resolution in VALIDATION/report/CHANGELOG.
