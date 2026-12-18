@@ -50,7 +50,11 @@ the upstream project. Their source repository and file are named on every task, 
 pair is still subject to structural and discrimination tests. This boundary is stated rather than
 blurred. The CIPW tasks are now recomputed by an independent oxide-mole implementation in the
 harness (matching the task source's simplified CIPW convention), with additional comparison of the
-granite feldspars to the published Le Maitre values recorded in the upstream README.
+granite feldspars to the published Le Maitre values recorded in the upstream README. Upstream
+`petrocalc` now also reports unallocated oxides (`leftover_oxide_moles`, CLI warning) via
+[PR #2](https://github.com/beici-dev/petrocalc/pull/2) (merge commit `9129bb3`); normative
+percentages are unchanged, and full undersaturation conversion remains tracked in
+[beici-dev/petrocalc#1](https://github.com/beici-dev/petrocalc/issues/1).
 
 ### Source-fidelity audit for the report-constant tasks
 

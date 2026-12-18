@@ -19,6 +19,10 @@
   (<https://github.com/beici-dev/minform/pull/2>, merge commit `99978a8`) corrects the 13eCNK
   oxygen-balance bisection, adds the regression test, and updates the README/figure; issue #1
   closed. Archived minform Zenodo v0.1.2 predates the fix.
+- Upstream `petrocalc` PR #2 (<https://github.com/beici-dev/petrocalc/pull/2>, merge commit
+  `9129bb3`) adds `leftover_oxide_moles` reporting and CLI warnings for compositions the simplified
+  CIPW norm does not fully allocate (percentages unchanged); full undersaturation conversion remains
+  open in <https://github.com/beici-dev/petrocalc/issues/1>.
 
 ## v0.2.0 — 2026-12-18
 
