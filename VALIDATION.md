@@ -83,7 +83,8 @@ How the gap is being closed without inventing reviewers:
 - **Adversarial grader tests:** mutation, missing-key, empty, and garbage probes are part of the
   standard test suite and CI.
 - **Reproducible public artifact:** frozen tasks, raw baseline outputs with grader checks, and a
-  versioned release/archive (DOI at release time; see the repository release/CITATION metadata).
+  versioned release/archive on Zenodo at
+  [10.5281/zenodo.25386952](https://doi.org/10.5281/zenodo.25386952) (v0.2.0).
 - **Public call for review:** an open GitHub issue with a bounded checklist invites geoscientists
   and benchmark practitioners to verify or challenge specific tasks. Responses are recorded
   as-is; an empty response stays visibly empty.

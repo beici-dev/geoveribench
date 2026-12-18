@@ -7,7 +7,13 @@ authors:
 version: 0.2.0
 date-released: "2026-12-18"
 license: MIT
+doi: "10.5281/zenodo.25386952"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25386952"
+    description: "This release (v0.2.0)"
 repository-code: "https://github.com/beici-dev/geoveribench"
+url: "https://beici-dev.github.io/geoveribench/"
 keywords:
   - geoscience
   - mineralogy
