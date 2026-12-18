@@ -35,3 +35,42 @@ Main line: AI company portfolio; domain: mineralogy / petrology / ore deposits; 
 - 2026-12-18 19:12 — GVB-4 done. Commit `9275d55`: added `integrations/agent-skill/geoveribench/SKILL.md` + install README (OpenCode MCP config example, verbatim-score rule, warning that `grade_answer` per-check output exposes `expected` values and must not be an iterative oracle during model evaluation, snapshot caveats); added `integrations/claimforge/` with `leaderboard_manifest.py` (17 slots from `results/leaderboard.json`, source-tagged), `allowlist.txt` (model-identifier tokens `5.3`, `4.1`), `BENCHMARK_BRIEF.md`, and README documenting that claimforge v1.3.0 has no MCP server (CLI + OpenCode plugin), is AGPL-3.0-or-later and not bundled, and proves provenance not truth. Verification: full pytest without claimforge = 34 passed + 2 skipped; with local `CLAIMFORGE_CLI` (claimforge 1.3.0) = 36 passed. Live audit of `BENCHMARK_BRIEF.md` = PASS, `numbers.checked=17`, `unexplained=0`, `claims.checks=4`, `triggered=0`, exit 0; tampered `0.619` copy = REJECT (`unexplained_number` line 10), exit 1. README + CHANGELOG updated (Unreleased). Next: GVB-5 launch article on dev.to + canonical cross-post to Hashnode, verify live, then link from profile README if appropriate.
 - 2026-12-18 19:33 — GVB-5 done. Drafted honest launch article in `D:\Temp\opencode\devto_geoveribench_v010.md` (8,594 chars markdown; real 12-task baseline numbers, error breakdown, claimforge 17-decimal audit, limits, links). Published original on dev.to account `@beicidev` with tags `ai`, `science`, `opensource`: https://dev.to/beicidev/a-wrong-decimal-invalidates-the-interpretation-i-built-a-deterministic-geoscience-benchmark-and-2fh7 (HTTP 200; verified title, tags, rendered body length 8,052, key strings 0.618 / 0.417 / 17 decimals / REJECT / claimforge / repo URL; no duplicate post). Cross-posted same title/body to Hashnode (Evaluation Validity publication): https://evaluation-validity.hashnode.dev/a-wrong-decimal-invalidates-the-interpretation-i-built-a-deterministic-geoscience-benchmark-and-published-the-real-numbers (HTTP 200). First publish did not persist canonical; re-opened the published post edit page, set canonical URL via real checkbox/input events, saved with Update, and re-verified public page: `<link rel="canonical">` and `og:url` both now equal the dev.to original URL; body/title intact. Profile README `D:\beici-repos\beici-dev\README.md` Writing list updated with the article link and pushed (commit `7c7eee2`). Local draft HTTP server stopped and browser tabs closed. Next: GVB-6 final 3-hour report.
 - 2026-12-18 19:45 — GVB-6 done (3-hour window closed at 19:41:57). Wrote final sprint report `docs/SPRINT_2026-12-18.md`: shipped items, real baseline numbers and error breakdown, verification gate results, public links, key commits, and seven honest remaining gaps (12-task alpha / no CIs, transient HTTP 404 policy, no Zenodo DOI for GeoVeriBench, no external/peer validation, claimforge CLI-only integration, `grade_answer` debug expected exposure, reference-derivation risk). Final checks: pytest 34 passed + 2 skipped without claimforge (36 passed with local claimforge 1.3.0), CI on `a570de4` success (run `50286305905`), live site/data/release/dev.to/Hashnode all HTTP 200, site data 12 tasks + 2 models. All checklist items GVB-0..GVB-6 now complete; repository clean and synced.
+
+## Post-sprint v0.2.0 (user-approved continuation, 2026-12-18)
+
+User approved further quota use for repeated evaluation, authorized Zenodo publication, and asked
+that external validation be solved by us without external reviewers.
+
+- [x] Protocol v0.2: `--repeats 3`, `--retries` for HTTP transport errors only, timeout 90 s,
+      95% interval across per-task means, per-task `task_stats`, error taxonomy, retry accounting,
+      frozen answers for the run. `docs/PROTOCOL.md` added. Reference run:
+      `results/run_20261218-222211.json` (216 attempts, 3 models × 24 tasks × 3 repeats; 1 HTTP
+      transport error recovered by 1 retry; 53 final timeouts; GLM 2 extra non-error parse
+      failures). Scores: hy4-flash#high 0.694 [0.520,0.869], glm-5.3#high 0.684 [0.526,0.843],
+      deepseek-v4.1-flash#high 0.674 [0.494,0.853]; intervals overlap broadly, not a ranking.
+      Pilot with `--retries 0` (32/216 HTTP 5xx) preserved under `results/pilots/`, not baseline.
+- [x] Task set expanded from 12 to 24 (8 per track): min-005..008, pet-005..008, ore-005..008.
+- [x] MCP `grade_answer` hides per-check `expected` by default; `debug=true`/`grade --debug` for
+      local debugging only; skill/docs updated; tests added.
+- [x] Independent validation harness `scripts/validate_references.py` (no minform/petrocalc import;
+      closed-form Droop, endmembers, A/CNK, Mg#, REE, TAS, arithmetic): 34/34 checks across 18
+      tasks, 24/24 references perfect, 56 discrimination mutations 0 failures, 0 structural errors.
+      It found/corrected min-004 An 50.0 -> 48.508792 mol% and min-001 13eCNK Fe3/Mg# 0.878055/76.0349
+      -> 0.700533/72.6609; upstream report https://github.com/beici-dev/minform/issues/1.
+- [x] Validation docs/process: `VALIDATION.md`, `CONTRIBUTING.md`, `.github/ISSUE_TEMPLATE/validation_report.md`;
+      external human validation explicitly open (not claimed); public call issue
+      https://github.com/beici-dev/geoveribench/issues/1 opened, 0 external reports at release.
+- [x] Site v0.2: 24 tasks, 3 models, CI/attempts/errors; mobile table collapses CI/attempts below
+      520 px; desktop 1440 + mobile 390 visual audit in dark and light themes; no horizontal overflow;
+      cache-busted app.js; live site and data.json verified HTTP 200 (24 tasks, 3 models, proto 0.2);
+      Pages run 50315397503 success.
+- [x] claimforge adapter v0.2: 64-slot manifest, brief audit with claimforge 1.3.0 PASS
+      (23 decimals checked, 0 unexplained; tampered decimal -> REJECT).
+- [x] Docs/release: README rewritten for v0.2, CHANGELOG v0.2.0, `docs/RELEASE_v0.2.0.md`,
+      `docs/V0.2.0_REPORT.md`; tag `v0.2.0` points at `62121fe`; CI run 50315729136 success;
+      fresh clone of tag: pytest 63 passed 2 skipped, validation PASS; GitHub Release v0.2.0
+      published 2026-12-18T14:29:38Z with asset `geoveribench-v0.2.0.zip` (165,735 bytes,
+      SHA-256 4e8c8977dfe0215cdc7fd6e0d3883a5558f8786638465d0a859734c3ed6c2f7f); Zenodo record
+      25386952 published: version DOI 10.5281/zenodo.25386952, concept DOI 10.5281/zenodo.25386951,
+      uploaded file MD5 a2ff8f49267d6099830afd9c7b8d0d19 matches local; DOI resolves HTTP 200;
+      release page HTTP 200.

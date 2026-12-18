@@ -3,8 +3,9 @@
 Repeated-run protocol, 24 tasks, independent reference validation, and a cleaned-up MCP grading
 interface.
 
-- DOI: [10.5281/zenodo.25386952](https://doi.org/10.5281/zenodo.25386952)
+- DOI: [10.5281/zenodo.25386952](https://doi.org/10.5281/zenodo.25386952) (v0.2.0; concept DOI: [10.5281/zenodo.25386951](https://doi.org/10.5281/zenodo.25386951))
 - Live site: https://beici-dev.github.io/geoveribench/
+- External validation call: https://github.com/beici-dev/geoveribench/issues/1 (open; no external reports received yet)
 - Protocol: [`docs/PROTOCOL.md`](PROTOCOL.md)
 - Validation status: [`VALIDATION.md`](../VALIDATION.md)
 
