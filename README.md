@@ -12,7 +12,7 @@
 
 **Live benchmark site:** <https://beici-dev.github.io/geoveribench/>  
 **Repository:** <https://github.com/beici-dev/geoveribench> · **Release:** [v0.2.0](https://github.com/beici-dev/geoveribench/releases/tag/v0.2.0)  
-**Archive DOI:** `pending archive (will be linked here at v0.2.0 publication)`
+**Archive DOI:** [10.5281/zenodo.25386952](https://doi.org/10.5281/zenodo.25386952)
 
 > Deterministic, reference-checked geoscience micro-tasks for models and agents — no LLM judge,
 > repeated runs with uncertainty, explicit error reporting, and errors kept in the denominator.
@@ -227,6 +227,7 @@ Reference values are derived from the author's open-source projects `minform` (A
 `petrocalc` (MIT), `spatial-cv-lab` (Apache-2.0), `bc-prospectivity` (MIT), and
 `ore-aggregation` (MIT). See each task's `source` field and `NOTICE`.
 
-Citation metadata is in `CITATION.cff`; archived releases are on Zenodo (pending archive (will be linked here at v0.2.0 publication)).
+Citation metadata is in `CITATION.cff`; archived releases are on Zenodo at
+[10.5281/zenodo.25386952](https://doi.org/10.5281/zenodo.25386952).
 Code and benchmark content are MIT licensed. This is an alpha research benchmark and is not
 peer reviewed.

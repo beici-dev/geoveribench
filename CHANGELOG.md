@@ -2,6 +2,9 @@
 
 ## v0.2.0 — 2026-12-18
 
+**DOI:** [10.5281/zenodo.25386952](https://doi.org/10.5281/zenodo.25386952)  
+**Live site:** <https://beici-dev.github.io/geoveribench/>
+
 ### Added
 
 - **12 new tasks (24 total; 3 tracks × 8):** `min-005`–`min-008` (pyroxene Wo-En-Fs, garnet
