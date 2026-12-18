@@ -74,3 +74,10 @@ that external validation be solved by us without external reviewers.
       25386952 published: version DOI 10.5281/zenodo.25386952, concept DOI 10.5281/zenodo.25386951,
       uploaded file MD5 a2ff8f49267d6099830afd9c7b8d0d19 matches local; DOI resolves HTTP 200;
       release page HTTP 200.
+- 2026-12-19 — Post-release validation increment (main, Unreleased): independent CIPW norm
+  recomputation for `pet-001`–`pet-003` raises validation to 43/43 checks across 21 tasks (only
+  `ore-002/003/004` remain provenance-only); optional `scripts/audit_sources.py` source-fidelity
+  audit passes 10/10 against local upstream result files with hashes recorded in `VALIDATION.md`.
+  Tests: 63 passed, 2 skipped without claimforge; 65 passed with local claimforge 1.3.0. Archived
+  v0.2.0 snapshot/Zenodo record remain unchanged (34/34 record); README/VALIDATION/CHANGELOG/
+  claimforge brief synced on main.

@@ -25,10 +25,10 @@ human reviewer who was not involved in building the tasks.
    individual numeric/alias/label/boolean check beyond tolerance must reduce the score; deleting
    any key must reduce the score; empty and non-JSON responses must score 0.0.
 
-### Latest local result (2026-12-18, v0.2 working tree)
+### Latest local result (2026-12-19, post-v0.2.0 main)
 
 - Tasks: **24** (3 tracks × 8 tasks)
-- Independent recomputation: **34/34 checks passed across 18 tasks**
+- Independent recomputation: **43/43 checks passed across 21 tasks**
 - Reference answers perfect: **24/24**
 - Discrimination mutations: **56 tested, 0 failures**; empty/garbage responses scored 0 for all
   tasks; missing-key probes failed as expected
@@ -39,15 +39,39 @@ human reviewer who was not involved in building the tasks.
 
 | Task group | Independent recomputation from prompt | Provenance-only (source-based) |
 |---|---|---|
-| Mineralogy | `min-001`, `min-002`, `min-003`, `min-004`, `min-005`, `min-006`, `min-007`, `min-008` | — |
-| Petrology | `pet-004` (Eu anomaly), `pet-005`, `pet-006`, `pet-007`, `pet-008` (TAS fields) | `pet-001`, `pet-002`, `pet-003` |
+| Mineralogy | `min-001`–`min-008` (all 8) | — |
+| Petrology | `pet-004`–`pet-008` (Eu anomaly, A/CNK, Mg#, REE, TAS) and `pet-001`–`pet-003` (independent oxide-mole CIPW implementation) | — |
 | Ore deposits | `ore-001`, `ore-005`, `ore-006`, `ore-007`, `ore-008` | `ore-002`, `ore-003`, `ore-004` |
 
-**Provenance-only tasks** are checks whose answers are report-specific constants or conceptual
-statements from the cited upstream project (CIPW norms, the I6 model outputs, TOST p-value). They
-are not recomputed from the prompt here; their risk is reference derivation error in the upstream
-project. Their source repository and file are named on every task, and the task/answer pair is
-still subject to structural and discrimination tests. This boundary is stated rather than blurred.
+**Provenance-only tasks** are the three ore-deposit checks whose answers are report-specific
+constants or conceptual statements from the cited upstream project (TOST p-value and the I6 model
+outputs). They are not recomputed from the prompt here; their risk is reference derivation error in
+the upstream project. Their source repository and file are named on every task, and the task/answer
+pair is still subject to structural and discrimination tests. This boundary is stated rather than
+blurred. The CIPW tasks are now recomputed by an independent oxide-mole implementation in the
+harness (matching the task source's simplified CIPW convention), with additional comparison of the
+granite feldspars to the published Le Maitre values recorded in the upstream README.
+
+### Source-fidelity audit for the report-constant tasks
+
+`python scripts/audit_sources.py --spatial-cv-lab <path> --ore-aggregation <path>` is an optional
+local audit (not run in CI because the upstream checkouts are not fetched there) that checks the
+report-constant prompts/references against the cited upstream result files and records their
+SHA-256 hashes. Local run on 2026-12-19: **10/10 checks passed**:
+
+- `spatial-cv-lab/out/paper_stats.json` (`sha256 7101b1e6…`): `independent_tost_p=8.418e-5`
+  matches `ore-002` (`8.4e-5 ± 1e-5`); `structured_slope=0.00139` and
+  `interaction_structured_block_p=0.5267` match `ore-007`.
+- `spatial-cv-lab/out/california.json` (`sha256 b67417b4…`): grid locatability `2x2=1.76`,
+  `40x40=3.72` match `ore-008`, and `3.72/1.76=2.113636`.
+- `ore-aggregation/.../round4_summary.json` (`sha256 0e32158c…`) and
+  `round4_no_resuspension_H.csv` (`sha256 536978be…`): no-resuspension maximum
+  `2.7699e-11` matches `ore-003` (`2.77e-11 ± 1e-11`) and the CSV maximum; resuspension yields
+  `0.19948` round to the prompt's `0.195–0.199` range for `ore-004`.
+
+This is fidelity checking against cited upstream files, not independent re-running of the upstream
+models. A different environment can re-run the script against the same upstream commit/files and
+compare the recorded hashes.
 
 ### Reference corrections found by this harness
 

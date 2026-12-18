@@ -20,8 +20,8 @@ def test_independent_reference_validation_passes():
     report = _load_validator().run_validation()
     assert report["ok"] is True
     assert report["tasks"] == 24
-    assert len(report["independent_tasks"]) >= 18
-    assert len(report["independent_checks"]) >= 34
+    assert len(report["independent_tasks"]) >= 21
+    assert len(report["independent_checks"]) >= 43
     assert all(c["passed"] for c in report["independent_checks"])
     assert report["structural_errors"] == []
     assert report["discrimination"]["reference_perfect"] == 24
@@ -29,3 +29,5 @@ def test_independent_reference_validation_passes():
     assert report["discrimination"]["failures"] == []
     assert "ore-005" in report["independent_tasks"]
     assert "min-004" in report["independent_tasks"]
+    assert "pet-001" in report["independent_tasks"]
+    assert report["provenance_only_tasks"] == ["ore-002", "ore-003", "ore-004"]

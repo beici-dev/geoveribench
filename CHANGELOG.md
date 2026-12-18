@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Independent validation harness now also recomputes the three CIPW petrology tasks
+  (`pet-001`–`pet-003`) with a separate oxide-mole norm implementation: **43/43 checks across 21
+  tasks** pass (24/24 reference answers perfect, 56 discrimination mutations 0 failures). Only
+  `ore-002`, `ore-003`, `ore-004` remain provenance-only (report constants), listed explicitly in
+  `VALIDATION.md`. README badge/summary and claimforge brief updated; the archived v0.2.0 snapshot
+  keeps its 34/34 record.
+- Added optional `scripts/audit_sources.py` source-fidelity audit: locally **10/10 checks** pass
+  against cited upstream result files (`spatial-cv-lab/out/paper_stats.json`,
+  `california.json`, `ore-aggregation/.../round4_summary.json`, `round4_no_resuspension_H.csv`)
+  with SHA-256 hashes recorded in `VALIDATION.md`. This verifies cited constants, not an
+  independent re-run of the upstream models.
+
 ## v0.2.0 — 2026-12-18
 
 **DOI:** [10.5281/zenodo.25386952](https://doi.org/10.5281/zenodo.25386952) (v0.2.0; concept [10.5281/zenodo.25386951](https://doi.org/10.5281/zenodo.25386951))  

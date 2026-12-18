@@ -17,7 +17,7 @@ Final errors were 53 timeouts in total and no final HTTP errors; one HTTP
 transport error was observed and recovered after one retry. The 95% intervals
 overlap broadly, so the differences between models are not a ranking.
 
-The independent validation harness (34 recomputed checks across 18 tasks,
+The independent validation harness (43 recomputed checks across 21 tasks,
 24/24 reference answers perfect, 56 discrimination mutations with 0 failures)
 and the provenance-only task list are recorded in `VALIDATION.md`. claimforge
 verifies numeric provenance, not scientific truth.
