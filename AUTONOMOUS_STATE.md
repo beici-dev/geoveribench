@@ -88,3 +88,10 @@ that external validation be solved by us without external reviewers.
   merged (merge commit `99978a8`; issue #1 auto-closed; follow-up docs link commit `146c403`).
   Set minform homepage to portfolio site and added discoverability topics to minform and
   GeoVeriBench; cross-linked resolution in VALIDATION/report/CHANGELOG.
+- 2026-12-19 — Upstream petrocalc handling: opened issue #1 (unreachable undersaturation branch /
+  hidden unallocated oxides), branch `fix/undersaturated-mass-balance` adds
+  `leftover_oxide_moles` residual + CLI warnings (percentages unchanged), tests and README
+  limitation; PR #2 (https://github.com/beici-dev/petrocalc/pull/2) CI 3.10/3.11/3.12 success and
+  merged (`9129bb3`); issue #1 remains open for full olivine/foid conversion. Set petrocalc
+  homepage to portfolio site, refreshed description and added topics; cross-linked in
+  VALIDATION/CHANGELOG.
