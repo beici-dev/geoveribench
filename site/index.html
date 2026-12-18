@@ -52,7 +52,7 @@
     :focus-visible { outline: 2px solid var(--petrol); outline-offset: 3px; }
     .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--paper); padding: 10px 14px; z-index: 20; }
     .skip:focus { left: 12px; top: 12px; }
-    .wrap { width: min(100% - 48px, var(--max)); margin: 0 auto; }
+    .wrap { width: min(calc(100% - 48px), var(--max)); margin: 0 auto; }
     .rule { border: 0; border-top: 1px solid var(--line); margin: 0; }
     .kicker {
       font: 600 11px/1.4 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--ink-3);
@@ -96,12 +96,12 @@
     .sec-head h2 { font: 500 clamp(30px, 4vw, 46px)/1.05 var(--serif); letter-spacing: -.03em; margin: 8px 0 0; }
     .sec-head p { color: var(--ink-2); margin: 0; max-width: 580px; font-size: 15.5px; }
     .index { display: grid; grid-template-columns: 1fr 1fr 1fr; border-top: 1px solid var(--line); }
-    .track { padding: 28px 28px 32px 0; border-bottom: 1px solid var(--line); min-height: 230px; display: flex; flex-direction: column; }
-    .track + .track { border-left: 1px solid var(--line); padding-left: 28px; }
-    .track .num { font: 500 13px var(--mono); color: var(--ink-3); }
-    .track h3 { font: 500 26px/1.1 var(--serif); margin: 26px 0 12px; letter-spacing: -.02em; }
-    .track p { color: var(--ink-2); font-size: 14.5px; margin: 0 0 22px; }
-    .track .tags { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px; }
+    .index .track { padding: 28px 28px 32px 0; border-bottom: 1px solid var(--line); min-height: 230px; display: flex; flex-direction: column; }
+    .index .track + .track { border-left: 1px solid var(--line); padding-left: 28px; }
+    .index .track .num { font: 500 13px var(--mono); color: var(--ink-3); }
+    .index .track h3 { font: 500 26px/1.1 var(--serif); margin: 26px 0 12px; letter-spacing: -.02em; }
+    .index .track p { color: var(--ink-2); font-size: 14.5px; margin: 0 0 22px; }
+    .index .track .tags { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px; }
     .tag { font: 600 11px/1 var(--sans); color: var(--ink-2); border: 1px solid var(--line); padding: 5px 7px; }
 
     .board { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: start; }
@@ -148,12 +148,14 @@
     footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
     footer a { border-bottom: 1px solid var(--line-strong); }
 
-    .reveal { opacity: 0; transform: translateY(12px); }
-    .js .reveal { transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
-    .js .reveal.in { opacity: 1; transform: none; }
+    .reveal { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero h1, .hero .lede, .hero-actions { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+      .hero-aside { animation: rise .8s .08s cubic-bezier(.2,.7,.2,1) both; }
+      @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .js .reveal { opacity: 1; transform: none; transition: none; }
       .bar-fill { transition: none; }
     }
     @media (max-width: 860px) {
@@ -163,13 +165,14 @@
       .hero-aside { border-left: 0; border-top: 1px solid var(--line); padding: 24px 0 0; grid-template-columns: repeat(3, 1fr); }
       .sec-head { grid-template-columns: 1fr; gap: 12px; }
       .index, .method { grid-template-columns: 1fr; }
-      .track + .track, .method-item + .method-item { border-left: 0; padding-left: 0; }
-      .track { min-height: 0; border-bottom: 1px solid var(--line); }
+      .index .track + .track, .method-item + .method-item { border-left: 0; padding-left: 0; }
+      .index .track { min-height: 0; border-bottom: 1px solid var(--line); }
       .chart { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 24px; }
       table.tasks td.track, table.tasks th.track { display: none; }
     }
     @media (max-width: 520px) {
-      .wrap { width: min(100% - 32px, var(--max)); }
+      .wrap { width: min(calc(100% - 32px), var(--max)); }
+      .hero h1 { font-size: clamp(42px, 13.5vw, 58px); }
       .hero-aside { grid-template-columns: 1fr 1fr; }
       .board-table { font-size: 13px; }
       table.tasks .diff { display: none; }
@@ -229,8 +232,10 @@
         <div><div class="kicker">02 / Baseline</div><h2 id="benchmark-title">Scores, with the failures left in.</h2></div>
         <p>Real runs via OpenCode Go; weighted check fraction per task. Timeouts and parse errors are reported, not hidden. Small alpha sample — read the method before comparing models.</p>
       </div>
-      <div class="board reveal" id="leaderboard" aria-live="polite">
-        <div class="pending">Loading baseline results…<small>Injected from committed results/leaderboard.json</small></div>
+      <div class="board reveal">
+        <div id="leaderboard" aria-live="polite">
+          <div class="pending">Loading baseline results…<small>Injected from committed results/leaderboard.json</small></div>
+        </div>
         <div class="chart" id="track-chart" aria-label="Per-track score chart"></div>
       </div>
       <p class="board-note" id="run-meta"></p>
