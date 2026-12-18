@@ -14,7 +14,7 @@ Main line: AI company portfolio; domain: mineralogy / petrology / ore deposits; 
 
 ## Checklist (do in order; skip completed, mark honestly)
 
-- [ ] GVB-0: initial commit, tests green, GitHub repo public, CI green
+- [x] GVB-0: initial commit, tests green, GitHub repo public, CI green
 - [ ] GVB-1: real baseline evaluation v0.1 on at least 2 models × all 12 tasks; commit `results/`; truthful table in README
 - [ ] GVB-2: world-class visual landing/benchmark site in `site/` (open editorial design, typography, responsive, accessible, no AI-slop, real data only); enable GitHub Pages; verify live URL
 - [ ] GVB-3: README hero + clean badges + crisp task/leaderboard tables; release v0.1.0 with notes and tags
@@ -25,3 +25,4 @@ Main line: AI company portfolio; domain: mineralogy / petrology / ore deposits; 
 ## Log
 
 - 2026-12-18 16:40 — Scaffold created locally: package, 12 tasks × 3 tracks, deterministic graders, opencode/openai adapters, MCP stdio server, tests, CI, README, state file. Next: run pytest, init git, create GitHub repo, push, verify CI.
+- 2026-12-18 16:42 — GVB-0 done. Commit `f3c0faf`; 29 tests passed; GitHub repo public https://github.com/beici-dev/geoveribench; first CI run success (workflow `ci`, push `f3c0faf`). Automation `aut_28850a996001N7yXDMDI1W5R3j` active: every 20 min, 17:01–19:41 Asia/Shanghai. Next: GVB-1 real baseline evaluation (2 models × 12 tasks).
