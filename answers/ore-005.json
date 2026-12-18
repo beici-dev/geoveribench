@@ -1,0 +1,19 @@
+{
+  "numeric": [
+    {
+      "key": "inflation_bc",
+      "value": 0.046,
+      "tol": 0.001
+    },
+    {
+      "key": "inflation_covertype",
+      "value": 0.041,
+      "tol": 0.001
+    },
+    {
+      "key": "mean_inflation",
+      "value": 0.0435,
+      "tol": 0.001
+    }
+  ]
+}

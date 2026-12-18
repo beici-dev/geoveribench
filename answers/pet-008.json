@@ -1,0 +1,14 @@
+{
+  "numeric": [
+    {
+      "key": "corundum",
+      "value": 0.800033,
+      "tol": 0.2
+    },
+    {
+      "key": "differentiation_index",
+      "value": 83.013349,
+      "tol": 1.0
+    }
+  ]
+}

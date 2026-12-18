@@ -31,10 +31,18 @@ TOOLS = [
     },
     {
         "name": "grade_answer",
-        "description": "Grade a model JSON response against the frozen reference answer.",
+        "description": (
+            "Grade a model JSON response against the frozen reference answer. Per-check expected "
+            "values are hidden by default; pass debug=true only for local debugging, never as an "
+            "iterative oracle during model evaluation."
+        ),
         "inputSchema": {
             "type": "object",
-            "properties": {"task_id": {"type": "string"}, "response": {"type": "string"}},
+            "properties": {
+                "task_id": {"type": "string"},
+                "response": {"type": "string"},
+                "debug": {"type": "boolean", "default": False},
+            },
             "required": ["task_id", "response"],
             "additionalProperties": False,
         },
@@ -83,7 +91,9 @@ def handle(msg: dict[str, Any]) -> dict[str, Any] | None:
                 data = {"id": t.id, "track": t.track, "title": t.title, "prompt": t.prompt, "answer_format": t.answer_format, "source": t.source}
             elif name == "grade_answer":
                 answer = load_answer(args["task_id"])
-                data = grade_response(args["response"], answer).to_dict()
+                data = grade_response(args["response"], answer).to_dict(
+                    include_expected=bool(args.get("debug", False))
+                )
             elif name == "leaderboard":
                 from pathlib import Path
                 p = Path("results/leaderboard.json")

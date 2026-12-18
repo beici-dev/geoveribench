@@ -31,7 +31,10 @@ UNDERSAT = {**BASALT, "SiO2": 38.0, "Na2O": 4.0, "K2O": 2.0}
 
 REF = {
     "amph_imp_23O": {"Fe3": 1.7167166068195243, "Mg#": 98.70581614223349, "Al_iv": 1.4019629001357812},
-    "amph_imp_13eCNK": {"Fe3": 0.8780553399298348, "Mg#": 76.03494077318501, "Al_iv": 1.2505555249166491},
+    # 13eCNK Fe3/Mg# corrected in v0.2: the true oxygen-balance root is x=0.398912
+    # (Fe3=0.700533, Mg#=72.6609); the v0.1 values 0.878055/76.0349 came from an inverted
+    # bisection in the upstream minform ferric_from_oxygen helper, found by independent validation.
+    "amph_imp_13eCNK": {"Fe3": 0.7005332172498531, "Mg#": 72.66085110443021, "Al_iv": 1.2505555249166491},
     "amph_sto_Fe3": 0.0,
     "granite": {"quartz": 27.9813, "orthoclase": 23.9828, "albite": 31.0492, "anorthite": 8.3205, "corundum": 0.8},
     "basalt": {"anorthite": 27.2831, "diopside": 14.3979, "quartz": 0.0, "albite": 25.2212},
@@ -105,7 +108,7 @@ def main():
     # Feldspar 50/50 albite-anorthite
     ALBITE = {"SiO2": 68.74, "Al2O3": 19.44, "Na2O": 11.82}
     ANORTHITE = {"SiO2": 43.20, "Al2O3": 36.65, "CaO": 20.15}
-    fmix = {k: round(0.5 * ALBITE.get(k, 0) + 0.5 * ANORTHITE.get(k, 0), 4) for k in set(ALBITE) | set(ANORTHITE)}
+    fmix = {k: round(0.5 * ALBITE.get(k, 0) + 0.5 * ANORTHITE.get(k, 0), 4) for k in ("SiO2", "Al2O3", "Na2O", "CaO")}
     make_task(
         "min-004", "mineralogy", "Plagioclase An content from a mixed analysis", "core",
         "A plagioclase analysis (wt%) is: " + oxide_table(fmix) + ". "
@@ -113,7 +116,7 @@ def main():
         {"an_mol_percent": "number"},
         {"repo": "minform", "file": "tests/test_minform.py", "license": "Apache-2.0"},
         ["feldspar", "plagioclase", "solid-solution"],
-        {"numeric": [{"key": "an_mol_percent", "value": 50.0, "tol": 2.0}]},
+        {"numeric": [{"key": "an_mol_percent", "value": 48.508792, "tol": 1.0}]},
     )
 
     # Petrology
@@ -218,6 +221,176 @@ def main():
             {"key": "revised_statement", "any_of": ["conditional lower bound", "conditional bound", "conditionally"]},
             {"key": "required_regime", "any_of": ["irreversible", "weak resuspension", "no resuspension", "low f_perm", "low permeability"]},
         ]},
+    )
+    # ------------------------------------------------------------------------------------------
+    # v0.2 additions: 12 more tasks (4 per track). References are frozen from the same upstream
+    # sources; scripts/validate_references.py re-derives the computable ones independently.
+    # ------------------------------------------------------------------------------------------
+
+    # Mineralogy: pyroxene Wo-En-Fs (ideal diopside analysis from minform round-trip tests)
+    make_task(
+        "min-005", "mineralogy", "Pyroxene Wo-En-Fs components from diopside", "core",
+        "A diopside analysis (wt%) is: SiO2=55.49, MgO=18.61, CaO=25.90. Recalculate the pyroxene "
+        "formula on a 6-oxygen, 4-cation basis and report wollastonite (Wo), enstatite (En), and "
+        "ferrosilite (Fs) components in mol%.",
+        {"wo_mol_percent": "number", "en_mol_percent": "number", "fs_mol_percent": "number"},
+        {"repo": "minform", "file": "tests/test_minform.py", "license": "Apache-2.0"},
+        ["pyroxene", "formula", "endmembers"],
+        {"numeric": [
+            {"key": "wo_mol_percent", "value": 50.0067, "tol": 0.5},
+            {"key": "en_mol_percent", "value": 49.9933, "tol": 0.5},
+            {"key": "fs_mol_percent", "value": 0.0, "tol": 0.5},
+        ]},
+    )
+    # Garnet 60/40 molar almandine-pyrope mixture expressed as oxide wt%.
+    make_task(
+        "min-006", "mineralogy", "Garnet Alm-Prp from a 60/40 solid solution", "core",
+        "A garnet analysis (wt%) is: SiO2=39.194, Al2O3=22.1704, MgO=10.5164, FeO=28.1192. "
+        "Recalculate the formula on a 12-oxygen, 8-cation basis and report almandine (Alm) and "
+        "pyrope (Prp) components in mol%.",
+        {"alm_mol_percent": "number", "prp_mol_percent": "number"},
+        {"repo": "minform", "file": "tests/test_minform.py", "license": "Apache-2.0"},
+        ["garnet", "formula", "endmembers"],
+        {"numeric": [
+            {"key": "alm_mol_percent", "value": 60.0, "tol": 1.0},
+            {"key": "prp_mol_percent", "value": 40.0, "tol": 1.0},
+        ]},
+    )
+    # Ternary feldspar Or50 Ab30 An20 (molar) expressed as oxide wt%.
+    make_task(
+        "min-007", "mineralogy", "Ternary feldspar Or-Ab-An recast", "core",
+        "A ternary feldspar analysis (wt%) is: K2O=8.6111, Al2O3=22.3702, SiO2=61.518, "
+        "Na2O=3.3995, CaO=4.1011. Recalculate the formula on an 8-oxygen basis and report "
+        "orthoclase (Or), albite (Ab), and anorthite (An) components in mol%.",
+        {"or_mol_percent": "number", "ab_mol_percent": "number", "an_mol_percent": "number"},
+        {"repo": "minform", "file": "tests/test_minform.py", "license": "Apache-2.0"},
+        ["feldspar", "ternary", "formula"],
+        {"numeric": [
+            {"key": "or_mol_percent", "value": 50.0, "tol": 1.5},
+            {"key": "ab_mol_percent", "value": 30.0, "tol": 1.5},
+            {"key": "an_mol_percent", "value": 20.0, "tol": 1.5},
+        ]},
+    )
+    # Fluorine occupies an anion site; on a fixed anion basis it lowers framework Si apfu.
+    make_task(
+        "min-008", "mineralogy", "Fluorine occupies an amphibole anion site", "core",
+        "An amphibole analysis (wt%) is: SiO2=45.0, TiO2=1.2, Al2O3=8.0, FeO=14.0, MnO=0.3, "
+        "MgO=13.0, CaO=11.0, Na2O=1.6, K2O=0.6, plus F=1.5. Recalculate the formula on a "
+        "24-anion basis in which F occupies an anion site together with O and OH. Report F atoms "
+        "per formula unit (f_apfu) and state whether including F lowers the Si atoms per formula "
+        "unit relative to the same analysis with F omitted on the same 24-anion basis.",
+        {"f_apfu": "number", "f_lowers_si": "boolean"},
+        {"repo": "minform", "file": "tests/test_minform.py", "license": "Apache-2.0"},
+        ["amphibole", "halogen", "anion-basis"],
+        {"numeric": [{"key": "f_apfu", "value": 0.730992, "tol": 0.02}],
+         "booleans": [{"key": "f_lowers_si", "value": True}]},
+    )
+
+    # Petrology: standard calculations on the same average compositions.
+    make_task(
+        "pet-005", "petrology", "Aluminium saturation index of average granite", "core",
+        "Using the Le Maitre average granite analysis SiO2=71.3, TiO2=0.31, Al2O3=14.32, "
+        "Fe2O3=1.21, FeO=1.64, MnO=0.05, MgO=0.71, CaO=1.84, Na2O=3.68, K2O=4.07, P2O5=0.12, "
+        "compute the aluminium saturation index A/CNK = mol Al2O3 / (mol CaO + mol Na2O + mol K2O) "
+        "using molar oxide proportions, and state whether the rock is peraluminous (A/CNK > 1).",
+        {"a_cnk": "number", "peraluminous": "boolean"},
+        {"repo": "petrocalc", "file": "tests/test_petrocalc.py", "license": "MIT"},
+        ["acnk", "aluminium-saturation", "granite"],
+        {"numeric": [{"key": "a_cnk", "value": 1.037306, "tol": 0.02}],
+         "booleans": [{"key": "peraluminous", "value": True}]},
+    )
+    make_task(
+        "pet-006", "petrology", "Molar Mg# of average basalt", "core",
+        "Using the average basalt analysis SiO2=49.2, TiO2=1.84, Al2O3=15.74, Fe2O3=3.79, "
+        "FeO=7.13, MnO=0.2, MgO=6.73, CaO=9.47, Na2O=2.91, K2O=1.1, P2O5=0.35, compute the "
+        "magnesium number Mg# = 100 * Mg / (Mg + Fe_total) in molar proportions, taking all iron "
+        "as Fe2+ (i.e. each mole of Fe2O3 contributes two moles of Fe2+).",
+        {"mg_number": "number"},
+        {"repo": "petrocalc", "file": "tests/test_petrocalc.py", "license": "MIT"},
+        ["mg-number", "basalt", "molar"],
+        {"numeric": [{"key": "mg_number", "value": 53.231, "tol": 0.5}]},
+    )
+    make_task(
+        "pet-007", "petrology", "Rare-earth chondrite normalisation", "core",
+        "A rock has La=0.474 ppm and Yb=0.340 ppm. Using McDonough & Sun (1995) chondrite "
+        "values La=0.237 ppm and Yb=0.170 ppm, compute the chondrite-normalised values La_N "
+        "and Yb_N, and the heavy-over-light ratio Yb_N / La_N.",
+        {"la_n": "number", "yb_n": "number", "yb_la_ratio": "number"},
+        {"repo": "petrocalc", "file": "tests/test_petrocalc.py", "license": "MIT"},
+        ["ree", "chondrite", "normalisation"],
+        {"numeric": [
+            {"key": "la_n", "value": 2.0, "tol": 0.05},
+            {"key": "yb_n", "value": 2.0, "tol": 0.05},
+            {"key": "yb_la_ratio", "value": 1.0, "tol": 0.05},
+        ]},
+    )
+    make_task(
+        "pet-008", "petrology", "Normative corundum and differentiation index", "core",
+        "Using the Le Maitre average granite analysis SiO2=71.3, TiO2=0.31, Al2O3=14.32, "
+        "Fe2O3=1.21, FeO=1.64, MnO=0.05, MgO=0.71, CaO=1.84, Na2O=3.68, K2O=4.07, P2O5=0.12, "
+        "compute the CIPW normative corundum content (wt%) and the Thornton-Tuttle "
+        "differentiation index (normative quartz + orthoclase + albite + nepheline + leucite).",
+        {"corundum": "number", "differentiation_index": "number"},
+        {"repo": "petrocalc", "file": "tests/test_petrocalc.py", "license": "MIT"},
+        ["cipw", "corundum", "differentiation-index"],
+        {"numeric": [
+            {"key": "corundum", "value": 0.800033, "tol": 0.2},
+            {"key": "differentiation_index", "value": 83.013349, "tol": 1.0},
+        ]},
+    )
+
+    # Ore deposits: arithmetic and interpretation checks on published project results.
+    make_task(
+        "ore-005", "ore-deposits", "Inflation across two unrelated spatial tasks", "core",
+        "In the BC stream-sediment porphyry-Cu prospectivity study, random 5-fold CV reports "
+        "AUC 0.922 and spatial block CV reports 0.876. On the Covertype task, random CV reports "
+        "AUC 0.940 and spatial block CV reports 0.899. Compute the optimism gap (random minus "
+        "spatial) for each task and their mean.",
+        {"inflation_bc": "number", "inflation_covertype": "number", "mean_inflation": "number"},
+        {"repo": "bc-prospectivity", "file": "README.md", "license": "MIT"},
+        ["spatial-cv", "inflation", "cross-domain"],
+        {"numeric": [
+            {"key": "inflation_bc", "value": 0.046, "tol": 0.001},
+            {"key": "inflation_covertype", "value": 0.041, "tol": 0.001},
+            {"key": "mean_inflation", "value": 0.0435, "tol": 0.001},
+        ]},
+    )
+    make_task(
+        "ore-006", "ore-deposits", "Spatial-CV block-size dependence", "core",
+        "On the Covertype spatial task, changing only the block size moves the measured "
+        "inflation from +0.0067 at 1,000 rows to +0.1107 at 50,000 rows. Compute the span "
+        "(difference) between these inflation values and state whether 'use spatial "
+        "cross-validation' is a single well-defined instruction independent of block size.",
+        {"inflation_span": "number", "single_well_defined_number": "boolean"},
+        {"repo": "bc-prospectivity", "file": "README.md", "license": "MIT"},
+        ["spatial-cv", "block-size", "leakage"],
+        {"numeric": [{"key": "inflation_span", "value": 0.104, "tol": 0.001}],
+         "booleans": [{"key": "single_well_defined_number", "value": False}]},
+    )
+    make_task(
+        "ore-007", "ore-deposits", "Structured residual: slope and block interaction", "core",
+        "In the controlled spatial-CV factorial experiment, with a spatially structured residual "
+        "the measured inflation rises with locatability at slope +0.00139 per locatability unit; "
+        "the block-size interaction has p = 0.53. Using the stated slope, predict the inflation "
+        "increase for a 20-unit increase in locatability and state whether the block-size "
+        "interaction is significant at the 0.05 level.",
+        {"predicted_increase": "number", "block_size_interaction_significant": "boolean"},
+        {"repo": "spatial-cv-lab", "file": "README.md", "license": "Apache-2.0"},
+        ["spatial-cv", "factorial", "interaction"],
+        {"numeric": [{"key": "predicted_increase", "value": 0.0278, "tol": 0.001}],
+         "booleans": [{"key": "block_size_interaction_significant", "value": False}]},
+    )
+    make_task(
+        "ore-008", "ore-deposits", "Locatability depends on the spatial grid", "core",
+        "On the same feature set, changing only the spatial grid used to define position moves "
+        "the locatability index from 1.76 (2x2 grid) to 3.72 (40x40 grid). Compute the ratio "
+        "3.72 / 1.76 and state whether a published locatability index is directly comparable "
+        "across studies that use different spatial partitions.",
+        {"locatability_ratio": "number", "comparable_across_partitions": "boolean"},
+        {"repo": "spatial-cv-lab", "file": "README.md", "license": "Apache-2.0"},
+        ["spatial-cv", "locatability", "grid-dependence"],
+        {"numeric": [{"key": "locatability_ratio", "value": 2.113636, "tol": 0.02}],
+         "booleans": [{"key": "comparable_across_partitions", "value": False}]},
     )
     print(f"wrote {len(list(TASKS.glob('*.json')))} tasks and {len(list(ANSWERS.glob('*.json')))} answers")
 

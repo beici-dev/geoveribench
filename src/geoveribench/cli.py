@@ -39,11 +39,14 @@ def main(argv: list[str] | None = None) -> int:
     pr.add_argument("--delay", type=float, default=0.2)
     pr.add_argument("--timeout", type=int, default=60, help="per-request timeout in seconds")
     pr.add_argument("--concurrency", type=int, default=1, help="parallel model requests")
+    pr.add_argument("--repeats", type=int, default=1, help="independent repeated runs per model/task")
+    pr.add_argument("--retries", type=int, default=0, help="retry calls after a failed call (default 0)")
     pr.add_argument("--reference", action="store_true", help="use frozen reference answers (smoke test)")
 
     pg = sub.add_parser("grade", help="grade a single response")
     pg.add_argument("task_id")
     pg.add_argument("--response", help="response text; if omitted read stdin")
+    pg.add_argument("--debug", action="store_true", help="include expected values in per-check output")
 
     sub.add_parser("leaderboard", help="print latest leaderboard")
 
@@ -63,6 +66,8 @@ def main(argv: list[str] | None = None) -> int:
             reference=args.reference,
             timeout=args.timeout,
             concurrency=args.concurrency,
+            repeats=args.repeats,
+            retries=args.retries,
         )
         print(json.dumps(payload["summary"], ensure_ascii=False, indent=2))
         return 0
@@ -70,7 +75,7 @@ def main(argv: list[str] | None = None) -> int:
         text = args.response if args.response is not None else sys.stdin.read()
         answer = load_answer(args.task_id)
         g = grade_response(text, answer)
-        print(json.dumps(g.to_dict(), ensure_ascii=False, indent=2))
+        print(json.dumps(g.to_dict(include_expected=args.debug), ensure_ascii=False, indent=2))
         return 0 if g.score > 0 else 1
     if args.cmd == "leaderboard":
         pth = Path("results/leaderboard.json")

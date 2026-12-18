@@ -1,0 +1,21 @@
+{
+  "id": "min-008",
+  "track": "mineralogy",
+  "title": "Fluorine occupies an amphibole anion site",
+  "difficulty": "core",
+  "prompt": "An amphibole analysis (wt%) is: SiO2=45.0, TiO2=1.2, Al2O3=8.0, FeO=14.0, MnO=0.3, MgO=13.0, CaO=11.0, Na2O=1.6, K2O=0.6, plus F=1.5. Recalculate the formula on a 24-anion basis in which F occupies an anion site together with O and OH. Report F atoms per formula unit (f_apfu) and state whether including F lowers the Si atoms per formula unit relative to the same analysis with F omitted on the same 24-anion basis.",
+  "answer_format": {
+    "f_apfu": "number",
+    "f_lowers_si": "boolean"
+  },
+  "source": {
+    "repo": "minform",
+    "file": "tests/test_minform.py",
+    "license": "Apache-2.0"
+  },
+  "tags": [
+    "amphibole",
+    "halogen",
+    "anion-basis"
+  ]
+}

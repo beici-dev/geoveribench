@@ -51,8 +51,8 @@ GeoVeriBench stdio MCP server is already registered and reachable.
 
 - It tells the agent to call `list_tasks`, `get_task`, `grade_answer`, and `leaderboard`
   in a fixed order, report returned scores verbatim, and avoid using `grade_answer` as an
-  iterative oracle during model evaluation because its per-check output exposes `expected`
-  values.
+  iterative oracle during model evaluation. Expected values are hidden by default; the optional
+  `debug=true` flag re-exposes per-check `expected`/`got` fields for local debugging only.
 - It tells the agent to cite committed baseline decimals and keep the single-run snapshot
   and zero-scored error caveats.
 - For number-provenance checks on benchmark prose it points to the optional claimforge

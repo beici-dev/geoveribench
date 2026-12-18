@@ -1,0 +1,21 @@
+{
+  "id": "ore-007",
+  "track": "ore-deposits",
+  "title": "Structured residual: slope and block interaction",
+  "difficulty": "core",
+  "prompt": "In the controlled spatial-CV factorial experiment, with a spatially structured residual the measured inflation rises with locatability at slope +0.00139 per locatability unit; the block-size interaction has p = 0.53. Using the stated slope, predict the inflation increase for a 20-unit increase in locatability and state whether the block-size interaction is significant at the 0.05 level.",
+  "answer_format": {
+    "predicted_increase": "number",
+    "block_size_interaction_significant": "boolean"
+  },
+  "source": {
+    "repo": "spatial-cv-lab",
+    "file": "README.md",
+    "license": "Apache-2.0"
+  },
+  "tags": [
+    "spatial-cv",
+    "factorial",
+    "interaction"
+  ]
+}

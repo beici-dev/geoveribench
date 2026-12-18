@@ -75,6 +75,20 @@
     });
   }
 
+  function ciText(r) {
+    if (Array.isArray(r.overall_ci95) && r.overall_ci95.length === 2) {
+      return Number(r.overall_ci95[0]).toFixed(3) + "–" + Number(r.overall_ci95[1]).toFixed(3);
+    }
+    return "—";
+  }
+
+  function errorText(r) {
+    if (r.timeouts === undefined && r.http_errors === undefined && r.other_errors === undefined) {
+      return (r.errors || 0) + " / parse " + (r.parse_errors || 0);
+    }
+    return (r.errors || 0) + " (" + (r.timeouts || 0) + " / " + (r.http_errors || 0) + " / " + (r.other_errors || 0) + ")";
+  }
+
   function renderLeaderboard(data) {
     var host = document.getElementById("leaderboard");
     var chart = document.getElementById("track-chart");
@@ -91,7 +105,7 @@
     var table = el("table", "board-table");
     var thead = document.createElement("thead");
     var hr = document.createElement("tr");
-    [["Model", ""], ["Overall", "num"], ["Tasks", "num"], ["Timeouts / errors", "num"]].forEach(function (pair) {
+    [["Model", ""], ["Overall", "num"], ["95% CI", "num"], ["Attempts", "num"], ["Errors (timeout / HTTP / other)", "num"]].forEach(function (pair) {
       var th = el("th", pair[1], pair[0]);
       if (pair[1]) th.scope = "col";
       hr.appendChild(th);
@@ -106,8 +120,11 @@
       var tdScore = el("td", "num");
       tdScore.appendChild(el("span", "score", (Number(r.overall || 0)).toFixed(3)));
       tr.appendChild(tdScore);
-      tr.appendChild(el("td", "num", r.tasks));
-      tr.appendChild(el("td", "num", (r.errors || 0) + " / " + (r.parse_errors || 0)));
+      tr.appendChild(el("td", "num", ciText(r)));
+      var attempts = r.attempts !== undefined ? r.attempts : r.tasks;
+      var attemptsText = attempts + (r.tasks !== undefined ? " (" + r.tasks + "×" + (r.repeats || 1) + ")" : "");
+      tr.appendChild(el("td", "num", attemptsText));
+      tr.appendChild(el("td", "num", errorText(r)));
       tbody.appendChild(tr);
     });
     table.appendChild(tbody);
@@ -135,13 +152,15 @@
       });
       chart.appendChild(wrap);
     });
-    var note = el("div", "board-note", "Bars show weighted check fraction per track. Timeouts are part of the model result, not dropped. This is a small 12-task alpha sample.");
+    var nTasks = (rows[0] && rows[0].tasks) || 24;
+    var note = el("div", "board-note", "Bars show mean weighted check fraction per track. Failed calls and parse failures stay in the denominator as zero scores. 95% CI is a normal approximation across per-task means; reads as a stability check, not a stable ranking.");
     chart.appendChild(note);
 
     if (meta) {
       meta.textContent = "Data source: committed results/leaderboard.json" +
         (data.generated_at ? " · generated " + data.generated_at : "") +
-        " · n = 12 tasks per model.";
+        " · n = " + nTasks + " tasks per model · repeats = " + ((rows[0] && rows[0].repeats) || 1) +
+        (data.leaderboard_protocol_version ? " · protocol v" + data.leaderboard_protocol_version : "") + ".";
     }
   }
 

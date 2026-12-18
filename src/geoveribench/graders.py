@@ -33,24 +33,26 @@ class Grade:
     parse_error: str | None = None
     checks: list[CheckResult] = field(default_factory=list)
 
-    def to_dict(self) -> dict[str, Any]:
+    def to_dict(self, include_expected: bool = True) -> dict[str, Any]:
+        checks = []
+        for c in self.checks:
+            item = {
+                "key": c.key,
+                "kind": c.kind,
+                "passed": c.passed,
+                "got": c.got,
+                "weight": c.weight,
+                "note": c.note,
+            }
+            if include_expected:
+                item["expected"] = c.expected
+            checks.append(item)
         return {
             "score": round(self.score, 6),
             "passed": self.passed,
             "total": self.total,
             "parse_error": self.parse_error,
-            "checks": [
-                {
-                    "key": c.key,
-                    "kind": c.kind,
-                    "passed": c.passed,
-                    "expected": c.expected,
-                    "got": c.got,
-                    "weight": c.weight,
-                    "note": c.note,
-                }
-                for c in self.checks
-            ],
+            "checks": checks,
         }
 
 

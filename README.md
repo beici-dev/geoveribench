@@ -132,7 +132,9 @@ python -m geoveribench.mcp_server
 
 Tools: `list_tasks`, `get_task`, `grade_answer`, `leaderboard`.
 It exposes prompts and schemas, never reference answers in `get_task`, and returns deterministic
-grades for submitted JSON responses.
+grades for submitted JSON responses. `grade_answer` hides per-check expected values by default;
+passing `debug=true` re-exposes them for local debugging only and must not be used as an iterative
+oracle during model evaluation.
 
 ## Companion integrations
 

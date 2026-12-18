@@ -1,0 +1,22 @@
+{
+  "id": "min-007",
+  "track": "mineralogy",
+  "title": "Ternary feldspar Or-Ab-An recast",
+  "difficulty": "core",
+  "prompt": "A ternary feldspar analysis (wt%) is: K2O=8.6111, Al2O3=22.3702, SiO2=61.518, Na2O=3.3995, CaO=4.1011. Recalculate the formula on an 8-oxygen basis and report orthoclase (Or), albite (Ab), and anorthite (An) components in mol%.",
+  "answer_format": {
+    "or_mol_percent": "number",
+    "ab_mol_percent": "number",
+    "an_mol_percent": "number"
+  },
+  "source": {
+    "repo": "minform",
+    "file": "tests/test_minform.py",
+    "license": "Apache-2.0"
+  },
+  "tags": [
+    "feldspar",
+    "ternary",
+    "formula"
+  ]
+}

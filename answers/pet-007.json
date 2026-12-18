@@ -1,0 +1,19 @@
+{
+  "numeric": [
+    {
+      "key": "la_n",
+      "value": 2.0,
+      "tol": 0.05
+    },
+    {
+      "key": "yb_n",
+      "value": 2.0,
+      "tol": 0.05
+    },
+    {
+      "key": "yb_la_ratio",
+      "value": 1.0,
+      "tol": 0.05
+    }
+  ]
+}

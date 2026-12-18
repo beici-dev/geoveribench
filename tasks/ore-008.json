@@ -1,0 +1,21 @@
+{
+  "id": "ore-008",
+  "track": "ore-deposits",
+  "title": "Locatability depends on the spatial grid",
+  "difficulty": "core",
+  "prompt": "On the same feature set, changing only the spatial grid used to define position moves the locatability index from 1.76 (2x2 grid) to 3.72 (40x40 grid). Compute the ratio 3.72 / 1.76 and state whether a published locatability index is directly comparable across studies that use different spatial partitions.",
+  "answer_format": {
+    "locatability_ratio": "number",
+    "comparable_across_partitions": "boolean"
+  },
+  "source": {
+    "repo": "spatial-cv-lab",
+    "file": "README.md",
+    "license": "Apache-2.0"
+  },
+  "tags": [
+    "spatial-cv",
+    "locatability",
+    "grid-dependence"
+  ]
+}

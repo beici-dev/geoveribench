@@ -1,0 +1,21 @@
+{
+  "id": "min-006",
+  "track": "mineralogy",
+  "title": "Garnet Alm-Prp from a 60/40 solid solution",
+  "difficulty": "core",
+  "prompt": "A garnet analysis (wt%) is: SiO2=39.194, Al2O3=22.1704, MgO=10.5164, FeO=28.1192. Recalculate the formula on a 12-oxygen, 8-cation basis and report almandine (Alm) and pyrope (Prp) components in mol%.",
+  "answer_format": {
+    "alm_mol_percent": "number",
+    "prp_mol_percent": "number"
+  },
+  "source": {
+    "repo": "minform",
+    "file": "tests/test_minform.py",
+    "license": "Apache-2.0"
+  },
+  "tags": [
+    "garnet",
+    "formula",
+    "endmembers"
+  ]
+}

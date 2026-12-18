@@ -1,0 +1,19 @@
+{
+  "numeric": [
+    {
+      "key": "or_mol_percent",
+      "value": 50.0,
+      "tol": 1.5
+    },
+    {
+      "key": "ab_mol_percent",
+      "value": 30.0,
+      "tol": 1.5
+    },
+    {
+      "key": "an_mol_percent",
+      "value": 20.0,
+      "tol": 1.5
+    }
+  ]
+}

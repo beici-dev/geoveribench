@@ -198,7 +198,7 @@
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
       <div>
-        <div class="kicker">Vol. 01 · Deterministic benchmark · 2026</div>
+        <div class="kicker">Vol. 02 · Deterministic benchmark · 2026</div>
         <h1 id="hero-title">Measured against <em>the rock,</em> not the rubric.</h1>
         <p class="lede">A verifiable benchmark for mineralogy, petrology, and ore-deposit reasoning. Each answer is checked against a frozen reference by code — no LLM judge, no hidden expectations.</p>
         <div class="hero-actions">
@@ -207,7 +207,7 @@
         </div>
       </div>
       <aside class="hero-aside" aria-label="At a glance">
-        <div class="stat"><span class="n mono" id="stat-tasks">12</span><span class="l">deterministic tasks</span></div>
+        <div class="stat"><span class="n mono" id="stat-tasks">24</span><span class="l">deterministic tasks</span></div>
         <div class="stat"><span class="n mono">03</span><span class="l">geoscience tracks</span></div>
         <div class="stat"><span class="n mono">0</span><span class="l">LLM judges</span></div>
       </aside>
@@ -230,7 +230,7 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <div><div class="kicker">02 / Baseline</div><h2 id="benchmark-title">Scores, with the failures left in.</h2></div>
-        <p>Real runs via OpenCode Go; weighted check fraction per task. Timeouts and parse errors are reported, not hidden. Small alpha sample — read the method before comparing models.</p>
+        <p>Repeated runs via OpenCode Go; mean weighted check fraction, task-level 95% interval, and every timeout or failed call left in the denominator. Small alpha sample — read the method before comparing models.</p>
       </div>
       <div class="board reveal">
         <div id="leaderboard" aria-live="polite">
@@ -259,12 +259,12 @@
   <section id="tasks" aria-labelledby="tasks-title">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div><div class="kicker">04 / Task index</div><h2 id="tasks-title">Twelve small questions with exact answers.</h2></div>
+        <div><div class="kicker">04 / Task index</div><h2 id="tasks-title">Twenty-four small questions with exact answers.</h2></div>
         <p>From amphibole normalisation to colloid-transport bounds. Each row is a public task file in the repository.</p>
       </div>
       <div class="tasks-wrap reveal">
         <table class="tasks" aria-describedby="tasks-caption">
-          <caption id="tasks-caption" class="kicker" style="text-align:left; padding: 0 0 12px;">GeoVeriBench v0.1 — task inventory</caption>
+          <caption id="tasks-caption" class="kicker" style="text-align:left; padding: 0 0 12px;">GeoVeriBench v0.2 — task inventory</caption>
           <thead><tr><th scope="col">ID</th><th scope="col">Track</th><th scope="col">Task</th><th scope="col" class="diff">Difficulty</th></tr></thead>
           <tbody id="task-rows"></tbody>
         </table>
@@ -285,12 +285,13 @@ python -m geoveribench.mcp_server
 <span class="k">tools</span>
   list_tasks()        → tracks, titles, tags
   get_task(task_id)   → prompt + schema
-  grade_answer(...)   → deterministic score
+  grade_answer(...)   → deterministic score (expected hidden)
   leaderboard()       → latest local summary
 
-<span class="c"># reference answers are not exposed by get_task</span></pre>
+<span class="c"># reference answers are not exposed by get_task</span>
+<span class="c"># debug=true reveals per-check expected values for local debugging only</span></pre>
         <div class="side-note">
-          <p>GeoVeriBench is an alpha benchmark: 12 tasks across three tracks, built from the author's open-source scientific software and preprints.</p>
+          <p>GeoVeriBench is an alpha benchmark: 24 tasks across three tracks, built from the author's open-source scientific software and preprints.</p>
           <p>It is designed to grow under scrutiny. New tasks must carry a provenance record, a frozen reference check, and a failed test if the reference moves.</p>
           <p><a href="https://github.com/beici-dev/geoveribench">Read the code and task files on GitHub ↗</a></p>
         </div>

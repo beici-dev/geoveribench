@@ -1,0 +1,15 @@
+{
+  "numeric": [
+    {
+      "key": "f_apfu",
+      "value": 0.730992,
+      "tol": 0.02
+    }
+  ],
+  "booleans": [
+    {
+      "key": "f_lowers_si",
+      "value": true
+    }
+  ]
+}
