@@ -1,0 +1,15 @@
+{
+  "numeric": [
+    {
+      "key": "locatability_ratio",
+      "value": 2.113636,
+      "tol": 0.02
+    }
+  ],
+  "booleans": [
+    {
+      "key": "comparable_across_partitions",
+      "value": false
+    }
+  ]
+}

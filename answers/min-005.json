@@ -1,0 +1,19 @@
+{
+  "numeric": [
+    {
+      "key": "wo_mol_percent",
+      "value": 50.0067,
+      "tol": 0.5
+    },
+    {
+      "key": "en_mol_percent",
+      "value": 49.9933,
+      "tol": 0.5
+    },
+    {
+      "key": "fs_mol_percent",
+      "value": 0.0,
+      "tol": 0.5
+    }
+  ]
+}

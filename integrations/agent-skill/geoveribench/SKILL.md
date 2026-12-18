@@ -13,7 +13,7 @@ judge in the scoring loop. The MCP tools are read-only with respect to tasks and
 |---|---|
 | `list_tasks` | list task IDs, track, difficulty, title, tags |
 | `get_task` | fetch the public prompt and answer schema for one task ID (reference answers are not exposed) |
-| `grade_answer` | grade one JSON response string against the frozen reference |
+| `grade_answer` | grade one JSON response string against the frozen reference; expected values are hidden unless `debug=true` |
 | `leaderboard` | read the committed local `results/leaderboard.json` summary when available |
 
 ## Workflow: answer and check a task
@@ -22,14 +22,14 @@ judge in the scoring loop. The MCP tools are read-only with respect to tasks and
    `prompt`, `answer_format`, and `source`.
 2. Compute the answer yourself or with your available tools. Return one JSON object whose
    keys and value types match `answer_format` exactly.
-3. Call `grade_answer` **once** with that final JSON string. Report the returned `score`,
-   `passed`, `total`, and `parse_error` verbatim; never round up, invent a score, or call a
-   failed attempt a pass.
+3. Call `grade_answer` **once** with that final JSON string (without `debug`). Report the
+   returned `score`, `passed`, `total`, and `parse_error` verbatim; never round up, invent a
+   score, or call a failed attempt a pass.
 4. If the user is evaluating a model, **do not** use `grade_answer` as an iterative oracle.
-   Its per-check output includes `expected` and `got` fields for debugging; using repeated
-   calls to extract expected values would leak the frozen reference. Use the
-   `geoveribench.cli run` command for actual evaluation runs and inspect the committed
-   `results/run_*.json` afterwards.
+   The default response hides `expected` values, but `debug=true` returns per-check `expected`
+   and `got` fields for local debugging; using repeated calls with debug to extract expected
+   values would leak the frozen reference. Use the `geoveribench.cli run` command for actual
+   evaluation runs and inspect the committed `results/run_*.json` afterwards.
 
 ## Workflow: report the baseline honestly
 

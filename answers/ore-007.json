@@ -1,0 +1,15 @@
+{
+  "numeric": [
+    {
+      "key": "predicted_increase",
+      "value": 0.0278,
+      "tol": 0.001
+    }
+  ],
+  "booleans": [
+    {
+      "key": "block_size_interaction_significant",
+      "value": false
+    }
+  ]
+}

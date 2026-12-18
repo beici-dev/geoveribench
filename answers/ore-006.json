@@ -1,0 +1,15 @@
+{
+  "numeric": [
+    {
+      "key": "inflation_span",
+      "value": 0.104,
+      "tol": 0.001
+    }
+  ],
+  "booleans": [
+    {
+      "key": "single_well_defined_number",
+      "value": false
+    }
+  ]
+}

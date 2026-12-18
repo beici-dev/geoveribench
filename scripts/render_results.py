@@ -21,24 +21,40 @@ def main() -> None:
     lines = [
         "### Baseline leaderboard (auto-generated from `results/leaderboard.json`)",
         "",
-        "| Model | Overall | Mineralogy | Petrology | Ore deposits | Tasks | Parse errors | Mean latency (s) |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|",
+        "| Model | Overall | 95% CI (task means) | Mineralogy | Petrology | Ore deposits | Attempts | Errors (timeout / HTTP / other) | Mean latency (s) |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for r in rows:
         t = r.get("tracks", {})
+        ci = r.get("overall_ci95")
+        ci_text = f"[{ci[0]:.3f}, {ci[1]:.3f}]" if isinstance(ci, list) and len(ci) == 2 else "—"
+        attempts = r.get("attempts", r.get("tasks", 0))
+        errors = r.get("errors", 0)
+        err_text = (
+            f"{errors} ({r.get('timeouts', 0)} / {r.get('http_errors', 0)} / {r.get('other_errors', 0)})"
+            if "timeouts" in r else str(errors)
+        )
         lines.append(
-            "| `{model}` | {overall:.3f} | {mineralogy:.3f} | {petrology:.3f} | {oredeposits:.3f} | {tasks} | {pe} | {lat:.2f} |".format(
+            "| `{model}` | {overall:.3f} | {ci_text} | {mineralogy:.3f} | {petrology:.3f} | {oredeposits:.3f} | {attempts} | {err_text} | {lat:.2f} |".format(
                 model=r["model"],
                 overall=float(r.get("overall", 0.0)),
+                ci_text=ci_text,
                 mineralogy=float(t.get("mineralogy", 0.0)),
                 petrology=float(t.get("petrology", 0.0)),
                 oredeposits=float(t.get("ore-deposits", 0.0)),
-                tasks=int(r.get("tasks", 0)),
-                pe=int(r.get("parse_errors", 0)),
+                attempts=int(attempts),
+                err_text=err_text,
                 lat=float(r.get("mean_latency_s", 0.0)),
             )
         )
-    lines.append("")
+    lines += [
+        "",
+        "Protocol: summary v{ver}; repeats per task: {rep}; retries: {ret}. Failed calls and parse failures remain in the denominator as zero scores. 95% CI is a normal approximation across per-task mean scores, not a stable ranking.".format(
+            ver=data.get("summary_version", "0.1"),
+            rep=data.get("repeats", 1),
+            ret=data.get("retries", 0),
+        ),
+    ]
     text = "\n".join(lines)
     out = ROOT / "results" / "BASELINE.md"
     out.write_text(text + "\n", encoding="utf-8")

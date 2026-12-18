@@ -1,0 +1,14 @@
+{
+  "numeric": [
+    {
+      "key": "alm_mol_percent",
+      "value": 60.0,
+      "tol": 1.0
+    },
+    {
+      "key": "prp_mol_percent",
+      "value": 40.0,
+      "tol": 1.0
+    }
+  ]
+}

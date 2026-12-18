@@ -1,0 +1,22 @@
+{
+  "id": "min-005",
+  "track": "mineralogy",
+  "title": "Pyroxene Wo-En-Fs components from diopside",
+  "difficulty": "core",
+  "prompt": "A diopside analysis (wt%) is: SiO2=55.49, MgO=18.61, CaO=25.90. Recalculate the pyroxene formula on a 6-oxygen, 4-cation basis and report wollastonite (Wo), enstatite (En), and ferrosilite (Fs) components in mol%.",
+  "answer_format": {
+    "wo_mol_percent": "number",
+    "en_mol_percent": "number",
+    "fs_mol_percent": "number"
+  },
+  "source": {
+    "repo": "minform",
+    "file": "tests/test_minform.py",
+    "license": "Apache-2.0"
+  },
+  "tags": [
+    "pyroxene",
+    "formula",
+    "endmembers"
+  ]
+}

@@ -27,6 +27,7 @@ def main() -> None:
     data = {
         "tasks": tasks,
         "leaderboard": leaderboard,
+        "leaderboard_protocol_version": leaderboard.get("protocol_version") or leaderboard.get("summary_version") or "0.1",
         "generated_at": time.strftime("%Y-%m-%d"),
         "source": "results/leaderboard.json",
     }

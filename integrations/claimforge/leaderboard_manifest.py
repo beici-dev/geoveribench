@@ -48,15 +48,27 @@ def manifest_from_leaderboard(
         if not isinstance(model, str) or not model:
             raise ValueError("each leaderboard model row needs a non-empty 'model'")
         prefix = f"leaderboard.{_slug(model)}"
-        for field in ("overall", "tasks", "parse_errors", "errors", "mean_latency_s"):
-            if field in row:
-                _add(manifest, f"{prefix}.{field}", row[field], f"{source}:{model}.{field}")
-        tracks = row.get("tracks") or {}
-        if not isinstance(tracks, dict):
-            raise ValueError(f"{model}: 'tracks' must be an object")
-        for track, value in sorted(tracks.items()):
-            _add(manifest, f"{prefix}.track_{_slug(track)}", value,
-                 f"{source}:{model}.tracks.{track}")
+        for field in sorted(row):
+            if field in {"model", "task_stats"}:
+                continue
+            value = row[field]
+            if isinstance(value, bool):
+                continue
+            if isinstance(value, (int, float)):
+                _add(manifest, f"{prefix}.{field}", value, f"{source}:{model}.{field}")
+            elif field == "tracks":
+                if not isinstance(value, dict):
+                    raise ValueError(f"{model}: 'tracks' must be an object")
+                for track, track_value in sorted(value.items()):
+                    _add(manifest, f"{prefix}.track_{_slug(track)}", track_value,
+                         f"{source}:{model}.tracks.{track}")
+            elif field == "overall_ci95":
+                if not isinstance(value, list) or len(value) != 2:
+                    raise ValueError(f"{model}: 'overall_ci95' must be a two-number list")
+                _add(manifest, f"{prefix}.overall_ci95_low", value[0],
+                     f"{source}:{model}.overall_ci95[0]")
+                _add(manifest, f"{prefix}.overall_ci95_high", value[1],
+                     f"{source}:{model}.overall_ci95[1]")
 
     if not manifest:
         raise ValueError("no numeric values found in leaderboard")

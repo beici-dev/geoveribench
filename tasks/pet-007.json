@@ -1,0 +1,22 @@
+{
+  "id": "pet-007",
+  "track": "petrology",
+  "title": "Rare-earth chondrite normalisation",
+  "difficulty": "core",
+  "prompt": "A rock has La=0.474 ppm and Yb=0.340 ppm. Using McDonough & Sun (1995) chondrite values La=0.237 ppm and Yb=0.170 ppm, compute the chondrite-normalised values La_N and Yb_N, and the heavy-over-light ratio Yb_N / La_N.",
+  "answer_format": {
+    "la_n": "number",
+    "yb_n": "number",
+    "yb_la_ratio": "number"
+  },
+  "source": {
+    "repo": "petrocalc",
+    "file": "tests/test_petrocalc.py",
+    "license": "MIT"
+  },
+  "tags": [
+    "ree",
+    "chondrite",
+    "normalisation"
+  ]
+}

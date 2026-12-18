@@ -1,0 +1,22 @@
+{
+  "id": "ore-005",
+  "track": "ore-deposits",
+  "title": "Inflation across two unrelated spatial tasks",
+  "difficulty": "core",
+  "prompt": "In the BC stream-sediment porphyry-Cu prospectivity study, random 5-fold CV reports AUC 0.922 and spatial block CV reports 0.876. On the Covertype task, random CV reports AUC 0.940 and spatial block CV reports 0.899. Compute the optimism gap (random minus spatial) for each task and their mean.",
+  "answer_format": {
+    "inflation_bc": "number",
+    "inflation_covertype": "number",
+    "mean_inflation": "number"
+  },
+  "source": {
+    "repo": "bc-prospectivity",
+    "file": "README.md",
+    "license": "MIT"
+  },
+  "tags": [
+    "spatial-cv",
+    "inflation",
+    "cross-domain"
+  ]
+}

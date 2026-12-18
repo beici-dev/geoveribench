@@ -1,0 +1,21 @@
+{
+  "id": "pet-008",
+  "track": "petrology",
+  "title": "Normative corundum and differentiation index",
+  "difficulty": "core",
+  "prompt": "Using the Le Maitre average granite analysis SiO2=71.3, TiO2=0.31, Al2O3=14.32, Fe2O3=1.21, FeO=1.64, MnO=0.05, MgO=0.71, CaO=1.84, Na2O=3.68, K2O=4.07, P2O5=0.12, compute the CIPW normative corundum content (wt%) and the Thornton-Tuttle differentiation index (normative quartz + orthoclase + albite + nepheline + leucite).",
+  "answer_format": {
+    "corundum": "number",
+    "differentiation_index": "number"
+  },
+  "source": {
+    "repo": "petrocalc",
+    "file": "tests/test_petrocalc.py",
+    "license": "MIT"
+  },
+  "tags": [
+    "cipw",
+    "corundum",
+    "differentiation-index"
+  ]
+}

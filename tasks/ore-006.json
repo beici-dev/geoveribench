@@ -1,0 +1,21 @@
+{
+  "id": "ore-006",
+  "track": "ore-deposits",
+  "title": "Spatial-CV block-size dependence",
+  "difficulty": "core",
+  "prompt": "On the Covertype spatial task, changing only the block size moves the measured inflation from +0.0067 at 1,000 rows to +0.1107 at 50,000 rows. Compute the span (difference) between these inflation values and state whether 'use spatial cross-validation' is a single well-defined instruction independent of block size.",
+  "answer_format": {
+    "inflation_span": "number",
+    "single_well_defined_number": "boolean"
+  },
+  "source": {
+    "repo": "bc-prospectivity",
+    "file": "README.md",
+    "license": "MIT"
+  },
+  "tags": [
+    "spatial-cv",
+    "block-size",
+    "leakage"
+  ]
+}

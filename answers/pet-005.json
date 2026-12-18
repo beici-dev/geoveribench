@@ -1,0 +1,15 @@
+{
+  "numeric": [
+    {
+      "key": "a_cnk",
+      "value": 1.037306,
+      "tol": 0.02
+    }
+  ],
+  "booleans": [
+    {
+      "key": "peraluminous",
+      "value": true
+    }
+  ]
+}
