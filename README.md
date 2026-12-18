@@ -2,6 +2,19 @@
 
 **Verifiable AI for mineralogy, petrology, and ore deposits.**
 
+[![CI](https://github.com/beici-dev/geoveribench/actions/workflows/ci.yml/badge.svg)](https://github.com/beici-dev/geoveribench/actions/workflows/ci.yml)
+[![GitHub Pages](https://github.com/beici-dev/geoveribench/actions/workflows/pages.yml/badge.svg)](https://beici-dev.github.io/geoveribench/)
+[![Release](https://img.shields.io/github/v/release/beici-dev/geoveribench?label=release&color=0F4D92)](https://github.com/beici-dev/geoveribench/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-4F7A4E.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-1F2937.svg)](pyproject.toml)
+[![Tasks](https://img.shields.io/badge/tasks-12%20%C2%B7%203%20tracks-A26E12.svg)](tasks)
+
+**Live benchmark site:** <https://beici-dev.github.io/geoveribench/>  
+**Repository:** <https://github.com/beici-dev/geoveribench> · **Release:** [v0.1.0](https://github.com/beici-dev/geoveribench/releases/tag/v0.1.0)
+
+> Deterministic, reference-checked geoscience micro-tasks for models and agents — no LLM judge,
+> no hidden retries in the baseline, and errors kept in the denominator.
+
 Large language models are increasingly used to draft geochemical calculations, classify rocks,
 read mineral formula conventions, and summarize ore-deposit evidence. In this domain a wrong
 number is not a style issue: it can invalidate a whole interpretation. GeoVeriBench asks a narrow,
@@ -23,6 +36,23 @@ verified deterministically against frozen references?**
 | Mineralogy | 4 | amphibole 23O vs 13eCNK basis divergence, water-bearing anion basis, olivine Fo molar ratio, plagioclase An content |
 | Petrology | 4 | CIPW normative mineralogy of granite and basalt, silica undersaturation, TAS classification and Eu anomaly |
 | Ore deposits | 4 | spatial-CV optimism on BC porphyry-Cu, residual-structure condition and TOST equivalence, I6 no-resuspension bound, I6 conditional lower bound under resuspension |
+
+### Task inventory
+
+| ID | Track | Task | Upstream source |
+|---|---|---|---|
+| `min-001` | Mineralogy | Amphibole normalisation bases diverge | `minform` · Apache-2.0 |
+| `min-002` | Mineralogy | Stoichiometric amphibole needs no ferric iron | `minform` · Apache-2.0 |
+| `min-003` | Mineralogy | Olivine Fo content is molar, not weight | `minform` · Apache-2.0 |
+| `min-004` | Mineralogy | Plagioclase An content from a mixed analysis | `minform` · Apache-2.0 |
+| `pet-001` | Petrology | CIPW norm of Le Maitre average granite | `petrocalc` · MIT |
+| `pet-002` | Petrology | CIPW norm of average basalt | `petrocalc` · MIT |
+| `pet-003` | Petrology | Silica-undersaturated modified basalt | `petrocalc` · MIT |
+| `pet-004` | Petrology | TAS classification and Eu anomaly | `petrocalc` · MIT |
+| `ore-001` | Ore deposits | Spatial cross-validation inflation on BC porphyry-Cu | `bc-prospectivity` · MIT |
+| `ore-002` | Ore deposits | Necessary condition for the spatial-CV gap | `spatial-cv-lab` · Apache-2.0 |
+| `ore-003` | Ore deposits | I6 bound without resuspension | `ore-aggregation` · MIT |
+| `ore-004` | Ore deposits | I6 becomes a conditional lower bound | `ore-aggregation` · MIT |
 
 Each task has a public JSON prompt/schema in `tasks/` and a frozen reference answer in `answers/`.
 Grading supports numeric tolerance, concept aliases, label normalisation, and booleans. Overall
@@ -70,20 +100,21 @@ First public baseline: 2 models × 12 tasks = 24 attempts through the local Open
 grader checks for every attempt are in [`results/run_20261218-182433.json`](results/run_20261218-182433.json)).
 `results/BASELINE.md` and `site/data.json` are generated from `results/leaderboard.json`.
 
-| Model | Overall | Mineralogy | Petrology | Ore deposits | Tasks | Errors (timeouts/HTTP) | Mean latency (s) |
+| Model | Overall | Mineralogy | Petrology | Ore deposits | Tasks | Errors (timeout / HTTP) | Mean latency (s) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `opencode-go/glm-5.3#high` | 0.618 | 0.500 | 0.854 | 0.500 | 12 | 4 | 54.50 |
-| `opencode-go/deepseek-v4.1-flash#high` | 0.417 | 0.250 | 0.500 | 0.500 | 12 | 4 | 92.48 |
+| `opencode-go/glm-5.3#high` | 0.618 | 0.500 | 0.854 | 0.500 | 12 | 4 (2 / 2) | 54.50 |
+| `opencode-go/deepseek-v4.1-flash#high` | 0.417 | 0.250 | 0.500 | 0.500 | 12 | 4 (4 / 0) | 92.48 |
 
 **Read this carefully before comparing models.**
 
 - These are single-run snapshot numbers on 12 tasks, not a stable ranking. Small task counts and
   high per-task variance dominate differences between two models.
-- Errors are kept in the denominator as zero-score attempts and are not hidden. Both runs have 4
-  empty-response errors: `deepseek-v4.1-flash#high` hit four 180 s timeout ceilings
-  (`min-001`, `min-002`, `pet-001`, `pet-002`); `glm-5.3#high` hit two 180 s timeouts
+- Errors are kept in the denominator as zero-score attempts and are not hidden. Each run has 4
+  failed attempts with an empty response: `deepseek-v4.1-flash#high` hit four 180 s timeout
+  ceilings (`min-001`, `min-002`, `pet-001`, `pet-002`); `glm-5.3#high` hit two 180 s timeouts
   (`min-001`, `min-002`) and two transient HTTP 404 errors from the local server (`ore-002`,
-  `ore-003`).
+  `ore-003`) — the 404s are harness/server errors, not model refusals, and are still scored zero
+  in this committed snapshot rather than silently retried.
 - Several non-timeout answers fail on specific checks (for example `pet-001` and `pet-002` for
   GLM-5.3; `min-004`, `ore-002`, `ore-003`, `ore-004` for DeepSeek Flash). See the raw JSON for
   per-check expected/got values.
