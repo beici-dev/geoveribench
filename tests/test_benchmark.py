@@ -91,7 +91,7 @@ def test_runner_repeats_and_retry_attempts(monkeypatch):
     def flaky(prompt, model, timeout=180, cli=None):
         calls["n"] += 1
         if calls["n"] == 1:
-            raise TimeoutError("simulated timeout")
+            raise RuntimeError("OpenCode generate failed: HTTP 502 Bad Gateway")
         return good
 
     monkeypatch.setitem(runner.ADAPTERS, "opencode", flaky)
@@ -100,7 +100,7 @@ def test_runner_repeats_and_retry_attempts(monkeypatch):
         adapter="opencode",
         reference=False,
         task_ids=["min-003"],
-        retries=1,
+        retries=2,
         delay=0.0,
     )
     rec = payload2["results"][0]
@@ -108,7 +108,31 @@ def test_runner_repeats_and_retry_attempts(monkeypatch):
     assert rec["retry_count"] == 1
     assert len(rec["attempt_errors"]) == 1
     assert rec["score"] == pytest.approx(1.0)
-    assert payload2["summary"]["models"][0]["retries_used"] == 1
+    row2 = payload2["summary"]["models"][0]
+    assert row2["retries_used"] == 1
+    assert row2["transport_errors_observed"] == 1
+    assert row2["recovered_after_retry"] == 1
+
+    timeout_calls = {"n": 0}
+
+    def always_timeout(prompt, model, timeout=180, cli=None):
+        timeout_calls["n"] += 1
+        raise TimeoutError("simulated timeout")
+
+    monkeypatch.setitem(runner.ADAPTERS, "opencode", always_timeout)
+    payload3 = run_evaluation(
+        models=[ModelSpec("fake", "model")],
+        adapter="opencode",
+        reference=False,
+        task_ids=["min-003"],
+        retries=2,
+        delay=0.0,
+    )
+    rec3 = payload3["results"][0]
+    assert timeout_calls["n"] == 1
+    assert rec3["retry_count"] == 0
+    assert rec3["error_kind"] == "timeout"
+    assert rec3["score"] == 0.0
 
     with pytest.raises(ValueError):
         run_evaluation(models=[ModelSpec("x", "y")], adapter="opencode", reference=True, repeats=0, delay=0.0)

@@ -1,31 +1,820 @@
 {
   "models": [
     {
+      "model": "opencode-go/hy4-flash#high",
+      "overall": 0.694444,
+      "attempts": 72,
+      "tasks": 24,
+      "repeats": 3,
+      "overall_sd_across_tasks": 0.435908,
+      "overall_sem": 0.088979,
+      "overall_ci95": [
+        0.520045,
+        0.868844
+      ],
+      "parse_errors": 18,
+      "errors": 18,
+      "timeouts": 18,
+      "http_errors": 0,
+      "other_errors": 0,
+      "error_rate": 0.25,
+      "retries_used": 0,
+      "transport_errors_observed": 0,
+      "recovered_after_retry": 0,
+      "tracks": {
+        "mineralogy": 0.625,
+        "ore-deposits": 0.770833,
+        "petrology": 0.6875
+      },
+      "mean_latency_s": 39.486,
+      "task_stats": [
+        {
+          "task_id": "min-001",
+          "track": "mineralogy",
+          "attempts": 3,
+          "mean": 0.0,
+          "sd": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "errors": 3
+        },
+        {
+          "task_id": "min-002",
+          "track": "mineralogy",
+          "attempts": 3,
+          "mean": 0.0,
+          "sd": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "errors": 3
+        },
+        {
+          "task_id": "min-003",
+          "track": "mineralogy",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "min-004",
+          "track": "mineralogy",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "min-005",
+          "track": "mineralogy",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "min-006",
+          "track": "mineralogy",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "min-007",
+          "track": "mineralogy",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "min-008",
+          "track": "mineralogy",
+          "attempts": 3,
+          "mean": 0.0,
+          "sd": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "errors": 3
+        },
+        {
+          "task_id": "ore-001",
+          "track": "ore-deposits",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "ore-002",
+          "track": "ore-deposits",
+          "attempts": 3,
+          "mean": 0.666667,
+          "sd": 0.288675,
+          "min": 0.5,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "ore-003",
+          "track": "ore-deposits",
+          "attempts": 3,
+          "mean": 0.0,
+          "sd": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "errors": 3
+        },
+        {
+          "task_id": "ore-004",
+          "track": "ore-deposits",
+          "attempts": 3,
+          "mean": 0.5,
+          "sd": 0.0,
+          "min": 0.5,
+          "max": 0.5,
+          "errors": 0
+        },
+        {
+          "task_id": "ore-005",
+          "track": "ore-deposits",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "ore-006",
+          "track": "ore-deposits",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "ore-007",
+          "track": "ore-deposits",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "ore-008",
+          "track": "ore-deposits",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "pet-001",
+          "track": "petrology",
+          "attempts": 3,
+          "mean": 0.0,
+          "sd": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "errors": 3
+        },
+        {
+          "task_id": "pet-002",
+          "track": "petrology",
+          "attempts": 3,
+          "mean": 0.0,
+          "sd": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "errors": 3
+        },
+        {
+          "task_id": "pet-003",
+          "track": "petrology",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "pet-004",
+          "track": "petrology",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "pet-005",
+          "track": "petrology",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "pet-006",
+          "track": "petrology",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "pet-007",
+          "track": "petrology",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "pet-008",
+          "track": "petrology",
+          "attempts": 3,
+          "mean": 0.5,
+          "sd": 0.0,
+          "min": 0.5,
+          "max": 0.5,
+          "errors": 0
+        }
+      ]
+    },
+    {
       "model": "opencode-go/glm-5.3#high",
-      "overall": 0.618056,
-      "tasks": 12,
-      "parse_errors": 4,
-      "errors": 4,
+      "overall": 0.684028,
+      "attempts": 72,
+      "tasks": 24,
+      "repeats": 3,
+      "overall_sd_across_tasks": 0.396222,
+      "overall_sem": 0.080879,
+      "overall_ci95": [
+        0.525506,
+        0.84255
+      ],
+      "parse_errors": 19,
+      "errors": 17,
+      "timeouts": 17,
+      "http_errors": 0,
+      "other_errors": 0,
+      "error_rate": 0.236111,
+      "retries_used": 1,
+      "transport_errors_observed": 1,
+      "recovered_after_retry": 1,
       "tracks": {
         "mineralogy": 0.5,
-        "ore-deposits": 0.5,
-        "petrology": 0.854167
+        "ore-deposits": 0.770833,
+        "petrology": 0.78125
       },
-      "mean_latency_s": 54.497
+      "mean_latency_s": 35.063,
+      "task_stats": [
+        {
+          "task_id": "min-001",
+          "track": "mineralogy",
+          "attempts": 3,
+          "mean": 0.0,
+          "sd": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "errors": 3
+        },
+        {
+          "task_id": "min-002",
+          "track": "mineralogy",
+          "attempts": 3,
+          "mean": 0.0,
+          "sd": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "errors": 3
+        },
+        {
+          "task_id": "min-003",
+          "track": "mineralogy",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "min-004",
+          "track": "mineralogy",
+          "attempts": 3,
+          "mean": 0.333333,
+          "sd": 0.57735,
+          "min": 0.0,
+          "max": 1.0,
+          "errors": 2
+        },
+        {
+          "task_id": "min-005",
+          "track": "mineralogy",
+          "attempts": 3,
+          "mean": 0.666667,
+          "sd": 0.57735,
+          "min": 0.0,
+          "max": 1.0,
+          "errors": 1
+        },
+        {
+          "task_id": "min-006",
+          "track": "mineralogy",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "min-007",
+          "track": "mineralogy",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "min-008",
+          "track": "mineralogy",
+          "attempts": 3,
+          "mean": 0.0,
+          "sd": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "errors": 3
+        },
+        {
+          "task_id": "ore-001",
+          "track": "ore-deposits",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "ore-002",
+          "track": "ore-deposits",
+          "attempts": 3,
+          "mean": 0.833333,
+          "sd": 0.288675,
+          "min": 0.5,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "ore-003",
+          "track": "ore-deposits",
+          "attempts": 3,
+          "mean": 0.0,
+          "sd": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "errors": 1
+        },
+        {
+          "task_id": "ore-004",
+          "track": "ore-deposits",
+          "attempts": 3,
+          "mean": 0.333333,
+          "sd": 0.288675,
+          "min": 0.0,
+          "max": 0.5,
+          "errors": 1
+        },
+        {
+          "task_id": "ore-005",
+          "track": "ore-deposits",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "ore-006",
+          "track": "ore-deposits",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "ore-007",
+          "track": "ore-deposits",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "ore-008",
+          "track": "ore-deposits",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "pet-001",
+          "track": "petrology",
+          "attempts": 3,
+          "mean": 0.75,
+          "sd": 0.0,
+          "min": 0.75,
+          "max": 0.75,
+          "errors": 0
+        },
+        {
+          "task_id": "pet-002",
+          "track": "petrology",
+          "attempts": 3,
+          "mean": 0.666667,
+          "sd": 0.0,
+          "min": 0.666667,
+          "max": 0.666667,
+          "errors": 0
+        },
+        {
+          "task_id": "pet-003",
+          "track": "petrology",
+          "attempts": 3,
+          "mean": 0.666667,
+          "sd": 0.57735,
+          "min": 0.0,
+          "max": 1.0,
+          "errors": 1
+        },
+        {
+          "task_id": "pet-004",
+          "track": "petrology",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "pet-005",
+          "track": "petrology",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "pet-006",
+          "track": "petrology",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "pet-007",
+          "track": "petrology",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "pet-008",
+          "track": "petrology",
+          "attempts": 3,
+          "mean": 0.166667,
+          "sd": 0.288675,
+          "min": 0.0,
+          "max": 0.5,
+          "errors": 2
+        }
+      ]
     },
     {
       "model": "opencode-go/deepseek-v4.1-flash#high",
-      "overall": 0.416667,
-      "tasks": 12,
-      "parse_errors": 4,
-      "errors": 4,
+      "overall": 0.673611,
+      "attempts": 72,
+      "tasks": 24,
+      "repeats": 3,
+      "overall_sd_across_tasks": 0.449044,
+      "overall_sem": 0.091661,
+      "overall_ci95": [
+        0.493956,
+        0.853266
+      ],
+      "parse_errors": 18,
+      "errors": 18,
+      "timeouts": 18,
+      "http_errors": 0,
+      "other_errors": 0,
+      "error_rate": 0.25,
+      "retries_used": 0,
+      "transport_errors_observed": 0,
+      "recovered_after_retry": 0,
       "tracks": {
-        "mineralogy": 0.25,
-        "ore-deposits": 0.5,
-        "petrology": 0.5
+        "mineralogy": 0.625,
+        "ore-deposits": 0.708333,
+        "petrology": 0.6875
       },
-      "mean_latency_s": 92.485
+      "mean_latency_s": 39.498,
+      "task_stats": [
+        {
+          "task_id": "min-001",
+          "track": "mineralogy",
+          "attempts": 3,
+          "mean": 0.0,
+          "sd": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "errors": 3
+        },
+        {
+          "task_id": "min-002",
+          "track": "mineralogy",
+          "attempts": 3,
+          "mean": 0.0,
+          "sd": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "errors": 3
+        },
+        {
+          "task_id": "min-003",
+          "track": "mineralogy",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "min-004",
+          "track": "mineralogy",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "min-005",
+          "track": "mineralogy",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "min-006",
+          "track": "mineralogy",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "min-007",
+          "track": "mineralogy",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "min-008",
+          "track": "mineralogy",
+          "attempts": 3,
+          "mean": 0.0,
+          "sd": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "errors": 3
+        },
+        {
+          "task_id": "ore-001",
+          "track": "ore-deposits",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "ore-002",
+          "track": "ore-deposits",
+          "attempts": 3,
+          "mean": 0.5,
+          "sd": 0.0,
+          "min": 0.5,
+          "max": 0.5,
+          "errors": 0
+        },
+        {
+          "task_id": "ore-003",
+          "track": "ore-deposits",
+          "attempts": 3,
+          "mean": 0.0,
+          "sd": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "errors": 3
+        },
+        {
+          "task_id": "ore-004",
+          "track": "ore-deposits",
+          "attempts": 3,
+          "mean": 0.166667,
+          "sd": 0.288675,
+          "min": 0.0,
+          "max": 0.5,
+          "errors": 0
+        },
+        {
+          "task_id": "ore-005",
+          "track": "ore-deposits",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "ore-006",
+          "track": "ore-deposits",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "ore-007",
+          "track": "ore-deposits",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "ore-008",
+          "track": "ore-deposits",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "pet-001",
+          "track": "petrology",
+          "attempts": 3,
+          "mean": 0.0,
+          "sd": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "errors": 3
+        },
+        {
+          "task_id": "pet-002",
+          "track": "petrology",
+          "attempts": 3,
+          "mean": 0.0,
+          "sd": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "errors": 3
+        },
+        {
+          "task_id": "pet-003",
+          "track": "petrology",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "pet-004",
+          "track": "petrology",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "pet-005",
+          "track": "petrology",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "pet-006",
+          "track": "petrology",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "pet-007",
+          "track": "petrology",
+          "attempts": 3,
+          "mean": 1.0,
+          "sd": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "errors": 0
+        },
+        {
+          "task_id": "pet-008",
+          "track": "petrology",
+          "attempts": 3,
+          "mean": 0.5,
+          "sd": 0.0,
+          "min": 0.5,
+          "max": 0.5,
+          "errors": 0
+        }
+      ]
     }
   ],
-  "total_results": 24
+  "total_results": 216,
+  "summary_version": "0.2",
+  "statistics_note": "overall_ci95 is a normal-approximation interval across per-task mean scores; failed calls and parse failures remain in the denominator as zero scores",
+  "protocol_version": "0.2",
+  "repeats": 3,
+  "retries": 2
 }

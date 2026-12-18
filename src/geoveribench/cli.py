@@ -40,7 +40,7 @@ def main(argv: list[str] | None = None) -> int:
     pr.add_argument("--timeout", type=int, default=60, help="per-request timeout in seconds")
     pr.add_argument("--concurrency", type=int, default=1, help="parallel model requests")
     pr.add_argument("--repeats", type=int, default=1, help="independent repeated runs per model/task")
-    pr.add_argument("--retries", type=int, default=0, help="retry calls after a failed call (default 0)")
+    pr.add_argument("--retries", type=int, default=0, help="retry calls for HTTP transport errors only (default 0)")
     pr.add_argument("--reference", action="store_true", help="use frozen reference answers (smoke test)")
 
     pg = sub.add_parser("grade", help="grade a single response")

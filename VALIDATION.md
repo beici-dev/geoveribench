@@ -63,8 +63,9 @@ Independent recomputation caught two real defects in the v0.1 references:
    stops at the best sampled boundary x=0.5 instead of the root x≈0.3989). Solving the oxygen
    balance algebraically gives **Fe3 = 0.700533** and **Mg# = 72.6609**; the 23O values
    (`1.716717`, `98.7058`) are unchanged. GeoVeriBench v0.2 freezes the corrected 13eCNK values.
-   The upstream `minform` repository/README still need a separate fix; this is recorded here
-   rather than silently changing provenance.
+   The upstream bug is reported in [beici-dev/minform#1](https://github.com/beici-dev/minform/issues/1);
+   until the upstream repository/README is fixed and a new release is cut, this discrepancy is
+   recorded here rather than silently changing provenance.
 
 The v0.1 baseline and its raw run remain in git history/tag v0.1.0 as a historical record; v0.2
 baseline results use the corrected references.

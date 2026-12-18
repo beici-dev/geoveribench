@@ -200,11 +200,14 @@ def run_evaluation(
             except Exception as e:
                 error = f"{type(e).__name__}: {e}"
                 attempt_errors.append(error)
-                if attempt < retries:
+                # Retries cover transport/HTTP errors only. Timeouts stay in the denominator as
+                # model/harness latency failures and are not retried silently.
+                if classify_error(error) == "http" and attempt < retries:
                     retry_count += 1
                     if delay:
                         time.sleep(delay)
                     continue
+                break
         grade = grade_response(text, answer)
         if delay and not reference:
             time.sleep(delay)
@@ -269,7 +272,7 @@ def run_evaluation(
             "retry_policy": (
                 "none: a failed call is scored zero and kept in the denominator"
                 if retries == 0
-                else f"up to {retries} retry call(s) after a failed call; retry counts are recorded"
+                else f"up to {retries} retry call(s) for HTTP transport errors only; timeouts are not retried; all attempts are recorded"
             ),
             "scoring": "failed calls and parse failures score zero and remain in the denominator",
             "started_at": started_at,
@@ -318,6 +321,12 @@ def summarize(results: list[dict[str, Any]]) -> dict[str, Any]:
         ci_low = max(0.0, overall - 1.96 * sem)
         ci_high = min(1.0, overall + 1.96 * sem)
         error_kinds = [classify_error(r.get("error")) for r in rs if r.get("error")]
+        transport_errors_observed = sum(
+            1 for r in rs for e in r.get("attempt_errors", []) if classify_error(e) == "http"
+        )
+        recovered_after_retry = sum(
+            1 for r in rs if int(r.get("retry_count", 0)) > 0 and not r.get("error")
+        )
         repeats_observed = max((int(r.get("repeat", 0)) + 1 for r in rs), default=1)
         task_stats = []
         for task_id in sorted(by_task):
@@ -352,6 +361,8 @@ def summarize(results: list[dict[str, Any]]) -> dict[str, Any]:
                 "other_errors": error_kinds.count("other"),
                 "error_rate": round(len(error_kinds) / len(rs), 6) if rs else 0.0,
                 "retries_used": sum(int(r.get("retry_count", 0)) for r in rs),
+                "transport_errors_observed": transport_errors_observed,
+                "recovered_after_retry": recovered_after_retry,
                 "tracks": {k: round(_mean(v), 6) for k, v in sorted(track_scores.items())},
                 "mean_latency_s": round(_mean([float(r["latency_s"]) for r in rs]), 3) if rs else 0,
                 "task_stats": task_stats,
