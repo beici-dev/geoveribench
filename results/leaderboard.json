@@ -1,0 +1,31 @@
+{
+  "models": [
+    {
+      "model": "opencode-go/glm-5.3#high",
+      "overall": 0.618056,
+      "tasks": 12,
+      "parse_errors": 4,
+      "errors": 4,
+      "tracks": {
+        "mineralogy": 0.5,
+        "ore-deposits": 0.5,
+        "petrology": 0.854167
+      },
+      "mean_latency_s": 54.497
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash#high",
+      "overall": 0.416667,
+      "tasks": 12,
+      "parse_errors": 4,
+      "errors": 4,
+      "tracks": {
+        "mineralogy": 0.25,
+        "ore-deposits": 0.5,
+        "petrology": 0.5
+      },
+      "mean_latency_s": 92.485
+    }
+  ],
+  "total_results": 24
+}

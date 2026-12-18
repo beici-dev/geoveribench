@@ -1,0 +1,168 @@
+{
+  "tasks": [
+    {
+      "id": "min-001",
+      "track": "mineralogy",
+      "title": "Amphibole normalisation bases diverge",
+      "difficulty": "core",
+      "tags": [
+        "amphibole",
+        "normalisation",
+        "ferric-iron"
+      ]
+    },
+    {
+      "id": "min-002",
+      "track": "mineralogy",
+      "title": "Stoichiometric amphibole needs no ferric iron",
+      "difficulty": "core",
+      "tags": [
+        "amphibole",
+        "stoichiometry",
+        "anion-basis"
+      ]
+    },
+    {
+      "id": "min-003",
+      "track": "mineralogy",
+      "title": "Olivine Fo content is molar, not weight",
+      "difficulty": "core",
+      "tags": [
+        "olivine",
+        "solid-solution",
+        "molar-ratio"
+      ]
+    },
+    {
+      "id": "min-004",
+      "track": "mineralogy",
+      "title": "Plagioclase An content from a mixed analysis",
+      "difficulty": "core",
+      "tags": [
+        "feldspar",
+        "plagioclase",
+        "solid-solution"
+      ]
+    },
+    {
+      "id": "ore-001",
+      "track": "ore-deposits",
+      "title": "Spatial cross-validation inflation on BC porphyry-Cu",
+      "difficulty": "core",
+      "tags": [
+        "spatial-cv",
+        "leakage",
+        "prospectivity"
+      ]
+    },
+    {
+      "id": "ore-002",
+      "track": "ore-deposits",
+      "title": "Necessary condition for the spatial-CV gap",
+      "difficulty": "core",
+      "tags": [
+        "spatial-cv",
+        "factorial",
+        "equivalence"
+      ]
+    },
+    {
+      "id": "ore-003",
+      "track": "ore-deposits",
+      "title": "I6 bound without resuspension",
+      "difficulty": "core",
+      "tags": [
+        "colloidal-transport",
+        "fault-valve",
+        "channelization"
+      ]
+    },
+    {
+      "id": "ore-004",
+      "track": "ore-deposits",
+      "title": "I6 becomes a conditional lower bound",
+      "difficulty": "core",
+      "tags": [
+        "colloidal-transport",
+        "resuspension",
+        "falsification"
+      ]
+    },
+    {
+      "id": "pet-001",
+      "track": "petrology",
+      "title": "CIPW norm of Le Maitre average granite",
+      "difficulty": "core",
+      "tags": [
+        "cipw",
+        "granite",
+        "norm"
+      ]
+    },
+    {
+      "id": "pet-002",
+      "track": "petrology",
+      "title": "CIPW norm of average basalt",
+      "difficulty": "core",
+      "tags": [
+        "cipw",
+        "basalt",
+        "norm"
+      ]
+    },
+    {
+      "id": "pet-003",
+      "track": "petrology",
+      "title": "Silica-undersaturated modified basalt",
+      "difficulty": "core",
+      "tags": [
+        "cipw",
+        "silica-saturation"
+      ]
+    },
+    {
+      "id": "pet-004",
+      "track": "petrology",
+      "title": "TAS classification and Eu anomaly",
+      "difficulty": "core",
+      "tags": [
+        "tas",
+        "ree",
+        "eu-anomaly"
+      ]
+    }
+  ],
+  "leaderboard": {
+    "models": [
+      {
+        "model": "opencode-go/glm-5.3#high",
+        "overall": 0.618056,
+        "tasks": 12,
+        "parse_errors": 4,
+        "errors": 4,
+        "tracks": {
+          "mineralogy": 0.5,
+          "ore-deposits": 0.5,
+          "petrology": 0.854167
+        },
+        "mean_latency_s": 54.497
+      },
+      {
+        "model": "opencode-go/deepseek-v4.1-flash#high",
+        "overall": 0.416667,
+        "tasks": 12,
+        "parse_errors": 4,
+        "errors": 4,
+        "tracks": {
+          "mineralogy": 0.25,
+          "ore-deposits": 0.5,
+          "petrology": 0.5
+        },
+        "mean_latency_s": 92.485
+      }
+    ],
+    "total_results": 24
+  },
+  "generated_at": "2026-12-18",
+  "source": "results/leaderboard.json"
+}
