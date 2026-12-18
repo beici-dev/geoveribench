@@ -87,9 +87,10 @@ Independent recomputation caught two real defects in the v0.1 references:
    stops at the best sampled boundary x=0.5 instead of the root x≈0.3989). Solving the oxygen
    balance algebraically gives **Fe3 = 0.700533** and **Mg# = 72.6609**; the 23O values
    (`1.716717`, `98.7058`) are unchanged. GeoVeriBench v0.2 freezes the corrected 13eCNK values.
-   The upstream bug is reported in [beici-dev/minform#1](https://github.com/beici-dev/minform/issues/1);
-   until the upstream repository/README is fixed and a new release is cut, this discrepancy is
-   recorded here rather than silently changing provenance.
+   The upstream bug was reported in [beici-dev/minform#1](https://github.com/beici-dev/minform/issues/1)
+   and fixed on minform main by [PR #2](https://github.com/beici-dev/minform/pull/2)
+   (merge commit `99978a8`), which updates the code, regression test, README and overview figure;
+   the archived minform Zenodo v0.1.2 snapshot predates that fix.
 
 The v0.1 baseline and its raw run remain in git history/tag v0.1.0 as a historical record; v0.2
 baseline results use the corrected references.
@@ -97,7 +98,7 @@ baseline results use the corrected references.
 ## External validation: status and protocol
 
 **Status:** open. No external reviewer has independently reviewed the tasks or submitted a
-validation report as of 2026-12-18. The repository publishes a turnkey protocol and an issue
+validation report as of 2026-12-19. The repository publishes a turnkey protocol and an issue
 template instead of claiming external validation that has not happened.
 
 How the gap is being closed without inventing reviewers:
