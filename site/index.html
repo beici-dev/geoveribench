@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeoVeriBench — Verifiable AI for Earth Science</title>
+  <meta name="description" content="A deterministic benchmark and MCP tooling for mineralogy, petrology, and ore-deposit reasoning. No LLM judge. Frozen references. Measured against the rock.">
+  <meta name="theme-color" content="#FAFAF7">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --paper: #FAFAF7;
+      --ink: #14171C;
+      --ink-2: #4E5663;
+      --ink-3: #7D8592;
+      --line: #DDE1E5;
+      --line-strong: #B9C0C7;
+      --petrol: #0B5D66;
+      --ochre: #9A6414;
+      --wine: #7E2E3E;
+      --wash: #F1F4F2;
+      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Songti SC", serif;
+      --sans: Inter, "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --mono: "JetBrains Mono", "SF Mono", "Cascadia Code", Consolas, monospace;
+      --max: 1180px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #12161A;
+        --ink: #F1F2ED;
+        --ink-2: #B5BCC5;
+        --ink-3: #8C96A3;
+        --line: #2A323A;
+        --line-strong: #3E4852;
+        --petrol: #6DC6CF;
+        --ochre: #E0A85A;
+        --wine: #E18A9B;
+        --wash: #1A2026;
+      }
+      :root { --paper: #12161A; --ink: #F2F3EE; }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font: 16px/1.65 var(--sans);
+      -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--petrol); }
+    :focus-visible { outline: 2px solid var(--petrol); outline-offset: 3px; }
+    .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--paper); padding: 10px 14px; z-index: 20; }
+    .skip:focus { left: 12px; top: 12px; }
+    .wrap { width: min(100% - 48px, var(--max)); margin: 0 auto; }
+    .rule { border: 0; border-top: 1px solid var(--line); margin: 0; }
+    .kicker {
+      font: 600 11px/1.4 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--ink-3);
+    }
+    .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .masthead {
+      border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(10px);
+    }
+    .masthead .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 24px; }
+    .brand { font: 650 15px/1 var(--sans); letter-spacing: .02em; display: flex; align-items: center; gap: 10px; }
+    .brand .dot { width: 9px; height: 9px; background: var(--petrol); display: inline-block; transform: rotate(45deg); }
+    nav { display: flex; gap: 26px; font-size: 13px; color: var(--ink-2); }
+    nav a { border-bottom: 1px solid transparent; padding-bottom: 2px; }
+    nav a:hover { border-bottom-color: var(--petrol); color: var(--ink); }
+
+    .hero { padding: 76px 0 48px; }
+    .hero-grid { display: grid; grid-template-columns: 1.5fr 0.85fr; gap: 60px; align-items: end; }
+    .hero h1 {
+      font: 500 clamp(48px, 8vw, 96px)/0.96 var(--serif);
+      letter-spacing: -.045em; margin: 18px 0 28px; max-width: 900px;
+    }
+    .hero h1 em { color: var(--petrol); font-style: italic; }
+    .lede { font: 400 clamp(18px, 2vw, 22px)/1.5 var(--serif); color: var(--ink-2); max-width: 690px; margin: 0; }
+    .hero-aside { border-left: 1px solid var(--line); padding-left: 28px; display: grid; gap: 20px; }
+    .stat { display: flex; flex-direction: column; gap: 2px; }
+    .stat .n { font: 500 34px/1.1 var(--serif); letter-spacing: -.03em; }
+    .stat .l { font-size: 12px; color: var(--ink-3); letter-spacing: .04em; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 36px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px;
+      border: 1px solid var(--line-strong); font-size: 13px; font-weight: 600; letter-spacing: .01em;
+      background: transparent; color: var(--ink);
+    }
+    .btn:hover { border-color: var(--ink); color: var(--ink); }
+    .btn.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .btn.primary:hover { opacity: .88; color: var(--paper); }
+
+    section { padding: 68px 0; }
+    .sec-head { display: grid; grid-template-columns: 1fr 1.6fr; gap: 40px; margin-bottom: 40px; align-items: baseline; }
+    .sec-head h2 { font: 500 clamp(30px, 4vw, 46px)/1.05 var(--serif); letter-spacing: -.03em; margin: 8px 0 0; }
+    .sec-head p { color: var(--ink-2); margin: 0; max-width: 580px; font-size: 15.5px; }
+    .index { display: grid; grid-template-columns: 1fr 1fr 1fr; border-top: 1px solid var(--line); }
+    .track { padding: 28px 28px 32px 0; border-bottom: 1px solid var(--line); min-height: 230px; display: flex; flex-direction: column; }
+    .track + .track { border-left: 1px solid var(--line); padding-left: 28px; }
+    .track .num { font: 500 13px var(--mono); color: var(--ink-3); }
+    .track h3 { font: 500 26px/1.1 var(--serif); margin: 26px 0 12px; letter-spacing: -.02em; }
+    .track p { color: var(--ink-2); font-size: 14.5px; margin: 0 0 22px; }
+    .track .tags { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font: 600 11px/1 var(--sans); color: var(--ink-2); border: 1px solid var(--line); padding: 5px 7px; }
+
+    .board { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: start; }
+    .board-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .board-table th { text-align: left; font: 600 11px/1.4 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); padding: 0 0 10px; border-bottom: 1px solid var(--ink); }
+    .board-table td { padding: 14px 0; border-bottom: 1px solid var(--line); vertical-align: middle; }
+    .board-table td.num, .board-table th.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .board-table .model { font-weight: 600; }
+    .score { font: 500 22px/1 var(--serif); letter-spacing: -.02em; }
+    .chart { border-left: 1px solid var(--line); padding-left: 32px; min-height: 260px; }
+    .bar-row { margin-bottom: 24px; }
+    .bar-label { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 8px; color: var(--ink-2); }
+    .bar-track { height: 10px; background: var(--wash); position: relative; }
+    .bar-fill { height: 10px; background: var(--petrol); width: 0; transition: width .6s cubic-bezier(.2,.7,.2,1); }
+    .bar-row:nth-child(2) .bar-fill { background: var(--ochre); }
+    .bar-row:nth-child(3) .bar-fill { background: var(--wine); }
+    .board-note { font-size: 12px; color: var(--ink-3); margin-top: 18px; line-height: 1.6; }
+    .pending { font-family: var(--serif); font-size: 23px; line-height: 1.35; color: var(--ink-2); }
+    .pending small { display: block; font: 12px/1.6 var(--sans); color: var(--ink-3); margin-top: 12px; }
+
+    .method { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--line); }
+    .method-item { padding: 28px 28px 10px 0; }
+    .method-item + .method-item { border-left: 1px solid var(--line); padding-left: 28px; }
+    .method-item h3 { font: 500 22px/1.15 var(--serif); margin: 18px 0 10px; letter-spacing: -.01em; }
+    .method-item p { font-size: 14.5px; color: var(--ink-2); margin: 0; }
+
+    .tasks-wrap { border-top: 1px solid var(--ink); }
+    table.tasks { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    table.tasks th { text-align: left; padding: 11px 8px 11px 0; font: 600 11px var(--sans); text-transform: uppercase; letter-spacing: .12em; color: var(--ink-3); border-bottom: 1px solid var(--line); }
+    table.tasks td { padding: 13px 8px 13px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+    table.tasks td.id { font-family: var(--mono); font-size: 12px; color: var(--ink-3); width: 90px; }
+    table.tasks td.track { color: var(--petrol); }
+    .mcp-block { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; align-items: start; }
+    pre.code {
+      background: #14191F; color: #E7EDF2; padding: 22px 24px; margin: 0; overflow-x: auto;
+      font: 12.5px/1.75 var(--mono); border-left: 3px solid var(--petrol);
+    }
+    pre.code .c { color: #7E8C99; }
+    pre.code .k { color: #9DD6DD; }
+    .side-note { color: var(--ink-2); font-size: 14.5px; }
+    .side-note p { margin: 0 0 14px; }
+
+    footer { border-top: 1px solid var(--line); padding: 34px 0 48px; color: var(--ink-3); font-size: 12.5px; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    footer a { border-bottom: 1px solid var(--line-strong); }
+
+    .reveal { opacity: 0; transform: translateY(12px); }
+    .js .reveal { transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+    .js .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+      .bar-fill { transition: none; }
+    }
+    @media (max-width: 860px) {
+      nav { display: none; }
+      .hero { padding-top: 48px; }
+      .hero-grid, .board, .mcp-block { grid-template-columns: 1fr; gap: 32px; }
+      .hero-aside { border-left: 0; border-top: 1px solid var(--line); padding: 24px 0 0; grid-template-columns: repeat(3, 1fr); }
+      .sec-head { grid-template-columns: 1fr; gap: 12px; }
+      .index, .method { grid-template-columns: 1fr; }
+      .track + .track, .method-item + .method-item { border-left: 0; padding-left: 0; }
+      .track { min-height: 0; border-bottom: 1px solid var(--line); }
+      .chart { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 24px; }
+      table.tasks td.track, table.tasks th.track { display: none; }
+    }
+    @media (max-width: 520px) {
+      .wrap { width: min(100% - 32px, var(--max)); }
+      .hero-aside { grid-template-columns: 1fr 1fr; }
+      .board-table { font-size: 13px; }
+      table.tasks .diff { display: none; }
+    }
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="GeoVeriBench home"><span class="dot" aria-hidden="true"></span>GeoVeriBench</a>
+    <nav aria-label="Primary">
+      <a href="#benchmark">Benchmark</a>
+      <a href="#method">Method</a>
+      <a href="#tasks">Tasks</a>
+      <a href="#mcp">MCP</a>
+      <a href="https://github.com/beici-dev/geoveribench">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="kicker">Vol. 01 · Deterministic benchmark · 2026</div>
+        <h1 id="hero-title">Measured against <em>the rock,</em> not the rubric.</h1>
+        <p class="lede">A verifiable benchmark for mineralogy, petrology, and ore-deposit reasoning. Each answer is checked against a frozen reference by code — no LLM judge, no hidden expectations.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="https://github.com/beici-dev/geoveribench">View repository ↗</a>
+          <a class="btn" href="#benchmark">Read the baseline ↓</a>
+        </div>
+      </div>
+      <aside class="hero-aside" aria-label="At a glance">
+        <div class="stat"><span class="n mono" id="stat-tasks">12</span><span class="l">deterministic tasks</span></div>
+        <div class="stat"><span class="n mono">03</span><span class="l">geoscience tracks</span></div>
+        <div class="stat"><span class="n mono">0</span><span class="l">LLM judges</span></div>
+      </aside>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section id="tracks" aria-labelledby="tracks-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="kicker">01 / The ground truth</div><h2 id="tracks-title">Three domains, one test: can the math survive the mineral?</h2></div>
+        <p>Domain conventions matter: a ferric-iron estimate can double between normalisation bases, and a random-split score can hide leakage. GeoVeriBench turns those conventions into checkable micro-tasks.</p>
+      </div>
+      <div class="index reveal" id="track-index" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="benchmark" aria-labelledby="benchmark-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="kicker">02 / Baseline</div><h2 id="benchmark-title">Scores, with the failures left in.</h2></div>
+        <p>Real runs via OpenCode Go; weighted check fraction per task. Timeouts and parse errors are reported, not hidden. Small alpha sample — read the method before comparing models.</p>
+      </div>
+      <div class="board reveal" id="leaderboard" aria-live="polite">
+        <div class="pending">Loading baseline results…<small>Injected from committed results/leaderboard.json</small></div>
+        <div class="chart" id="track-chart" aria-label="Per-track score chart"></div>
+      </div>
+      <p class="board-note" id="run-meta"></p>
+    </div>
+  </section>
+
+  <section id="method" aria-labelledby="method-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="kicker">03 / Method</div><h2 id="method-title">No LLM judge. No hidden rubrics.</h2></div>
+        <p>Most benchmarks ask another model for an opinion. This one asks a frozen reference. The grader is small, readable, and shipped in the repository.</p>
+      </div>
+      <div class="method reveal">
+        <article class="method-item"><div class="kicker">A</div><h3>Frozen references</h3><p>Each task has an answer specification with numeric tolerances, aliases, labels, or booleans. Reference values are recorded from open-source implementations and the author's preprints.</p></article>
+        <article class="method-item"><div class="kicker">B</div><h3>Deterministic checks</h3><p>Numeric tolerances, concept aliases, and normalised labels are checked by plain Python. The overall score is the weighted fraction of checks passed; parse failures score zero.</p></article>
+        <article class="method-item"><div class="kicker">C</div><h3>Provenance</h3><p>Every public task names its upstream source repository and license. The MCP server exposes prompts and grading, never the reference answers through <code>get_task</code>.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="tasks" aria-labelledby="tasks-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="kicker">04 / Task index</div><h2 id="tasks-title">Twelve small questions with exact answers.</h2></div>
+        <p>From amphibole normalisation to colloid-transport bounds. Each row is a public task file in the repository.</p>
+      </div>
+      <div class="tasks-wrap reveal">
+        <table class="tasks" aria-describedby="tasks-caption">
+          <caption id="tasks-caption" class="kicker" style="text-align:left; padding: 0 0 12px;">GeoVeriBench v0.1 — task inventory</caption>
+          <thead><tr><th scope="col">ID</th><th scope="col">Track</th><th scope="col">Task</th><th scope="col" class="diff">Difficulty</th></tr></thead>
+          <tbody id="task-rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="mcp" aria-labelledby="mcp-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="kicker">05 / Agent interface</div><h2 id="mcp-title">Earth science, exposed as tools.</h2></div>
+        <p>A dependency-free stdio MCP server ships in the package. Any compatible client can list tasks, fetch prompts and schemas, and grade JSON responses.</p>
+      </div>
+      <div class="mcp-block reveal">
+        <pre class="code" aria-label="MCP tool list"><span class="c"># deps: none</span>
+python -m geoveribench.mcp_server
+
+<span class="k">tools</span>
+  list_tasks()        → tracks, titles, tags
+  get_task(task_id)   → prompt + schema
+  grade_answer(...)   → deterministic score
+  leaderboard()       → latest local summary
+
+<span class="c"># reference answers are not exposed by get_task</span></pre>
+        <div class="side-note">
+          <p>GeoVeriBench is an alpha benchmark: 12 tasks across three tracks, built from the author's open-source scientific software and preprints.</p>
+          <p>It is designed to grow under scrutiny. New tasks must carry a provenance record, a frozen reference check, and a failed test if the reference moves.</p>
+          <p><a href="https://github.com/beici-dev/geoveribench">Read the code and task files on GitHub ↗</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 beici-dev · MIT licensed benchmark · <a href="https://github.com/beici-dev/geoveribench">github.com/beici-dev/geoveribench</a></div>
+    <div>Verifiable AI for mineralogy, petrology, and ore deposits.</div>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
