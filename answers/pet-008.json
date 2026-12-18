@@ -1,14 +1,12 @@
 {
-  "numeric": [
+  "labels": [
     {
-      "key": "corundum",
-      "value": 0.800033,
-      "tol": 0.2
+      "key": "tas_name_a",
+      "value": "basaltic trachyandesite"
     },
     {
-      "key": "differentiation_index",
-      "value": 83.013349,
-      "tol": 1.0
+      "key": "tas_name_b",
+      "value": "trachydacite"
     }
   ]
 }

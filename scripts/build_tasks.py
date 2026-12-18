@@ -325,17 +325,17 @@ def main():
         ]},
     )
     make_task(
-        "pet-008", "petrology", "Normative corundum and differentiation index", "core",
-        "Using the Le Maitre average granite analysis SiO2=71.3, TiO2=0.31, Al2O3=14.32, "
-        "Fe2O3=1.21, FeO=1.64, MnO=0.05, MgO=0.71, CaO=1.84, Na2O=3.68, K2O=4.07, P2O5=0.12, "
-        "compute the CIPW normative corundum content (wt%) and the Thornton-Tuttle "
-        "differentiation index (normative quartz + orthoclase + albite + nepheline + leucite).",
-        {"corundum": "number", "differentiation_index": "number"},
+        "pet-008", "petrology", "TAS classification across two volcanic fields", "core",
+        "Use the IUGS TAS (total alkali-silica) classification for volcanic rocks. Sample A has "
+        "SiO2=54.0 wt% and Na2O+K2O=6.5 wt%. Sample B has SiO2=64.0 wt% and Na2O+K2O=6.0 wt%. "
+        "Give the standard TAS field name for each sample (for example basalt, andesite, dacite, "
+        "rhyolite, or one of the trachy- fields).",
+        {"tas_name_a": "string", "tas_name_b": "string"},
         {"repo": "petrocalc", "file": "tests/test_petrocalc.py", "license": "MIT"},
-        ["cipw", "corundum", "differentiation-index"],
-        {"numeric": [
-            {"key": "corundum", "value": 0.800033, "tol": 0.2},
-            {"key": "differentiation_index", "value": 83.013349, "tol": 1.0},
+        ["tas", "classification", "iugs"],
+        {"labels": [
+            {"key": "tas_name_a", "value": "basaltic trachyandesite"},
+            {"key": "tas_name_b", "value": "trachydacite"},
         ]},
     )
 

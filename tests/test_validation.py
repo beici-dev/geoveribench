@@ -21,7 +21,7 @@ def test_independent_reference_validation_passes():
     assert report["ok"] is True
     assert report["tasks"] == 24
     assert len(report["independent_tasks"]) >= 18
-    assert len(report["independent_checks"]) >= 33
+    assert len(report["independent_checks"]) >= 34
     assert all(c["passed"] for c in report["independent_checks"])
     assert report["structural_errors"] == []
     assert report["discrimination"]["reference_perfect"] == 24

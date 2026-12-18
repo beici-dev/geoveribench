@@ -63,23 +63,36 @@ def _unexplained_decimals(text, manifest):
     return [m.group(1) for m in DECIMAL.finditer(text) if m.group(1) not in known]
 
 
-def test_manifest_matches_committed_leaderboard():
-    _, manifest = _manifest()
-    assert len(manifest) == 17
-    assert manifest["benchmark.total_results"]["value"] == 24.0
-    glm = "leaderboard.opencode_go_glm_5_3_high"
-    deepseek = "leaderboard.opencode_go_deepseek_v4_1_flash_high"
-    assert manifest[f"{glm}.overall"]["value"] == pytest.approx(0.618056)
-    assert manifest[f"{glm}.mean_latency_s"]["value"] == pytest.approx(54.497)
-    assert manifest[f"{glm}.track_petrology"]["value"] == pytest.approx(0.854167)
-    assert manifest[f"{glm}.track_ore_deposits"]["value"] == pytest.approx(0.5)
-    assert manifest[f"{glm}.errors"]["value"] == 4.0
-    assert manifest[f"{deepseek}.overall"]["value"] == pytest.approx(0.416667)
-    assert manifest[f"{deepseek}.mean_latency_s"]["value"] == pytest.approx(92.485)
-    assert manifest[f"{deepseek}.track_mineralogy"]["value"] == pytest.approx(0.25)
-    assert manifest[f"{glm}.track_ore_deposits"]["source"] == (
-        "results/leaderboard.json:opencode-go/glm-5.3#high.tracks.ore-deposits"
-    )
+def _tamper(text, manifest):
+    token = next(m.group(1) for m in DECIMAL.finditer(text))
+    known = _known_digits(manifest) | _allowed_tokens()
+    replacement = next(c for c in ("9.999", "8.888", "7.777", "6.666") if c not in known)
+    return text.replace(token, replacement, 1), replacement
+
+
+def test_manifest_matches_every_numeric_leaderboard_field():
+    mod, manifest = _manifest()
+    lb = _leaderboard()
+    expected_slots = 0
+    if "total_results" in lb:
+        expected_slots += 1
+        assert manifest["benchmark.total_results"]["value"] == float(lb["total_results"])
+    for row in lb["models"]:
+        prefix = "leaderboard." + mod._slug(row["model"])
+        numeric_fields = [k for k, v in row.items()
+                          if k not in {"task_stats"} and isinstance(v, (int, float)) and not isinstance(v, bool)]
+        expected_slots += len(numeric_fields) + len(row.get("tracks", {})) + (2 if "overall_ci95" in row else 0)
+        for field in numeric_fields:
+            assert manifest[f"{prefix}.{field}"]["value"] == pytest.approx(float(row[field]))
+        for track, value in row.get("tracks", {}).items():
+            slot = f"{prefix}.track_{mod._slug(track)}"
+            assert manifest[slot]["value"] == pytest.approx(float(value))
+            assert manifest[slot]["source"].endswith(f".tracks.{track}")
+        if "overall_ci95" in row:
+            assert manifest[f"{prefix}.overall_ci95_low"]["value"] == pytest.approx(row["overall_ci95"][0])
+            assert manifest[f"{prefix}.overall_ci95_high"]["value"] == pytest.approx(row["overall_ci95"][1])
+    assert len(manifest) == expected_slots
+    assert not any("task_stats" in name or "model" == name for name in manifest)
 
 
 def test_manifest_cli_writes_same_json(tmp_path, monkeypatch, capsys):
@@ -99,15 +112,17 @@ def test_manifest_rejects_malformed_leaderboard():
         mod.manifest_from_leaderboard({"models": [{"overall": 1.0}]})
     with pytest.raises(ValueError):
         mod.manifest_from_leaderboard({"models": [{"model": "m", "tracks": []}]})
+    with pytest.raises(ValueError):
+        mod.manifest_from_leaderboard({"models": [{"model": "m", "overall_ci95": [0.1]}]})
 
 
 def test_brief_decimals_are_traceable_and_tamper_detected():
     _, manifest = _manifest()
     brief = BRIEF.read_text(encoding="utf-8")
     assert _unexplained_decimals(brief, manifest) == []
-    tampered = brief.replace("0.618", "0.619", 1)
+    tampered, replacement = _tamper(brief, manifest)
     assert tampered != brief
-    assert _unexplained_decimals(tampered, manifest) == ["0.619"]
+    assert _unexplained_decimals(tampered, manifest) == [replacement]
 
 
 def test_skill_frontmatter_and_required_guidance():
@@ -115,7 +130,7 @@ def test_skill_frontmatter_and_required_guidance():
     assert text.startswith("---\nname: geoveribench\ndescription:")
     for tool in ("list_tasks", "get_task", "grade_answer", "leaderboard"):
         assert tool in text
-    assert "expected" in text and "oracle" in text
+    assert "expected" in text and "debug" in text and "oracle" in text
     assert "claimforge" in text
     assert "provenance, not truth" in text
 
@@ -125,6 +140,7 @@ def test_claimforge_audit_accepts_brief(tmp_path):
     mod, manifest = _manifest()
     manifest_path = tmp_path / "manifest.json"
     manifest_path.write_text(mod.manifest_json(manifest), encoding="utf-8")
+    brief = BRIEF.read_text(encoding="utf-8")
     proc = subprocess.run(
         [CLAIMFORGE, "audit", str(BRIEF), "-m", str(manifest_path), "--allowlist", str(ALLOWLIST)],
         capture_output=True, text=True, encoding="utf-8", timeout=60,
@@ -133,7 +149,7 @@ def test_claimforge_audit_accepts_brief(tmp_path):
     record = json.loads(proc.stdout)
     assert record["verdict"] == "PASS"
     assert record["numbers"]["unexplained"] == 0
-    assert record["numbers"]["checked"] == 17
+    assert record["numbers"]["checked"] == len(DECIMAL.findall(brief))
 
 
 @pytest.mark.skipif(not CLAIMFORGE, reason="set CLAIMFORGE_CLI or install claimforge for live audit tests")
@@ -141,15 +157,17 @@ def test_claimforge_audit_rejects_tampered_decimal(tmp_path):
     mod, manifest = _manifest()
     manifest_path = tmp_path / "manifest.json"
     manifest_path.write_text(mod.manifest_json(manifest), encoding="utf-8")
-    tampered = tmp_path / "brief_tampered.md"
-    tampered.write_text(BRIEF.read_text(encoding="utf-8").replace("0.618", "0.619", 1), encoding="utf-8")
+    brief = BRIEF.read_text(encoding="utf-8")
+    tampered, replacement = _tamper(brief, manifest)
+    tampered_path = tmp_path / "brief_tampered.md"
+    tampered_path.write_text(tampered, encoding="utf-8")
     proc = subprocess.run(
-        [CLAIMFORGE, "audit", str(tampered), "-m", str(manifest_path), "--allowlist", str(ALLOWLIST)],
+        [CLAIMFORGE, "audit", str(tampered_path), "-m", str(manifest_path), "--allowlist", str(ALLOWLIST)],
         capture_output=True, text=True, encoding="utf-8", timeout=60,
     )
     assert proc.returncode == 1, proc.stderr
     record = json.loads(proc.stdout)
     assert record["verdict"] == "REJECT"
     assert record["numbers"]["unexplained"] == 1
-    assert any(issue["rule"] == "unexplained_number" and "0.619" in issue["detail"]
+    assert any(issue["rule"] == "unexplained_number" and replacement in issue["detail"]
                for issue in record["issues"])
