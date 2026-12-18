@@ -12,7 +12,7 @@
 
 **Live benchmark site:** <https://beici-dev.github.io/geoveribench/>  
 **Repository:** <https://github.com/beici-dev/geoveribench> · **Release:** [v0.2.0](https://github.com/beici-dev/geoveribench/releases/tag/v0.2.0)  
-**Archive DOI:** [10.5281/zenodo.25386952](https://doi.org/10.5281/zenodo.25386952)
+**Archive DOI:** [10.5281/zenodo.25386952](https://doi.org/10.5281/zenodo.25386952) (v0.2.0; concept [10.5281/zenodo.25386951](https://doi.org/10.5281/zenodo.25386951))
 
 > Deterministic, reference-checked geoscience micro-tasks for models and agents — no LLM judge,
 > repeated runs with uncertainty, explicit error reporting, and errors kept in the denominator.
@@ -187,7 +187,8 @@ oracle during model evaluation.
   than counted as independently recomputed.
 - External human validation is **open**, not claimed. The repository publishes a 30-minute
   review protocol and an issue template (`.github/ISSUE_TEMPLATE/validation_report.md`); reports
-  are recorded as-is, and an empty response stays visibly empty. A public call for independent validation is opened with the v0.2.0 release.
+  are recorded as-is, and an empty response stays visibly empty. Public call:
+  <https://github.com/beici-dev/geoveribench/issues/1> (open; no external reports received yet).
 
 ## Companion integrations
 

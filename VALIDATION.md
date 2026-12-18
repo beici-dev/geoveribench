@@ -84,10 +84,14 @@ How the gap is being closed without inventing reviewers:
   standard test suite and CI.
 - **Reproducible public artifact:** frozen tasks, raw baseline outputs with grader checks, and a
   versioned release/archive on Zenodo at
-  [10.5281/zenodo.25386952](https://doi.org/10.5281/zenodo.25386952) (v0.2.0).
+  [10.5281/zenodo.25386952](https://doi.org/10.5281/zenodo.25386952) (v0.2.0; concept
+  [10.5281/zenodo.25386951](https://doi.org/10.5281/zenodo.25386951)), archive file
+  `geoveribench-v0.2.0.zip` (165,735 bytes, SHA-256
+  `4e8c8977dfe0215cdc7fd6e0d3883a5558f8786638465d0a859734c3ed6c2f7f`).
 - **Public call for review:** an open GitHub issue with a bounded checklist invites geoscientists
-  and benchmark practitioners to verify or challenge specific tasks. Responses are recorded
-  as-is; an empty response stays visibly empty.
+  and benchmark practitioners to verify or challenge specific tasks:
+  <https://github.com/beici-dev/geoveribench/issues/1> (opened 2026-12-18; status open, no external
+  reports received yet). Responses are recorded as-is; an empty response stays visibly empty.
 
 ### 30-minute external review protocol
 

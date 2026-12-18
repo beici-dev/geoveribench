@@ -2,8 +2,9 @@
 
 ## v0.2.0 — 2026-12-18
 
-**DOI:** [10.5281/zenodo.25386952](https://doi.org/10.5281/zenodo.25386952)  
-**Live site:** <https://beici-dev.github.io/geoveribench/>
+**DOI:** [10.5281/zenodo.25386952](https://doi.org/10.5281/zenodo.25386952) (v0.2.0; concept [10.5281/zenodo.25386951](https://doi.org/10.5281/zenodo.25386951))  
+**Live site:** <https://beici-dev.github.io/geoveribench/>  
+**External validation call:** <https://github.com/beici-dev/geoveribench/issues/1> (open)
 
 ### Added
 
