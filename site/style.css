@@ -1,0 +1,4 @@
+/* GeoVeriBench editorial theme.
+   Main tokens live inline in index.html for self-contained first paint;
+   this file keeps minimal progressive enhancement rules. */
+html { color-scheme: light dark; }
