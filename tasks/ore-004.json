@@ -1,0 +1,21 @@
+{
+  "id": "ore-004",
+  "track": "ore-deposits",
+  "title": "I6 becomes a conditional lower bound",
+  "difficulty": "core",
+  "prompt": "When reversible resuspension or slow permanent burial is allowed in the I6 round-4 model, Df=2 flocs reach downstream-half yields around 0.195-0.199 across tested porosities, and the falsification condition is met only in a specific low-permeability regime (for H=1 mm, f_perm around 1e-11 to 1e-10). How should the I6 minimum-channelization statement be revised, and what transport regime is required for the original bound to remain valid?",
+  "answer_format": {
+    "revised_statement": "string",
+    "required_regime": "string"
+  },
+  "source": {
+    "repo": "ore-aggregation",
+    "file": "i6_channelization_bound/README.md",
+    "license": "MIT"
+  },
+  "tags": [
+    "colloidal-transport",
+    "resuspension",
+    "falsification"
+  ]
+}

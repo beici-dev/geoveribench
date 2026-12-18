@@ -1,0 +1,20 @@
+{
+  "id": "min-004",
+  "track": "mineralogy",
+  "title": "Plagioclase An content from a mixed analysis",
+  "difficulty": "core",
+  "prompt": "A plagioclase analysis (wt%) is: SiO2=55.97, Al2O3=28.045, Na2O=5.91, CaO=10.075. Compute the anorthite content An (mol% CaAl2Si2O8).",
+  "answer_format": {
+    "an_mol_percent": "number"
+  },
+  "source": {
+    "repo": "minform",
+    "file": "tests/test_minform.py",
+    "license": "Apache-2.0"
+  },
+  "tags": [
+    "feldspar",
+    "plagioclase",
+    "solid-solution"
+  ]
+}

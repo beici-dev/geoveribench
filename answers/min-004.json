@@ -1,0 +1,9 @@
+{
+  "numeric": [
+    {
+      "key": "an_mol_percent",
+      "value": 50.0,
+      "tol": 2.0
+    }
+  ]
+}

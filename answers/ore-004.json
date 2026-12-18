@@ -1,0 +1,22 @@
+{
+  "concepts": [
+    {
+      "key": "revised_statement",
+      "any_of": [
+        "conditional lower bound",
+        "conditional bound",
+        "conditionally"
+      ]
+    },
+    {
+      "key": "required_regime",
+      "any_of": [
+        "irreversible",
+        "weak resuspension",
+        "no resuspension",
+        "low f_perm",
+        "low permeability"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "numeric": [
+    {
+      "key": "quartz",
+      "value": 0.0,
+      "tol": 0.1
+    }
+  ],
+  "booleans": [
+    {
+      "key": "undersaturated",
+      "value": true
+    }
+  ]
+}

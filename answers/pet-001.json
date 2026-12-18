@@ -1,0 +1,24 @@
+{
+  "numeric": [
+    {
+      "key": "quartz",
+      "value": 27.9813,
+      "tol": 0.5
+    },
+    {
+      "key": "orthoclase",
+      "value": 23.9828,
+      "tol": 0.5
+    },
+    {
+      "key": "albite",
+      "value": 31.0492,
+      "tol": 0.5
+    },
+    {
+      "key": "norm_sum",
+      "value": 100.0,
+      "tol": 1.0
+    }
+  ]
+}

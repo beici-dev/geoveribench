@@ -1,0 +1,15 @@
+{
+  "numeric": [
+    {
+      "key": "max_downstream_yield",
+      "value": 2.77e-11,
+      "tol": 1e-11
+    }
+  ],
+  "booleans": [
+    {
+      "key": "bound_holds",
+      "value": true
+    }
+  ]
+}

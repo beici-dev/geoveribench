@@ -1,0 +1,9 @@
+{
+  "numeric": [
+    {
+      "key": "fo_mol_percent",
+      "value": 90.0,
+      "tol": 0.5
+    }
+  ]
+}

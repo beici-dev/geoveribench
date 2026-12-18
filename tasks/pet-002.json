@@ -1,0 +1,22 @@
+{
+  "id": "pet-002",
+  "track": "petrology",
+  "title": "CIPW norm of average basalt",
+  "difficulty": "core",
+  "prompt": "Compute the CIPW normative mineralogy (wt%) for the average basalt analysis: SiO2=49.2, TiO2=1.84, Al2O3=15.74, Fe2O3=3.79, FeO=7.13, MnO=0.2, MgO=6.73, CaO=9.47, Na2O=2.91, K2O=1.1, P2O5=0.35. Report anorthite, diopside, and quartz.",
+  "answer_format": {
+    "anorthite": "number",
+    "diopside": "number",
+    "quartz": "number"
+  },
+  "source": {
+    "repo": "petrocalc",
+    "file": "tests/test_petrocalc.py",
+    "license": "MIT"
+  },
+  "tags": [
+    "cipw",
+    "basalt",
+    "norm"
+  ]
+}

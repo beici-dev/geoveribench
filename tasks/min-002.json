@@ -1,0 +1,22 @@
+{
+  "id": "min-002",
+  "track": "mineralogy",
+  "title": "Stoichiometric amphibole needs no ferric iron",
+  "difficulty": "core",
+  "prompt": "A water-bearing stoichiometric amphibole analysis (wt%) is: SiO2=49.746, Al2O3=12.06, MgO=14.301, FeO=8.497, CaO=13.265, H2O=2.131. Because H2O is reported, the anion basis must account for hydroxyl. Report Fe3 on both the 23O and 13eCNK bases and the total anions used for the water-bearing analysis.",
+  "answer_format": {
+    "fe3_23O": "number",
+    "fe3_13eCNK": "number",
+    "total_anions": "number"
+  },
+  "source": {
+    "repo": "minform",
+    "file": "tests/test_minform.py",
+    "license": "Apache-2.0"
+  },
+  "tags": [
+    "amphibole",
+    "stoichiometry",
+    "anion-basis"
+  ]
+}

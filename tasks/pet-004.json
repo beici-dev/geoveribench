@@ -1,0 +1,21 @@
+{
+  "id": "pet-004",
+  "track": "petrology",
+  "title": "TAS classification and Eu anomaly",
+  "difficulty": "core",
+  "prompt": "A volcanic rock has SiO2=75.0 wt% and total alkalis (Na2O+K2O)=8.0 wt%. Its REE pattern has Sm=4.0, Eu=2.0, Gd=1.0 (chondrite-normalised). Give the TAS name and the Eu anomaly Eu/Eu* = Eu_N / sqrt(Sm_N * Gd_N).",
+  "answer_format": {
+    "tas_name": "string",
+    "eu_anomaly": "number"
+  },
+  "source": {
+    "repo": "petrocalc",
+    "file": "tests/test_petrocalc.py",
+    "license": "MIT"
+  },
+  "tags": [
+    "tas",
+    "ree",
+    "eu-anomaly"
+  ]
+}

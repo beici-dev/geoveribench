@@ -1,0 +1,11 @@
+GeoVeriBench
+Copyright 2026 beici-dev
+
+This repository contains original benchmark tasks, graders, and tooling.
+Reference values for mineralogy and petrology tasks are derived from the
+MIT/Apache-2.0 licensed open-source projects minform and petrocalc by the same
+author, and from the author's ore-aggregation / spatial-cv-lab preprints.
+Those upstream projects retain their own licenses and citations.
+
+No third-party model weights, private datasets, or credentials are included.
+Model evaluation requires the user's own API access.

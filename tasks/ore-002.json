@@ -1,0 +1,21 @@
+{
+  "id": "ore-002",
+  "track": "ore-deposits",
+  "title": "Necessary condition for the spatial-CV gap",
+  "difficulty": "core",
+  "prompt": "A controlled factorial experiment (18 cells, 54 runs) crosses residual structure and locatability. With an independent residual, mean inflation is +0.0004 with 95% interval [-0.0008, +0.0016], equivalent to zero within +/-0.005 (TOST p = 8.4e-5). With a structured residual, inflation rises with locatability. What condition is necessary for a gap to exist, and what is the TOST p-value for equivalence of the independent-residual mean to zero?",
+  "answer_format": {
+    "necessary_condition": "string",
+    "tost_p": "number"
+  },
+  "source": {
+    "repo": "spatial-cv-lab",
+    "file": "README.md",
+    "license": "Apache-2.0"
+  },
+  "tags": [
+    "spatial-cv",
+    "factorial",
+    "equivalence"
+  ]
+}

@@ -1,0 +1,5 @@
+# Core benchmark has no runtime dependencies.
+# Optional model adapters:
+#   openai>=1.40  (OpenAI-compatible endpoints)
+# Dev:
+pytest>=8

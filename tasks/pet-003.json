@@ -1,0 +1,20 @@
+{
+  "id": "pet-003",
+  "track": "petrology",
+  "title": "Silica-undersaturated modified basalt",
+  "difficulty": "core",
+  "prompt": "A basalt analysis is modified to SiO2=38.0, Na2O=4.0, K2O=2.0 while other oxides remain: TiO2=1.84, Al2O3=15.74, Fe2O3=3.79, FeO=7.13, MnO=0.2, MgO=6.73, CaO=9.47, P2O5=0.35. Compute the CIPW quartz content and state whether the rock is silica-undersaturated.",
+  "answer_format": {
+    "quartz": "number",
+    "undersaturated": "boolean"
+  },
+  "source": {
+    "repo": "petrocalc",
+    "file": "tests/test_petrocalc.py",
+    "license": "MIT"
+  },
+  "tags": [
+    "cipw",
+    "silica-saturation"
+  ]
+}

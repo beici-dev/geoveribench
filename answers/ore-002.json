@@ -1,0 +1,19 @@
+{
+  "concepts": [
+    {
+      "key": "necessary_condition",
+      "any_of": [
+        "residual structure",
+        "structured residual",
+        "residual spatial structure"
+      ]
+    }
+  ],
+  "numeric": [
+    {
+      "key": "tost_p",
+      "value": 8.4e-05,
+      "tol": 1e-05
+    }
+  ]
+}
