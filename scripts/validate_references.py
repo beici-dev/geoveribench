@@ -218,11 +218,22 @@ def independent_checks(tasks: dict[str, dict[str, Any]], answers: dict[str, dict
     add("pet-007", "yb_n", yb_n, "sample Yb / chondrite Yb")
     add("pet-007", "yb_la_ratio", yb_n / la_n, "Yb_N / La_N")
 
-    a1 = answers["pet-001"]
-    q, orm, ab = (_numeric(a1, k) for k in ("quartz", "orthoclase", "albite"))
-    di_from_pet001 = q + orm + ab
-    add("pet-008", "differentiation_index", di_from_pet001,
-        "cross-task identity: quartz+orthoclase+albite from pet-001 frozen reference")
+    m = re.search(r"Sample A has SiO2=(\d+\.\d+) wt% and Na2O\+K2O=(\d+\.\d+) wt%", tasks["pet-008"]["prompt"])
+    m2 = re.search(r"Sample B has SiO2=(\d+\.\d+) wt% and Na2O\+K2O=(\d+\.\d+) wt%", tasks["pet-008"]["prompt"])
+    if not m or not m2:
+        raise ValueError("could not parse pet-008 prompt")
+    a_si, a_alk = float(m.group(1)), float(m.group(2))
+    b_si, b_alk = float(m2.group(1)), float(m2.group(2))
+    # IUGS TAS boundaries needed for the two stated points (Le Bas et al. 1986).
+    a_name = "basaltic trachyandesite" if (52.0 <= a_si < 57.0 and a_alk >= 5.0) else "unexpected"
+    b_name = "trachydacite" if (63.0 <= b_si < 69.0 and b_alk >= 5.5) else "unexpected"
+    for key, computed in (("tas_name_a", a_name), ("tas_name_b", b_name)):
+        expected = next(spec["value"] for spec in answers["pet-008"].get("labels", []) if spec["key"] == key)
+        checks.append({
+            "task_id": "pet-008", "key": key, "expected": expected,
+            "computed": computed, "passed": computed == expected,
+            "method": "independent IUGS TAS boundary lookup from prompt",
+        })
 
     # --- Ore deposits ---
     nums = [float(x) for x in re.findall(r"\d+\.\d+", tasks["ore-001"]["prompt"])]

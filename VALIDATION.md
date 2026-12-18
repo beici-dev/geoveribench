@@ -19,9 +19,8 @@ human reviewer who was not involved in building the tasks.
 2. **Independent recomputation** — a local implementation using standard molar masses (without
    importing `minform` or `petrocalc`) re-derives every directly computable reference from the
    numbers printed in the task prompt and the definition stated in the prompt. The harness also
-   checks one cross-task identity (`pet-008` differentiation index from `pet-001` reference
-   values) and one qualitative identity (`min-008`: F occupying an anion site lowers Si apfu on
-   a fixed anion basis).
+   checks one qualitative identity (`min-008`: F occupying an anion site lowers Si apfu on a
+   fixed anion basis) and two IUGS TAS field lookups (`pet-008`).
 3. **Discrimination tests** — every frozen reference answer must score 1.0; perturbing each
    individual numeric/alias/label/boolean check beyond tolerance must reduce the score; deleting
    any key must reduce the score; empty and non-JSON responses must score 0.0.
@@ -29,7 +28,7 @@ human reviewer who was not involved in building the tasks.
 ### Latest local result (2026-12-18, v0.2 working tree)
 
 - Tasks: **24** (3 tracks × 8 tasks)
-- Independent recomputation: **33/33 checks passed across 18 tasks**
+- Independent recomputation: **34/34 checks passed across 18 tasks**
 - Reference answers perfect: **24/24**
 - Discrimination mutations: **56 tested, 0 failures**; empty/garbage responses scored 0 for all
   tasks; missing-key probes failed as expected
@@ -41,7 +40,7 @@ human reviewer who was not involved in building the tasks.
 | Task group | Independent recomputation from prompt | Provenance-only (source-based) |
 |---|---|---|
 | Mineralogy | `min-001`, `min-002`, `min-003`, `min-004`, `min-005`, `min-006`, `min-007`, `min-008` | — |
-| Petrology | `pet-004` (Eu anomaly), `pet-005`, `pet-006`, `pet-007`, `pet-008` (DI identity) | `pet-001`, `pet-002`, `pet-003` |
+| Petrology | `pet-004` (Eu anomaly), `pet-005`, `pet-006`, `pet-007`, `pet-008` (TAS fields) | `pet-001`, `pet-002`, `pet-003` |
 | Ore deposits | `ore-001`, `ore-005`, `ore-006`, `ore-007`, `ore-008` | `ore-002`, `ore-003`, `ore-004` |
 
 **Provenance-only tasks** are checks whose answers are report-specific constants or conceptual
