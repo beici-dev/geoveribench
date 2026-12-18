@@ -7,10 +7,12 @@ with an API key supplied by the user's environment.
 """
 from __future__ import annotations
 
+import concurrent.futures
 import json
 import os
 import shutil
 import subprocess
+import sys
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -125,49 +127,64 @@ def run_evaluation(
     cli: str | None = None,
     delay: float = 0.2,
     reference: bool = False,
+    timeout: int = 60,
+    concurrency: int = 1,
 ) -> dict[str, Any]:
     tasks = load_tasks()
     if task_ids:
         tasks = [t for t in tasks if t.id in set(task_ids)]
     gen = ADAPTERS[adapter]
+    progress = bool(os.environ.get("GEOVERIBENCH_PROGRESS"))
+
+    def _one(model: ModelSpec, task: Task) -> dict[str, Any]:
+        answer = load_answer(task.id)
+        prompt = build_prompt(task)
+        started = time.time()
+        error = None
+        text = ""
+        try:
+            if reference:
+                text = make_reference_adapter(answer)(prompt, model)
+            elif adapter == "opencode":
+                text = gen(prompt, model, cli=cli, timeout=timeout)
+            else:
+                text = gen(prompt, model, timeout=timeout)
+        except Exception as e:
+            error = f"{type(e).__name__}: {e}"
+        grade = grade_response(text, answer)
+        if delay and not reference:
+            time.sleep(delay)
+        rec = {
+            "model": model.name,
+            "provider": model.provider,
+            "model_id": model.id,
+            "variant": model.variant,
+            "task_id": task.id,
+            "track": task.track,
+            "score": grade.score,
+            "passed": grade.passed,
+            "total": grade.total,
+            "parse_error": grade.parse_error,
+            "error": error,
+            "latency_s": round(time.time() - started, 3),
+            "response": text,
+            "checks": grade.to_dict()["checks"],
+        }
+        if progress:
+            print(f"[eval] {model.name} {task.id} score={rec['score']:.3f} err={error or ''} ({rec['latency_s']}s)", file=sys.stderr, flush=True)
+        return rec
+
+    jobs = [(model, task) for model in models for task in tasks]
     results: list[dict[str, Any]] = []
-    for model in models:
-        for task in tasks:
-            answer = load_answer(task.id)
-            prompt = build_prompt(task)
-            started = time.time()
-            error = None
-            text = ""
-            try:
-                if reference:
-                    text = make_reference_adapter(answer)(prompt, model)
-                elif adapter == "opencode":
-                    text = gen(prompt, model, cli=cli)
-                else:
-                    text = gen(prompt, model)
-            except Exception as e:
-                error = str(e)
-            grade = grade_response(text, answer)
-            results.append(
-                {
-                    "model": model.name,
-                    "provider": model.provider,
-                    "model_id": model.id,
-                    "variant": model.variant,
-                    "task_id": task.id,
-                    "track": task.track,
-                    "score": grade.score,
-                    "passed": grade.passed,
-                    "total": grade.total,
-                    "parse_error": grade.parse_error,
-                    "error": error,
-                    "latency_s": round(time.time() - started, 3),
-                    "response": text,
-                    "checks": grade.to_dict()["checks"],
-                }
-            )
-            if delay:
-                time.sleep(delay)
+    if concurrency > 1 and not reference and len(jobs) > 1:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=concurrency) as pool:
+            futures = [pool.submit(_one, m, t) for m, t in jobs]
+            for fut in concurrent.futures.as_completed(futures):
+                results.append(fut.result())
+        order = {(m.name, t.id): i for i, (m, t) in enumerate(jobs)}
+        results.sort(key=lambda r: order.get((r["model"], r["task_id"]), 0))
+    else:
+        results = [_one(m, t) for m, t in jobs]
     summary = summarize(results)
     payload = {"results": results, "summary": summary, "adapter": adapter, "reference": reference}
     if out_dir:
