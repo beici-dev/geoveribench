@@ -10,5 +10,4 @@ dist/
 *.key
 *.pem
 results/raw/
-site/data.json
 .DS_Store

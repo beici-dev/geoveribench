@@ -1,0 +1,740 @@
+{
+  "results": [
+    {
+      "model": "opencode-go/deepseek-v4.1-flash#high",
+      "provider": "opencode-go",
+      "model_id": "deepseek-v4.1-flash",
+      "variant": "high",
+      "task_id": "min-001",
+      "track": "mineralogy",
+      "score": 0.0,
+      "passed": 0,
+      "total": 5,
+      "parse_error": "empty response",
+      "error": "TimeoutExpired: Command '['<local-path>', 'api', 'post', '/api/experimental/generate/text', '--data', '{\"prompt\": \"An electron-microprobe amphibole analysis (wt%) is: SiO2=45, TiO2=1.2, Al2O3=8, FeO=14, MnO=0.3, MgO=13, CaO=11, Na2O=1.6, K2O=0.6. Recalculate the formula on (a) the 23-oxygen basis with ideal cation total 15 and (b) the IMA 13eCNK basis (13 cations excluding Ca, Na, K). Report ferric iron (Fe3, atoms per formula unit) and magnesium number (Mg#, 100*Mg/(Mg+Fe2+)) for each basis, and state whether the two bases give materially different Fe3.\\\\n\\\\nReturn only a JSON object with exactly these keys and value types:\\\\n{\\\\n  \\\\\"fe3_23O\\\\\": \\\\\"number\\\\\",\\\\n  \\\\\"fe3_13eCNK\\\\\": \\\\\"number\\\\\",\\\\n  \\\\\"mg_23O\\\\\": \\\\\"number\\\\\",\\\\n  \\\\\"mg_13eCNK\\\\\": \\\\\"number\\\\\",\\\\n  \\\\\"bases_diverge\\\\\": \\\\\"boolean\\\\\"\\\\n}\\\\n\", \"model\": {\"providerID\": \"opencode-go\", \"id\": \"deepseek-v4.1-flash\", \"variant\": \"high\"}}']' timed out after 180 seconds",
+      "latency_s": 180.038,
+      "response": "",
+      "checks": []
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash#high",
+      "provider": "opencode-go",
+      "model_id": "deepseek-v4.1-flash",
+      "variant": "high",
+      "task_id": "min-002",
+      "track": "mineralogy",
+      "score": 0.0,
+      "passed": 0,
+      "total": 3,
+      "parse_error": "empty response",
+      "error": "TimeoutExpired: Command '['<local-path>', 'api', 'post', '/api/experimental/generate/text', '--data', '{\"prompt\": \"A water-bearing stoichiometric amphibole analysis (wt%) is: SiO2=49.746, Al2O3=12.06, MgO=14.301, FeO=8.497, CaO=13.265, H2O=2.131. Because H2O is reported, the anion basis must account for hydroxyl. Report Fe3 on both the 23O and 13eCNK bases and the total anions used for the water-bearing analysis.\\\\n\\\\nReturn only a JSON object with exactly these keys and value types:\\\\n{\\\\n  \\\\\"fe3_23O\\\\\": \\\\\"number\\\\\",\\\\n  \\\\\"fe3_13eCNK\\\\\": \\\\\"number\\\\\",\\\\n  \\\\\"total_anions\\\\\": \\\\\"number\\\\\"\\\\n}\\\\n\", \"model\": {\"providerID\": \"opencode-go\", \"id\": \"deepseek-v4.1-flash\", \"variant\": \"high\"}}']' timed out after 180 seconds",
+      "latency_s": 180.038,
+      "response": "",
+      "checks": []
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash#high",
+      "provider": "opencode-go",
+      "model_id": "deepseek-v4.1-flash",
+      "variant": "high",
+      "task_id": "min-003",
+      "track": "mineralogy",
+      "score": 1.0,
+      "passed": 1,
+      "total": 1,
+      "parse_error": null,
+      "error": null,
+      "latency_s": 8.393,
+      "response": "{\"fo_mol_percent\": 90.0}",
+      "checks": [
+        {
+          "key": "fo_mol_percent",
+          "kind": "numeric",
+          "passed": true,
+          "expected": 90.0,
+          "got": 90.0,
+          "weight": 1.0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash#high",
+      "provider": "opencode-go",
+      "model_id": "deepseek-v4.1-flash",
+      "variant": "high",
+      "task_id": "min-004",
+      "track": "mineralogy",
+      "score": 0.0,
+      "passed": 0,
+      "total": 1,
+      "parse_error": null,
+      "error": null,
+      "latency_s": 7.632,
+      "response": "{\"an_mol_percent\":65.33}",
+      "checks": [
+        {
+          "key": "an_mol_percent",
+          "kind": "numeric",
+          "passed": false,
+          "expected": 50.0,
+          "got": 65.33,
+          "weight": 1.0,
+          "note": "outside tolerance 2"
+        }
+      ]
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash#high",
+      "provider": "opencode-go",
+      "model_id": "deepseek-v4.1-flash",
+      "variant": "high",
+      "task_id": "ore-001",
+      "track": "ore-deposits",
+      "score": 1.0,
+      "passed": 2,
+      "total": 2,
+      "parse_error": null,
+      "error": null,
+      "latency_s": 1.816,
+      "response": "{\n  \"inflation\": 0.046,\n  \"single_well_defined_number\": false\n}",
+      "checks": [
+        {
+          "key": "inflation",
+          "kind": "numeric",
+          "passed": true,
+          "expected": 0.046,
+          "got": 0.046,
+          "weight": 1.0,
+          "note": ""
+        },
+        {
+          "key": "single_well_defined_number",
+          "kind": "boolean",
+          "passed": true,
+          "expected": false,
+          "got": false,
+          "weight": 1.0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash#high",
+      "provider": "opencode-go",
+      "model_id": "deepseek-v4.1-flash",
+      "variant": "high",
+      "task_id": "ore-002",
+      "track": "ore-deposits",
+      "score": 0.5,
+      "passed": 1,
+      "total": 2,
+      "parse_error": null,
+      "error": null,
+      "latency_s": 70.701,
+      "response": "{\n  \"necessary_condition\": \"At some locatability level, structured-residual inflation must exceed the independent-residual mean (+0.0004) for a positive observed gap; a 95% confidence-interval gap requires the structured lower bound to exceed the independent upper bound (+0.0016), and a material gap beyond the ±0.005 equivalence band requires exceeding +0.005.\",\n  \"tost_p\": 0.000084\n}",
+      "checks": [
+        {
+          "key": "tost_p",
+          "kind": "numeric",
+          "passed": true,
+          "expected": 8.4e-05,
+          "got": 8.4e-05,
+          "weight": 1.0,
+          "note": ""
+        },
+        {
+          "key": "necessary_condition",
+          "kind": "concept",
+          "passed": false,
+          "expected": [
+            "residual structure",
+            "structured residual",
+            "residual spatial structure"
+          ],
+          "got": "At some locatability level, structured-residual inflation must exceed the independent-residual mean (+0.0004) for a positive observed gap; a 95% confidence-interval gap requires the structured lower bound to exceed the independent upper bound (+0.0016), and a material gap beyond the ±0.005 equivalence band requires exceeding +0.005.",
+          "weight": 1.0,
+          "note": "concept not matched"
+        }
+      ]
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash#high",
+      "provider": "opencode-go",
+      "model_id": "deepseek-v4.1-flash",
+      "variant": "high",
+      "task_id": "ore-003",
+      "track": "ore-deposits",
+      "score": 0.0,
+      "passed": 0,
+      "total": 2,
+      "parse_error": null,
+      "error": null,
+      "latency_s": 170.239,
+      "response": "{\"max_downstream_yield\":0.68,\"bound_holds\":false}",
+      "checks": [
+        {
+          "key": "max_downstream_yield",
+          "kind": "numeric",
+          "passed": false,
+          "expected": 2.77e-11,
+          "got": 0.68,
+          "weight": 1.0,
+          "note": "outside tolerance 1e-11"
+        },
+        {
+          "key": "bound_holds",
+          "kind": "boolean",
+          "passed": false,
+          "expected": true,
+          "got": false,
+          "weight": 1.0,
+          "note": "boolean mismatch"
+        }
+      ]
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash#high",
+      "provider": "opencode-go",
+      "model_id": "deepseek-v4.1-flash",
+      "variant": "high",
+      "task_id": "ore-004",
+      "track": "ore-deposits",
+      "score": 0.5,
+      "passed": 1,
+      "total": 2,
+      "parse_error": null,
+      "error": null,
+      "latency_s": 46.033,
+      "response": "{\n  \"revised_statement\": \"The I6 minimum-channelization claim should no longer be stated as a universal low-yield ceiling for Df=2 flocs: when reversible resuspension or slow permanent burial is permitted, downstream-half yields reach approximately 0.195-0.199 across the tested porosities, and the falsification condition is met only within a restricted low-permeability regime (about f_perm = 1e-11 to 1e-10 for H = 1 mm). Any bound must therefore be made conditional on the transport regime rather than asserted absolutely.\",\n  \"required_regime\": \"The original bound remains defensible only outside that low-permeability falsification window—especially in a well-flushed, advection-dominated, higher-permeability regime—and, more fundamentally, in the conservative single-pass/irreversible-filtration limit with negligible reversible resuspension or re-entrainment and negligible permanent burial.\"\n}",
+      "checks": [
+        {
+          "key": "revised_statement",
+          "kind": "concept",
+          "passed": false,
+          "expected": [
+            "conditional lower bound",
+            "conditional bound",
+            "conditionally"
+          ],
+          "got": "The I6 minimum-channelization claim should no longer be stated as a universal low-yield ceiling for Df=2 flocs: when reversible resuspension or slow permanent burial is permitted, downstream-half yields reach approximately 0.195-0.199 across the tested porosities, and the falsification condition is met only within a restricted low-permeability regime (about f_perm = 1e-11 to 1e-10 for H = 1 mm). Any bound must therefore be made conditional on the transport regime rather than asserted absolutely.",
+          "weight": 1.0,
+          "note": "concept not matched"
+        },
+        {
+          "key": "required_regime",
+          "kind": "concept",
+          "passed": true,
+          "expected": [
+            "irreversible",
+            "weak resuspension",
+            "no resuspension",
+            "low f_perm",
+            "low permeability"
+          ],
+          "got": "The original bound remains defensible only outside that low-permeability falsification window—especially in a well-flushed, advection-dominated, higher-permeability regime—and, more fundamentally, in the conservative single-pass/irreversible-filtration limit with negligible reversible resuspension or re-entrainment and negligible permanent burial.",
+          "weight": 1.0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash#high",
+      "provider": "opencode-go",
+      "model_id": "deepseek-v4.1-flash",
+      "variant": "high",
+      "task_id": "pet-001",
+      "track": "petrology",
+      "score": 0.0,
+      "passed": 0,
+      "total": 4,
+      "parse_error": "empty response",
+      "error": "TimeoutExpired: Command '['<local-path>', 'api', 'post', '/api/experimental/generate/text', '--data', '{\"prompt\": \"Compute the CIPW normative mineralogy (wt%) for the Le Maitre average granite analysis: SiO2=71.3, TiO2=0.31, Al2O3=14.32, Fe2O3=1.21, FeO=1.64, MnO=0.05, MgO=0.71, CaO=1.84, Na2O=3.68, K2O=4.07, P2O5=0.12. Report quartz, orthoclase, albite, and the sum of all normative minerals.\\\\n\\\\nReturn only a JSON object with exactly these keys and value types:\\\\n{\\\\n  \\\\\"quartz\\\\\": \\\\\"number\\\\\",\\\\n  \\\\\"orthoclase\\\\\": \\\\\"number\\\\\",\\\\n  \\\\\"albite\\\\\": \\\\\"number\\\\\",\\\\n  \\\\\"norm_sum\\\\\": \\\\\"number\\\\\"\\\\n}\\\\n\", \"model\": {\"providerID\": \"opencode-go\", \"id\": \"deepseek-v4.1-flash\", \"variant\": \"high\"}}']' timed out after 180 seconds",
+      "latency_s": 180.009,
+      "response": "",
+      "checks": []
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash#high",
+      "provider": "opencode-go",
+      "model_id": "deepseek-v4.1-flash",
+      "variant": "high",
+      "task_id": "pet-002",
+      "track": "petrology",
+      "score": 0.0,
+      "passed": 0,
+      "total": 3,
+      "parse_error": "empty response",
+      "error": "TimeoutExpired: Command '['<local-path>', 'api', 'post', '/api/experimental/generate/text', '--data', '{\"prompt\": \"Compute the CIPW normative mineralogy (wt%) for the average basalt analysis: SiO2=49.2, TiO2=1.84, Al2O3=15.74, Fe2O3=3.79, FeO=7.13, MnO=0.2, MgO=6.73, CaO=9.47, Na2O=2.91, K2O=1.1, P2O5=0.35. Report anorthite, diopside, and quartz.\\\\n\\\\nReturn only a JSON object with exactly these keys and value types:\\\\n{\\\\n  \\\\\"anorthite\\\\\": \\\\\"number\\\\\",\\\\n  \\\\\"diopside\\\\\": \\\\\"number\\\\\",\\\\n  \\\\\"quartz\\\\\": \\\\\"number\\\\\"\\\\n}\\\\n\", \"model\": {\"providerID\": \"opencode-go\", \"id\": \"deepseek-v4.1-flash\", \"variant\": \"high\"}}']' timed out after 180 seconds",
+      "latency_s": 180.03,
+      "response": "",
+      "checks": []
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash#high",
+      "provider": "opencode-go",
+      "model_id": "deepseek-v4.1-flash",
+      "variant": "high",
+      "task_id": "pet-003",
+      "track": "petrology",
+      "score": 1.0,
+      "passed": 2,
+      "total": 2,
+      "parse_error": null,
+      "error": null,
+      "latency_s": 57.057,
+      "response": "{\"quartz\":0,\"undersaturated\":true}",
+      "checks": [
+        {
+          "key": "quartz",
+          "kind": "numeric",
+          "passed": true,
+          "expected": 0.0,
+          "got": 0,
+          "weight": 1.0,
+          "note": ""
+        },
+        {
+          "key": "undersaturated",
+          "kind": "boolean",
+          "passed": true,
+          "expected": true,
+          "got": true,
+          "weight": 1.0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "model": "opencode-go/deepseek-v4.1-flash#high",
+      "provider": "opencode-go",
+      "model_id": "deepseek-v4.1-flash",
+      "variant": "high",
+      "task_id": "pet-004",
+      "track": "petrology",
+      "score": 1.0,
+      "passed": 2,
+      "total": 2,
+      "parse_error": null,
+      "error": null,
+      "latency_s": 27.833,
+      "response": "{\"tas_name\":\"rhyolite\",\"eu_anomaly\":1.0}",
+      "checks": [
+        {
+          "key": "eu_anomaly",
+          "kind": "numeric",
+          "passed": true,
+          "expected": 1.0,
+          "got": 1.0,
+          "weight": 1.0,
+          "note": ""
+        },
+        {
+          "key": "tas_name",
+          "kind": "label",
+          "passed": true,
+          "expected": "rhyolite",
+          "got": "rhyolite",
+          "weight": 1.0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "model": "opencode-go/glm-5.3#high",
+      "provider": "opencode-go",
+      "model_id": "glm-5.3",
+      "variant": "high",
+      "task_id": "min-001",
+      "track": "mineralogy",
+      "score": 0.0,
+      "passed": 0,
+      "total": 5,
+      "parse_error": "empty response",
+      "error": "TimeoutExpired: Command '['<local-path>', 'api', 'post', '/api/experimental/generate/text', '--data', '{\"prompt\": \"An electron-microprobe amphibole analysis (wt%) is: SiO2=45, TiO2=1.2, Al2O3=8, FeO=14, MnO=0.3, MgO=13, CaO=11, Na2O=1.6, K2O=0.6. Recalculate the formula on (a) the 23-oxygen basis with ideal cation total 15 and (b) the IMA 13eCNK basis (13 cations excluding Ca, Na, K). Report ferric iron (Fe3, atoms per formula unit) and magnesium number (Mg#, 100*Mg/(Mg+Fe2+)) for each basis, and state whether the two bases give materially different Fe3.\\\\n\\\\nReturn only a JSON object with exactly these keys and value types:\\\\n{\\\\n  \\\\\"fe3_23O\\\\\": \\\\\"number\\\\\",\\\\n  \\\\\"fe3_13eCNK\\\\\": \\\\\"number\\\\\",\\\\n  \\\\\"mg_23O\\\\\": \\\\\"number\\\\\",\\\\n  \\\\\"mg_13eCNK\\\\\": \\\\\"number\\\\\",\\\\n  \\\\\"bases_diverge\\\\\": \\\\\"boolean\\\\\"\\\\n}\\\\n\", \"model\": {\"providerID\": \"opencode-go\", \"id\": \"glm-5.3\", \"variant\": \"high\"}}']' timed out after 180 seconds",
+      "latency_s": 180.029,
+      "response": "",
+      "checks": []
+    },
+    {
+      "model": "opencode-go/glm-5.3#high",
+      "provider": "opencode-go",
+      "model_id": "glm-5.3",
+      "variant": "high",
+      "task_id": "min-002",
+      "track": "mineralogy",
+      "score": 0.0,
+      "passed": 0,
+      "total": 3,
+      "parse_error": "empty response",
+      "error": "TimeoutExpired: Command '['<local-path>', 'api', 'post', '/api/experimental/generate/text', '--data', '{\"prompt\": \"A water-bearing stoichiometric amphibole analysis (wt%) is: SiO2=49.746, Al2O3=12.06, MgO=14.301, FeO=8.497, CaO=13.265, H2O=2.131. Because H2O is reported, the anion basis must account for hydroxyl. Report Fe3 on both the 23O and 13eCNK bases and the total anions used for the water-bearing analysis.\\\\n\\\\nReturn only a JSON object with exactly these keys and value types:\\\\n{\\\\n  \\\\\"fe3_23O\\\\\": \\\\\"number\\\\\",\\\\n  \\\\\"fe3_13eCNK\\\\\": \\\\\"number\\\\\",\\\\n  \\\\\"total_anions\\\\\": \\\\\"number\\\\\"\\\\n}\\\\n\", \"model\": {\"providerID\": \"opencode-go\", \"id\": \"glm-5.3\", \"variant\": \"high\"}}']' timed out after 180 seconds",
+      "latency_s": 180.032,
+      "response": "",
+      "checks": []
+    },
+    {
+      "model": "opencode-go/glm-5.3#high",
+      "provider": "opencode-go",
+      "model_id": "glm-5.3",
+      "variant": "high",
+      "task_id": "min-003",
+      "track": "mineralogy",
+      "score": 1.0,
+      "passed": 1,
+      "total": 1,
+      "parse_error": null,
+      "error": null,
+      "latency_s": 9.022,
+      "response": "{\"fo_mol_percent\": 90.0}<|assistant|> mindfulnessapi llc. All rights reserved.</think>{\"fo_mol_percent\": 90.0}",
+      "checks": [
+        {
+          "key": "fo_mol_percent",
+          "kind": "numeric",
+          "passed": true,
+          "expected": 90.0,
+          "got": 90.0,
+          "weight": 1.0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "model": "opencode-go/glm-5.3#high",
+      "provider": "opencode-go",
+      "model_id": "glm-5.3",
+      "variant": "high",
+      "task_id": "min-004",
+      "track": "mineralogy",
+      "score": 1.0,
+      "passed": 1,
+      "total": 1,
+      "parse_error": null,
+      "error": null,
+      "latency_s": 83.122,
+      "response": "{\"an_mol_percent\": 48.51}̼",
+      "checks": [
+        {
+          "key": "an_mol_percent",
+          "kind": "numeric",
+          "passed": true,
+          "expected": 50.0,
+          "got": 48.51,
+          "weight": 1.0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "model": "opencode-go/glm-5.3#high",
+      "provider": "opencode-go",
+      "model_id": "glm-5.3",
+      "variant": "high",
+      "task_id": "ore-001",
+      "track": "ore-deposits",
+      "score": 1.0,
+      "passed": 2,
+      "total": 2,
+      "parse_error": null,
+      "error": null,
+      "latency_s": 13.252,
+      "response": "```json\n{\n  \"inflation\": 0.046,\n  \"single_well_defined_number\": false\n}\n```",
+      "checks": [
+        {
+          "key": "inflation",
+          "kind": "numeric",
+          "passed": true,
+          "expected": 0.046,
+          "got": 0.046,
+          "weight": 1.0,
+          "note": ""
+        },
+        {
+          "key": "single_well_defined_number",
+          "kind": "boolean",
+          "passed": true,
+          "expected": false,
+          "got": false,
+          "weight": 1.0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "model": "opencode-go/glm-5.3#high",
+      "provider": "opencode-go",
+      "model_id": "glm-5.3",
+      "variant": "high",
+      "task_id": "ore-002",
+      "track": "ore-deposits",
+      "score": 0.0,
+      "passed": 0,
+      "total": 2,
+      "parse_error": "empty response",
+      "error": "RuntimeError: OpenCode generate failed: HTTP 404 Not Found\r\n",
+      "latency_s": 0.146,
+      "response": "",
+      "checks": []
+    },
+    {
+      "model": "opencode-go/glm-5.3#high",
+      "provider": "opencode-go",
+      "model_id": "glm-5.3",
+      "variant": "high",
+      "task_id": "ore-003",
+      "track": "ore-deposits",
+      "score": 0.0,
+      "passed": 0,
+      "total": 2,
+      "parse_error": "empty response",
+      "error": "RuntimeError: OpenCode generate failed: HTTP 404 Not Found\r\n",
+      "latency_s": 0.148,
+      "response": "",
+      "checks": []
+    },
+    {
+      "model": "opencode-go/glm-5.3#high",
+      "provider": "opencode-go",
+      "model_id": "glm-5.3",
+      "variant": "high",
+      "task_id": "ore-004",
+      "track": "ore-deposits",
+      "score": 1.0,
+      "passed": 2,
+      "total": 2,
+      "parse_error": null,
+      "error": null,
+      "latency_s": 8.843,
+      "response": "```json\n{\n  \"revised_statement\": \"The I6 minimum-channelization claim can no longer be stated as an unconditional bound on downstream-half yield. It must be revised to a permeability-conditioned statement: with reversible resuspension or slow permanent burial enabled, Df=2 flocs consistently achieve downstream-half yields of approximately 0.195-0.199 across all tested porosities, which in general sits just below the falsification threshold — but the bound can be violated (falsification condition met) in a narrow low-permeability regime, specifically at H=1 mm with f_perm between roughly 1e-11 and 1e-10 m^2. The revised statement should therefore read: 'Minimum channelization bounds on downstream-half floc yield hold for Df=2 aggregates across tested porosities, except within a low-permeability window (H=1 mm, f_perm ~1e-11 to 1e-10), where the bound is falsifiable and must be treated as regime-dependent rather than universal.'\",\n  \"required_regime\": \"For the original I6 bound to remain valid without exception, transport must operate in an irreversible-capture regime: flocs must be permanently buried upon deposition, with no reversible resuspension and no slow (delayed or partial) burial dynamics. In other words, an attachment-and-permanent-retention-dominated transport regime — where deposition is effectively instantaneous and irreversible, and the low-permeability resuspension-active window is excluded — is required to preserve the original unconditional minimum-channelization bound.\"\n}\n```",
+      "checks": [
+        {
+          "key": "revised_statement",
+          "kind": "concept",
+          "passed": true,
+          "expected": [
+            "conditional lower bound",
+            "conditional bound",
+            "conditionally"
+          ],
+          "got": "The I6 minimum-channelization claim can no longer be stated as an unconditional bound on downstream-half yield. It must be revised to a permeability-conditioned statement: with reversible resuspension or slow permanent burial enabled, Df=2 flocs consistently achieve downstream-half yields of approximately 0.195-0.199 across all tested porosities, which in general sits just below the falsification threshold — but the bound can be violated (falsification condition met) in a narrow low-permeability regime, specifically at H=1 mm with f_perm between roughly 1e-11 and 1e-10 m^2. The revised statement should therefore read: 'Minimum channelization bounds on downstream-half floc yield hold for Df=2 aggregates across tested porosities, except within a low-permeability window (H=1 mm, f_perm ~1e-11 to 1e-10), where the bound is falsifiable and must be treated as regime-dependent rather than universal.'",
+          "weight": 1.0,
+          "note": ""
+        },
+        {
+          "key": "required_regime",
+          "kind": "concept",
+          "passed": true,
+          "expected": [
+            "irreversible",
+            "weak resuspension",
+            "no resuspension",
+            "low f_perm",
+            "low permeability"
+          ],
+          "got": "For the original I6 bound to remain valid without exception, transport must operate in an irreversible-capture regime: flocs must be permanently buried upon deposition, with no reversible resuspension and no slow (delayed or partial) burial dynamics. In other words, an attachment-and-permanent-retention-dominated transport regime — where deposition is effectively instantaneous and irreversible, and the low-permeability resuspension-active window is excluded — is required to preserve the original unconditional minimum-channelization bound.",
+          "weight": 1.0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "model": "opencode-go/glm-5.3#high",
+      "provider": "opencode-go",
+      "model_id": "glm-5.3",
+      "variant": "high",
+      "task_id": "pet-001",
+      "track": "petrology",
+      "score": 0.75,
+      "passed": 3,
+      "total": 4,
+      "parse_error": null,
+      "error": null,
+      "latency_s": 76.29,
+      "response": "{\n  \"quartz\": 28.92,\n  \"orthoclase\": 24.05,\n  \"albite\": 31.14,\n  \"norm_sum\": 99.24\n}",
+      "checks": [
+        {
+          "key": "quartz",
+          "kind": "numeric",
+          "passed": false,
+          "expected": 27.9813,
+          "got": 28.92,
+          "weight": 1.0,
+          "note": "outside tolerance 0.5"
+        },
+        {
+          "key": "orthoclase",
+          "kind": "numeric",
+          "passed": true,
+          "expected": 23.9828,
+          "got": 24.05,
+          "weight": 1.0,
+          "note": ""
+        },
+        {
+          "key": "albite",
+          "kind": "numeric",
+          "passed": true,
+          "expected": 31.0492,
+          "got": 31.14,
+          "weight": 1.0,
+          "note": ""
+        },
+        {
+          "key": "norm_sum",
+          "kind": "numeric",
+          "passed": true,
+          "expected": 100.0,
+          "got": 99.24,
+          "weight": 1.0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "model": "opencode-go/glm-5.3#high",
+      "provider": "opencode-go",
+      "model_id": "glm-5.3",
+      "variant": "high",
+      "task_id": "pet-002",
+      "track": "petrology",
+      "score": 0.6666666666666666,
+      "passed": 2,
+      "total": 3,
+      "parse_error": null,
+      "error": null,
+      "latency_s": 54.78,
+      "response": "```json\n{\n  \"anorthite\": 26.63,\n  \"diopside\": 14.57,\n  \"quartz\": 0\n}\n```",
+      "checks": [
+        {
+          "key": "anorthite",
+          "kind": "numeric",
+          "passed": false,
+          "expected": 27.2831,
+          "got": 26.63,
+          "weight": 1.0,
+          "note": "outside tolerance 0.5"
+        },
+        {
+          "key": "diopside",
+          "kind": "numeric",
+          "passed": true,
+          "expected": 14.3979,
+          "got": 14.57,
+          "weight": 1.0,
+          "note": ""
+        },
+        {
+          "key": "quartz",
+          "kind": "numeric",
+          "passed": true,
+          "expected": 0.0,
+          "got": 0,
+          "weight": 1.0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "model": "opencode-go/glm-5.3#high",
+      "provider": "opencode-go",
+      "model_id": "glm-5.3",
+      "variant": "high",
+      "task_id": "pet-003",
+      "track": "petrology",
+      "score": 1.0,
+      "passed": 2,
+      "total": 2,
+      "parse_error": null,
+      "error": null,
+      "latency_s": 29.036,
+      "response": "```json\n{\n  \"quartz\": 0,\n  \"undersaturated\": true\n}\n```",
+      "checks": [
+        {
+          "key": "quartz",
+          "kind": "numeric",
+          "passed": true,
+          "expected": 0.0,
+          "got": 0,
+          "weight": 1.0,
+          "note": ""
+        },
+        {
+          "key": "undersaturated",
+          "kind": "boolean",
+          "passed": true,
+          "expected": true,
+          "got": true,
+          "weight": 1.0,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "model": "opencode-go/glm-5.3#high",
+      "provider": "opencode-go",
+      "model_id": "glm-5.3",
+      "variant": "high",
+      "task_id": "pet-004",
+      "track": "petrology",
+      "score": 1.0,
+      "passed": 2,
+      "total": 2,
+      "parse_error": null,
+      "error": null,
+      "latency_s": 19.258,
+      "response": "{\n  \"tas_name\": \"rhyolite\",\n  \"eu_anomaly\": 1.0\n}",
+      "checks": [
+        {
+          "key": "eu_anomaly",
+          "kind": "numeric",
+          "passed": true,
+          "expected": 1.0,
+          "got": 1.0,
+          "weight": 1.0,
+          "note": ""
+        },
+        {
+          "key": "tas_name",
+          "kind": "label",
+          "passed": true,
+          "expected": "rhyolite",
+          "got": "rhyolite",
+          "weight": 1.0,
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "models": [
+      {
+        "model": "opencode-go/glm-5.3#high",
+        "overall": 0.618056,
+        "tasks": 12,
+        "parse_errors": 4,
+        "errors": 4,
+        "tracks": {
+          "mineralogy": 0.5,
+          "ore-deposits": 0.5,
+          "petrology": 0.854167
+        },
+        "mean_latency_s": 54.497
+      },
+      {
+        "model": "opencode-go/deepseek-v4.1-flash#high",
+        "overall": 0.416667,
+        "tasks": 12,
+        "parse_errors": 4,
+        "errors": 4,
+        "tracks": {
+          "mineralogy": 0.25,
+          "ore-deposits": 0.5,
+          "petrology": 0.5
+        },
+        "mean_latency_s": 92.485
+      }
+    ],
+    "total_results": 24
+  },
+  "adapter": "opencode",
+  "reference": false
+}

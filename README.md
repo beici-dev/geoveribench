@@ -63,6 +63,34 @@ python -m geoveribench.cli run --model provider/model-name --adapter openai --ou
 Evaluation outputs are written to `results/run_<timestamp>.json` and `results/leaderboard.json`.
 No results are fabricated for the README; the public leaderboard is generated from real runs.
 
+## Baseline v0.1 (real run, 2026-12-18)
+
+First public baseline: 2 models × 12 tasks = 24 attempts through the local OpenCode Go
+`generate/text` adapter (per-call timeout 180 s, no retries for failed calls; raw response and
+grader checks for every attempt are in [`results/run_20261218-182433.json`](results/run_20261218-182433.json)).
+`results/BASELINE.md` and `site/data.json` are generated from `results/leaderboard.json`.
+
+| Model | Overall | Mineralogy | Petrology | Ore deposits | Tasks | Errors (timeouts/HTTP) | Mean latency (s) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `opencode-go/glm-5.3#high` | 0.618 | 0.500 | 0.854 | 0.500 | 12 | 4 | 54.50 |
+| `opencode-go/deepseek-v4.1-flash#high` | 0.417 | 0.250 | 0.500 | 0.500 | 12 | 4 | 92.48 |
+
+**Read this carefully before comparing models.**
+
+- These are single-run snapshot numbers on 12 tasks, not a stable ranking. Small task counts and
+  high per-task variance dominate differences between two models.
+- Errors are kept in the denominator as zero-score attempts and are not hidden. Both runs have 4
+  empty-response errors: `deepseek-v4.1-flash#high` hit four 180 s timeout ceilings
+  (`min-001`, `min-002`, `pet-001`, `pet-002`); `glm-5.3#high` hit two 180 s timeouts
+  (`min-001`, `min-002`) and two transient HTTP 404 errors from the local server (`ore-002`,
+  `ore-003`).
+- Several non-timeout answers fail on specific checks (for example `pet-001` and `pet-002` for
+  GLM-5.3; `min-004`, `ore-002`, `ore-003`, `ore-004` for DeepSeek Flash). See the raw JSON for
+  per-check expected/got values.
+- The timeout ceiling is an explicit part of this harness snapshot: slow high-effort reasoning on
+  small arithmetic tasks is recorded as a timeout, not silently retried. A future protocol will
+  report repeated runs and confidence intervals.
+
 ## MCP server
 
 The package ships a dependency-free stdio MCP server:
@@ -82,7 +110,9 @@ tasks/                 public task prompts and answer schemas
 answers/               frozen reference answers
 src/geoveribench/      tasks, graders, runner, CLI, MCP server
 tests/                 deterministic unit and MCP smoke tests
-scripts/build_tasks.py task/answer generator and reference record
+scripts/               task generator, result renderer, site-data builder
+results/               committed baseline run, leaderboard, BASELINE.md
+site/                  static editorial benchmark site (GitHub Pages)
 .github/workflows/     CI
 ```
 
