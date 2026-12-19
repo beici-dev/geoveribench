@@ -363,6 +363,16 @@ def independent_checks(tasks: dict[str, dict[str, Any]], answers: dict[str, dict
     if m:
         add("ore-008", "locatability_ratio", float(m.group(2)) / float(m.group(1)), "3.72 / 1.76 from prompt")
 
+    # --- Lithium tasks ---
+    m_li, m_o = 6.94, 16.00
+    li_fraction = 2 * m_li / (2 * m_li + m_o)
+    add("min-009", "li_ppm", 0.50 * li_fraction * 1e4,
+        "stoichiometric Li2O -> Li from atomic masses, independent of the library")
+    add("pet-009", "li_ppm", 0.18 * li_fraction * 1e4,
+        "stoichiometric Li2O -> Li at ore grade")
+    add("ore-009", "li_ppm", 500.0 / 1.20,
+        "brine mg/L divided by density in kg/L")
+
     return checks
 
 

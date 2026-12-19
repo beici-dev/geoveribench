@@ -1,0 +1,20 @@
+{
+  "id": "min-009",
+  "track": "mineralogy",
+  "title": "Li2O in a mica is reported as the element",
+  "difficulty": "core",
+  "prompt": "A Li-bearing mica analysis reports Li2O = 0.50 wt%. Give the Li concentration as ppm of the element. M(Li) = 6.94 g/mol, M(O) = 16.00 g/mol.",
+  "answer_format": {
+    "li_ppm": "number"
+  },
+  "source": {
+    "repo": "geoveribench",
+    "file": "src/geoveribench/li.py",
+    "license": "MIT"
+  },
+  "tags": [
+    "lithium",
+    "oxide-to-element",
+    "mica"
+  ]
+}

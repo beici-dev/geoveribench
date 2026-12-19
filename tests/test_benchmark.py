@@ -17,12 +17,12 @@ from geoveribench.tasks import load_answer, load_tasks
 
 def test_expected_task_count_and_tracks():
     tasks = load_tasks()
-    assert len(tasks) == 24
+    assert len(tasks) == 27
     tracks = {t.track for t in tasks}
     assert tracks == {"mineralogy", "petrology", "ore-deposits"}
     assert len({t.id for t in tasks}) == len(tasks)
     for track in tracks:
-        assert sum(1 for t in tasks if t.track == track) == 8
+        assert sum(1 for t in tasks if t.track == track) == 9
 
 
 def test_task_answer_format_matches_answer_keys():
@@ -184,8 +184,8 @@ def test_reference_runner_reports_perfect_scores():
     )
     row = payload["summary"]["models"][0]
     assert row["overall"] == pytest.approx(1.0)
-    assert row["tasks"] == 24
-    assert row["attempts"] == 24
+    assert row["tasks"] == 27
+    assert row["attempts"] == 27
     assert row["parse_errors"] == 0
 
 
@@ -224,7 +224,7 @@ def test_mcp_server_initialize_list_and_grade():
     tool_names = {t["name"] for t in resps[1]["result"]["tools"]}
     assert {"list_tasks", "get_task", "grade_answer", "leaderboard"} <= tool_names
     listed = json.loads(resps[2]["result"]["content"][0]["text"])
-    assert len(listed) == 24
+    assert len(listed) == 27
     task = json.loads(resps[3]["result"]["content"][0]["text"])
     assert task["id"] == "pet-001" and "answer_format" in task
     graded = json.loads(resps[4]["result"]["content"][0]["text"])

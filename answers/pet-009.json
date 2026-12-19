@@ -1,0 +1,15 @@
+{
+  "numeric": [
+    {
+      "key": "li_ppm",
+      "value": 836.1,
+      "tol": 1.0
+    }
+  ],
+  "booleans": [
+    {
+      "key": "passes_cutoff",
+      "value": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "pet-009",
+  "track": "petrology",
+  "title": "Carbonate-clay Li ore grade",
+  "difficulty": "core",
+  "prompt": "A carbonate-clay lithium ore assay gives Li2O = 0.18 wt%. Report the Li grade in ppm and whether the sample passes the deposit cutoff of 0.10 wt% Li2O. M(Li) = 6.94 g/mol, M(O) = 16.00 g/mol.",
+  "answer_format": {
+    "li_ppm": "number",
+    "passes_cutoff": "boolean"
+  },
+  "source": {
+    "repo": "geoveribench",
+    "file": "src/geoveribench/li.py",
+    "license": "MIT"
+  },
+  "tags": [
+    "lithium",
+    "clay-hosted",
+    "ore-grade"
+  ]
+}
