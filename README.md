@@ -7,7 +7,7 @@
 [![Release](https://img.shields.io/github/v/release/beici-dev/geoveribench?label=release&color=0F4D92)](https://github.com/beici-dev/geoveribench/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-4F7A4E.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-1F2937.svg)](pyproject.toml)
-[![Tasks](https://img.shields.io/badge/tasks-24%20%C2%B7%203%20tracks-A26E12.svg)](tasks)
+[![Tasks](https://img.shields.io/badge/tasks-27%20%C2%B7%203%20tracks-A26E12.svg)](tasks)
 [![Validation harness](https://img.shields.io/badge/validation-43%20recomputed%20checks%20%C2%B7%20PASS-1F7A7A.svg)](VALIDATION.md)
 
 **Live benchmark site:** <https://beici-dev.github.io/geoveribench/>  
@@ -33,7 +33,7 @@ verified deterministically against frozen references?**
 - References are audited: an independent reimplementation recomputes directly computable answers
   and an adversarial harness checks that every frozen check discriminates.
 
-## Tracks (v0.2.0: 24 tasks, 3 tracks)
+## Tracks (v0.2.0: 27 tasks, 3 tracks)
 
 | Track | Tasks | What is checked |
 |---|---:|---|
@@ -85,7 +85,7 @@ score is the weighted fraction of checks passed; parse failures score zero.
   two v0.1 reference defects (see `VALIDATION.md`).
 - **No credential leakage:** the core package has no runtime dependencies; the OpenCode model
   adapter shells out to a local CLI rather than reading tokens.
-- **Honest scope:** 24 tasks are an initial public alpha, not a saturated leaderboard. Results are
+- **Honest scope:** 27 tasks are an initial public alpha, not a saturated leaderboard. Results are
   always reported per track with error counts and a task-level interval, and external human
   validation is tracked as open rather than claimed.
 
@@ -180,8 +180,8 @@ oracle during model evaluation.
 ## Validation and external review
 
 - The independent validation harness is described in [`VALIDATION.md`](VALIDATION.md). Current
-  local result: 24/24 reference answers score 1.0, 43/43 independent recomputations pass across
-  21 tasks, 56/56 discrimination mutations reduce the score as intended, and structural errors
+  local result: 27/27 reference answers score 1.0, 46/46 independent recomputations pass across
+  21 tasks, 60/60 discrimination mutations reduce the score as intended, and structural errors
   are 0.
 - Provenance-only tasks (report constants that cannot be recomputed from the prompt alone:
   `ore-002`, `ore-003`, `ore-004`) are listed explicitly rather than counted as independently

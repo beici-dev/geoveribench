@@ -1,0 +1,9 @@
+{
+  "numeric": [
+    {
+      "key": "li_ppm",
+      "value": 416.7,
+      "tol": 0.5
+    }
+  ]
+}

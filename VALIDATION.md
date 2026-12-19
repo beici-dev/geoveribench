@@ -27,10 +27,10 @@ human reviewer who was not involved in building the tasks.
 
 ### Latest local result (2026-12-19, post-v0.2.0 main)
 
-- Tasks: **24** (3 tracks × 8 tasks)
-- Independent recomputation: **43/43 checks passed across 21 tasks**
-- Reference answers perfect: **24/24**
-- Discrimination mutations: **56 tested, 0 failures**; empty/garbage responses scored 0 for all
+- Tasks: **27** (3 tracks × 9 tasks)
+- Independent recomputation: **46/46 checks passed across 24 tasks**
+- Reference answers perfect: **27/27**
+- Discrimination mutations: **60 tested, 0 failures**; empty/garbage responses scored 0 for all
   tasks; missing-key probes failed as expected
 - Structural errors: **0**
 - Verdict: **PASS**

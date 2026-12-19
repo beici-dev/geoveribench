@@ -1,0 +1,20 @@
+{
+  "id": "ore-009",
+  "track": "ore-deposits",
+  "title": "Brine lithium: mg/L to ppm by mass",
+  "difficulty": "core",
+  "prompt": "A salt-lake brine contains Li = 500 mg/L and has a density of 1.20 g/mL. Express the Li concentration as ppm by mass (mg/kg).",
+  "answer_format": {
+    "li_ppm": "number"
+  },
+  "source": {
+    "repo": "geoveribench",
+    "file": "src/geoveribench/li.py",
+    "license": "MIT"
+  },
+  "tags": [
+    "lithium",
+    "brine",
+    "unit-conversion"
+  ]
+}
