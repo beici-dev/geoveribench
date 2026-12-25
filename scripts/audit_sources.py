@@ -7,8 +7,8 @@ upstream result files at local checkouts, and records SHA-256 hashes of those fi
 It is optional because CI does not check out the upstream repositories.
 
 Usage:
-    python scripts/audit_sources.py --spatial-cv-lab <local-path> \\
-        --ore-aggregation <local-path>
+    python scripts/audit_sources.py --spatial-cv-lab path/to/spatial-cv-lab \\
+        --ore-aggregation path/to/ore-aggregation
 """
 from __future__ import annotations
 

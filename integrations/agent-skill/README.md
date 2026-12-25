@@ -23,7 +23,7 @@ GeoVeriBench stdio MCP server is already registered and reachable.
          "geoveribench": {
            "type": "local",
            "command": ["python", "-m", "geoveribench.mcp_server"],
-           "cwd": "<local-path>"
+           "cwd": "/absolute/path/to/geoveribench"
          }
        }
      }
